@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Empire · Join the Waitlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0a08;--ink2:#15110c;--gold:#c9a24a;--gold2:#e7cd8a;--cream:#f6efe2;--mut:#b9ad97;--line:rgba(201,162,74,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:Jost,system-ui,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:1rem 2rem;border:1px solid var(--gold);background:linear-gradient(135deg,#b38a35,#e3c77f 50%,#b38a35);color:#140f08;font:500 .78rem/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,162,74,.25)}
+.btn.ghost{background:transparent;color:var(--gold2)}
+.locstate[data-haslist="1"] .cbadd:not(.hl){display:none!important}
+.agree{flex-basis:100%;margin:0;font-size:.78rem;color:var(--mut)}
+.locstate.off{opacity:.45}.locstate.off .cbi{cursor:not-allowed}
+.dp{position:relative}
+.dp input{width:100%;cursor:pointer;padding-right:2rem}
+.dpbtn{position:absolute;right:0;bottom:.45rem;background:none;border:0;color:var(--gold2);cursor:pointer;padding:.2rem;line-height:0}
+.dpop{position:absolute;left:0;right:0;top:calc(100% + .5rem);z-index:30;box-sizing:border-box;background:#15110c;border:1px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.55);padding:1rem}
+.dpop[hidden]{display:none}
+.dph{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.dpsel{display:flex;gap:.4rem}
+.dps{appearance:none;-webkit-appearance:none;background:#0f0c08 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e7cd8a' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right .55rem center;border:1px solid var(--line);color:var(--cream);font:400 1rem 'Cormorant Garamond',serif;height:32px;box-sizing:border-box;padding:0 1.6rem 0 .6rem;line-height:30px;cursor:pointer;border-radius:0}
+.dps:focus{border-color:var(--gold2);outline:none}
+.dph b{font:400 1.15rem "Cormorant Garamond",serif;color:var(--cream);letter-spacing:.02em}
+.dph button{background:none;border:1px solid var(--line);color:var(--gold2);width:32px;height:32px;cursor:pointer;font-size:1rem;line-height:1}
+.dph button:disabled{opacity:.3;cursor:default}
+.dpg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.dpg span{font-size:.62rem;letter-spacing:.14em;color:var(--mut);padding:.3rem 0}
+.dpg button{background:none;border:1px solid transparent;color:var(--cream);font:300 .9rem Jost,sans-serif;aspect-ratio:1;cursor:pointer;padding:0}
+.dpg button:hover{border-color:var(--line)}
+.dpg button.sel{background:var(--gold);color:#140f08;font-weight:500}
+.dpg button.today{border-color:var(--line)}
+.dpg button:disabled{color:#5b5245;cursor:default;border-color:transparent}
+.dpf2{display:flex;gap:.5rem;margin-top:.8rem;border-top:1px solid var(--line);padding-top:.8rem}
+.dpf2 button{flex:1;background:none;border:1px solid var(--line);color:var(--gold2);font:400 .66rem Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:.6rem .3rem;cursor:pointer}
+.dpf2 button:hover{border-color:var(--gold)}
+.testbar{background:#2a2010;color:var(--gold2);text-align:center;font-size:.72rem;letter-spacing:.08em;padding:.5rem 1rem}
+/* nav */
+nav{position:absolute;top:2.2rem;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1.2rem clamp(1.2rem,4vw,3.5rem)}
+nav img{height:46px;width:auto}
+nav a.small{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--gold2);border-bottom:1px solid var(--line);padding-bottom:3px}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;opacity:0;transform:scale(1.06);transition:opacity 2.4s ease,transform 9s linear}
+.slides img.on{opacity:1;transform:scale(1)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.55) 0%,rgba(12,10,8,.15) 35%,rgba(12,10,8,.75) 72%,var(--ink) 100%)}
+.hero-in{position:relative;z-index:2;padding:0 clamp(1.2rem,5vw,4.5rem) clamp(3rem,8vh,6rem);max-width:980px}
+.hero h1{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(2.6rem,7vw,5.6rem);line-height:1.02;margin:.9rem 0 1.2rem;color:var(--cream)}
+.hero h1 em{color:var(--gold2)}
+.hero p{max-width:560px;color:#e9dfcc;font-size:clamp(1rem,1.6vw,1.12rem);margin-bottom:2rem}
+.scroll{margin-top:2.4rem;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+/* sections */
+section{padding:clamp(4rem,10vw,7.5rem) clamp(1.2rem,5vw,4.5rem)}
+.wrap{max-width:1180px;margin:0 auto}
+.head{text-align:center;max-width:720px;margin:0 auto 3rem}
+.head h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.1;margin:.8rem 0 1rem}
+.head p{color:var(--mut)}
+.rule{width:64px;height:1px;background:var(--gold);margin:1.4rem auto 0}
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.door{position:relative;border:1px solid var(--line);background:var(--ink2);cursor:pointer;overflow:hidden;text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column;transition:border-color .35s ease,transform .35s ease}
+.door:hover,.door.on{border-color:var(--gold);transform:translateY(-3px)}
+.door .ph{aspect-ratio:4/3.4;overflow:hidden}
+.door .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.door:hover .ph img{transform:scale(1.05)}
+.door .tx{padding:1.4rem 1.4rem 1.6rem;flex:1;display:flex;flex-direction:column}
+.door .n{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:1rem;letter-spacing:.1em}
+.door h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(1.3rem,1.7vw,1.7rem);line-height:1.15;margin:.3rem 0 .5rem}
+.door p{color:var(--mut);font-size:.95rem}
+.door .go{margin-top:auto;padding-top:1rem;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2)}
+/* form panel */
+.panel{max-height:0;overflow:hidden;transition:max-height .7s ease}.panel:not(.open){transition:max-height .35s ease}
+.panel.open{max-height:4200px}
+.formbox{margin-top:1.6rem;border:1px solid var(--gold);background:linear-gradient(180deg,#17120b,#0f0c08);padding:clamp(1.4rem,4vw,3rem)}
+.formbox h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:.3rem}
+.formbox .sub{color:var(--mut);margin-bottom:1.8rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.4rem}
+.f{display:flex;flex-direction:column;gap:.4rem}
+.f.full{grid-column:1/-1}
+label,.lbl{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+input,select,textarea{background:transparent;border:0;border-bottom:1px solid rgba(231,205,138,.35);color:var(--cream);font:300 1rem Jost,sans-serif;padding:.55rem 0;outline:none;border-radius:0}
+select option{background:#15110c;color:var(--cream)}
+input:focus,select:focus,textarea:focus{border-bottom-color:var(--gold2)}
+textarea{min-height:84px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.2rem}
+.chips label{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);padding:.5rem .8rem;font-size:.82rem;letter-spacing:.02em;text-transform:none;color:var(--cream);cursor:pointer}
+.chips input{accent-color:#c9a24a}
+.consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.85rem;color:var(--mut);text-transform:none;letter-spacing:0}
+.consent input{margin:.3rem 0 0;width:14px;height:14px;flex:none;accent-color:#c9a24a}
+.nlhint{margin-left:calc(14px + .6rem)}
+.submit{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:.6rem}
+.thanks{display:none;text-align:center;padding:2rem 1rem}
+.thanks h3{color:var(--gold2)}
+/* cultures marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:1.4rem 0;background:#0f0c09}
+.track{display:flex;gap:3rem;width:max-content;animation:roll 140s linear infinite}
+.track span{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.3rem,2.4vw,1.9rem);color:var(--gold2);white-space:nowrap}
+.track span:after{content:"✦";font-style:normal;font-size:.7em;color:var(--gold);margin-left:3rem}
+@keyframes roll{to{transform:translateX(-50%)}}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:12vw;gap:.8rem}
+.gallery figure{position:relative;overflow:hidden;border:1px solid var(--line)}
+.gallery img,.gallery video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s ease}
+.gallery figure:hover img,.gallery figure:hover video{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:.7rem .9rem;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent);color:var(--gold2)}
+.gallery{grid-auto-flow:dense}.g1{grid-column:1/3;grid-row:span 3}.g2{grid-column:3/5;grid-row:span 2}.g3{grid-column:5/7;grid-row:span 3}.g4{grid-column:3/5;grid-row:span 3}.g5{grid-column:1/3;grid-row:span 2}.g6{grid-column:5/7;grid-row:span 2}
+.credit{text-align:center;color:var(--mut);font-size:.8rem;margin-top:1.2rem}
+/* coming */
+.coming{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
+.coming div{padding:2.4rem 2rem;border-right:1px solid var(--line)}
+.coming div:last-child{border-right:0}
+.coming .k{font-family:"Cormorant Garamond",serif;font-size:3rem;color:var(--gold);line-height:1}
+.coming h4{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.6rem;margin:.6rem 0 .5rem}
+.coming p{color:var(--mut)}
+/* founder */
+.founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.founder .mark{border:1px solid var(--line);aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#1d160c,#0c0a08 70%)}
+.founder .mark img{width:58%}
+.founder blockquote{font-family:"Cormorant Garamond",serif;font-size:clamp(1.5rem,2.8vw,2.2rem);line-height:1.35;font-style:italic;color:var(--cream)}
+.founder .sig{margin-top:1.4rem;color:var(--gold2);letter-spacing:.2em;text-transform:uppercase;font-size:.75rem}
+.founder .faith{margin-top:.8rem;color:var(--mut);font-size:.9rem}
+/* closing */
+.closing{text-align:center;background:radial-gradient(ellipse at 50% 0%,#221a0e,var(--ink) 65%);border-top:1px solid var(--line)}
+.closing h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.1;margin:.8rem 0 2rem}
+.socials{display:flex;justify-content:center;flex-wrap:wrap;gap:1.6rem;margin-top:2.4rem}
+.socials a{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--gold2);border-bottom:1px solid var(--line);padding-bottom:3px}
+footer{text-align:center;color:#7d7362;font-size:.75rem;padding:2rem 1rem 2.6rem;letter-spacing:.06em}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+
+.fgrid{display:grid;grid-template-columns:240px 1fr;gap:clamp(1.4rem,3vw,2.6rem);align-items:start}
+.fimg{position:sticky;top:1.5rem;aspect-ratio:3/4.4;overflow:hidden;border:1px solid var(--line)}
+.fimg img{width:100%;height:100%;object-fit:cover}
+.fimg.rot img{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}.fimg.rot img.on{opacity:1}
+.other{display:none}.other.show{display:flex}
+.multi{display:flex;flex-direction:column;gap:.5rem}
+.mrow{display:flex;gap:.6rem;align-items:center}.mrow input{flex:1}
+.rm{background:none;border:1px solid var(--line);color:var(--mut);width:30px;height:30px;cursor:pointer;font-size:1rem;flex:none}
+.mrow:only-child .rm{visibility:hidden}
+.add{align-self:flex-start;margin-top:.6rem;background:none;border:0;color:var(--gold2);font:400 .74rem Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;padding:.3rem 0;border-bottom:1px solid var(--line)}
+.hint{font-size:.8rem;color:var(--mut);margin-top:.5rem}
+.chips.radio input{accent-color:#c9a24a}
+@media (max-width:860px){.fgrid{grid-template-columns:1fr}.fimg{position:relative;top:0;aspect-ratio:16/10}}
+@media (max-width:860px){
+ .doors{grid-template-columns:1fr}
+ .door{flex-direction:row}
+ .door .ph{width:38%;aspect-ratio:auto;min-height:160px}
+ .door .tx{width:62%;padding:1.1rem}
+ .door h3{font-size:1.35rem}
+ .door p{font-size:.86rem}
+ form{grid-template-columns:1fr}
+ .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:46vw}
+ .gallery figure{grid-column:auto!important;grid-row:span 1!important}
+ .gallery .g1,.gallery .g3{grid-row:span 2!important}
+ .coming{grid-template-columns:1fr}
+ .coming div{border-right:0;border-bottom:1px solid var(--line)}
+ .coming div:last-child{border-bottom:0}
+ .founder{grid-template-columns:1fr}
+ .founder .mark{max-width:260px;margin:0 auto}
+ nav img{height:38px}
+}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.slides img{transition:opacity 1s ease}.reveal{opacity:1;transform:none}}
+
+.hcap{position:absolute;right:clamp(1.2rem,4vw,3.5rem);bottom:clamp(1.4rem,4vh,2.6rem);z-index:2;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.05rem;color:var(--gold2);letter-spacing:.04em;transition:opacity .8s ease}
+.hcap:before{content:"";display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin-right:.7rem}
+.door .ph{position:relative}
+.door .ph img{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease,transform 1.2s ease}
+.door .ph img.on{opacity:1}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,250,230,.55),transparent);transform:skewX(-20deg);animation:glint 6s ease-in-out infinite;z-index:-1;pointer-events:none}
+@keyframes glint{0%,70%{left:-60%}100%{left:130%}}
+.why{margin-top:1.8rem;display:grid;gap:.9rem;color:#e3d8c4;max-width:620px}
+.why p{font-size:1rem}
+@media (prefers-reduced-motion:reduce){.btn:after{animation:none;display:none}}
+@media (max-width:760px){.hcap{font-size:.9rem;bottom:1rem}}
+.cb{--pale:#f6efe2;--soft:#b9ad97}
+.cb{position:relative}
+.f .cb.half{flex:1 1 180px}.f .cb{flex:1 1 100%}
+.cbi{min-height:0!important;width:auto!important;border-radius:0!important}
+.f .cb>label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#f0cf7a}
+.cbo[hidden],.cbg[hidden],.cbnone[hidden]{display:none!important}
+.f .cbi:focus,.f .cbi:focus-visible{outline:none!important;box-shadow:none!important}
+.f .cbchip button{flex:none}
+.cbbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#0d0a07;border:1px solid var(--line);border-radius:14px;padding:7px 36px 7px 10px;min-height:48px;margin-top:8px;cursor:text;position:relative}
+.cbbox::after{content:'';position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:1.5px solid var(--gold2);border-bottom:1.5px solid var(--gold2);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.cb.open .cbbox{border-color:var(--gold)}
+.cbi{flex:1;min-width:120px;border:0!important;background:transparent!important;color:var(--pale);font:inherit;font-size:15px;padding:6px 4px!important;outline:0;margin:0!important;box-shadow:none!important}
+.cbchips{display:contents}
+.cbchip{display:inline-flex;align-items:center;gap:6px;background:rgba(201,161,58,.16);border:1px solid var(--gold);color:var(--pale);border-radius:999px;padding:4px 6px 4px 11px;font-size:13px}
+.cbchip button{background:none;border:0;color:var(--gold2);font-size:15px;line-height:1;cursor:pointer;padding:0 4px}
+.cbp{position:absolute;left:0;right:0;top:100%;z-index:30;margin-top:6px;background:#0d0a07;border:1px solid var(--gold);border-radius:14px;max-height:260px;overflow-y:auto;padding:6px 8px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.cbg b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);margin:10px 6px 4px;font-weight:600}
+.cbo{display:block;width:100%;text-align:left;background:none;border:0;color:var(--pale);font:inherit;font-size:14px;padding:8px 8px;border-radius:8px;cursor:pointer}
+.cbo:hover,.cbo.hl{background:rgba(201,161,58,.14)}
+.cbo.sel{color:var(--gold2)}.cbo.sel::after{content:' ✓'}
+.cbt{display:block;font:italic 500 21px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--gold2);margin:14px 8px 6px;padding-top:12px;border-top:1px solid rgba(201,161,58,.35)}.cbg:first-child .cbt{margin-top:2px;padding-top:0;border-top:0}
+.cbadd{display:block;width:100%;text-align:left;background:none;border:1px dashed rgba(201,161,58,.5);color:var(--gold2);font:inherit;font-size:14px;padding:10px;border-radius:8px;cursor:pointer;margin-top:6px}.cbadd[hidden]{display:none}.cbadd.hl{background:rgba(201,161,58,.14)}
+.cbnone{font-size:13px;color:var(--soft);margin:8px}
+.cb .cbbox{background:#0f0c08;border-radius:10px}.cb label{display:block}.hint2{font-size:.78rem;color:var(--mut);margin-top:.35rem}
+.hero h1 em{background:linear-gradient(100deg,#d9b866 0%,#e7cd8a 38%,#fff6d6 50%,#e7cd8a 62%,#d9b866 100%);background-size:260% 100%;background-position:0% 0;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em;animation:sheen 7s ease-in-out infinite}
+@keyframes sheen{0%,45%{background-position:0% 0}100%{background-position:100% 0}}
+.panel{scroll-margin-top:16px}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.sending{opacity:.6;pointer-events:none}
+.ferr{grid-column:1/-1;color:#f0a58a;font-size:.9rem;display:none}
+@media (prefers-reduced-motion:reduce){.hero h1 em{animation:none}}
+
+.follow{margin-top:1.6rem;display:grid;gap:.7rem;justify-items:center}
+.follow a{color:var(--gold2)}
+.fl1,.fl2{color:var(--mut);font-size:.95rem;max-width:520px;margin:0 auto}
+.fl2 b{color:var(--cream);font-weight:500}
+.icons{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:.4rem}
+.icons a{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--gold2);transition:all .3s ease}
+.icons a:hover{border-color:var(--gold);background:rgba(201,162,74,.12);transform:translateY(-2px)}
+.icons svg{width:18px;height:18px}
+.icons.big{margin-top:2.2rem}.icons.big a{width:48px;height:48px}.icons.big svg{width:20px;height:20px}
+.finder{position:relative;max-width:620px;margin:0 auto}
+.finder input{width:100%;font-size:1.15rem;padding:1rem 0;text-align:center;border-bottom:1px solid var(--gold)}
+.cfsug{position:absolute;left:0;right:0;top:100%;z-index:20;background:#0f0c08;border:1px solid var(--gold);border-radius:12px;margin-top:6px;max-height:260px;overflow:auto;padding:6px}
+.cfsug button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--cream);font:inherit;padding:.6rem .8rem;border-radius:8px;cursor:pointer}
+.cfsug button:hover,.cfsug button.hl{background:rgba(201,162,74,.14)}
+.cfsug small{color:var(--mut);margin-left:.5rem}
+.cfres{min-height:4.2rem;text-align:center;margin-top:1.8rem}
+.cfres .yes{font-family:"Cormorant Garamond",serif;font-size:clamp(1.6rem,3.4vw,2.4rem);color:var(--cream);animation:pop .7s ease both}
+.cfres .yes em{color:var(--gold2)}
+.cfres .btn{margin-top:1.1rem}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.recent{margin:2.6rem auto 0;max-width:900px;display:flex;align-items:center;gap:1rem;border:1px solid var(--line);border-radius:999px;padding:.55rem 1.2rem;overflow:hidden}
+.recent[hidden]{display:none}
+.rlab{flex:none;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.5rem}
+.rlab:before{content:"";width:7px;height:7px;border-radius:50%;background:#7fd18b;box-shadow:0 0 0 0 rgba(127,209,139,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(127,209,139,0)}100%{box-shadow:0 0 0 0 rgba(127,209,139,0)}}
+.rtrack{position:relative;flex:1;height:1.5em;overflow:hidden}
+.rtrack span{position:absolute;left:0;right:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--cream);font-size:.92rem;opacity:0;transform:translateY(100%);transition:all .6s ease}
+.rtrack span.on{opacity:1;transform:none}
+.qrow{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.qtrack{display:flex;gap:1.2rem;width:max-content;animation:roll 80s linear infinite;padding:.4rem 0}
+.qrow:hover .qtrack{animation-play-state:paused}
+.q{width:min(380px,78vw);flex:none;border:1px solid var(--line);background:var(--ink2);padding:1.6rem 1.6rem 1.3rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+.q blockquote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.25rem;line-height:1.4;color:var(--cream)}
+.q figcaption b{display:block;color:var(--gold2);font-weight:500;font-size:.85rem;letter-spacing:.08em}
+.q figcaption span{color:var(--mut);font-size:.8rem}
+@media (prefers-reduced-motion:reduce){.qtrack{animation:none}}
+
+.nl{display:flex;align-items:center;gap:1rem}
+.burger{width:42px;height:42px;border:1px solid var(--line);background:rgba(12,10,8,.35);border-radius:50%;display:grid;place-content:center;gap:5px;cursor:pointer;backdrop-filter:blur(4px)}
+.burger span{display:block;width:18px;height:1.5px;background:var(--gold2);transition:transform .3s}
+.burger:hover{border-color:var(--gold)}
+.menu{position:fixed;inset:0;z-index:100;background:rgba(10,8,6,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3rem;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.menu.open{opacity:1;visibility:visible}
+.menu a:not(.icons a){font-family:"Cormorant Garamond",serif;font-size:clamp(1.8rem,4.6vw,2.8rem);color:var(--cream);text-decoration:none;opacity:0;transform:translateY(12px);transition:all .5s ease}
+.menu.open a:not(.icons a){opacity:1;transform:none}
+.menu a:not(.icons a):hover{color:var(--gold2)}
+.menu a:nth-of-type(2){transition-delay:.05s}.menu a:nth-of-type(3){transition-delay:.1s}.menu a:nth-of-type(4){transition-delay:.15s}.menu a:nth-of-type(5){transition-delay:.2s}.menu a:nth-of-type(6){transition-delay:.25s}
+.mlogo{width:70px;margin-bottom:.6rem}
+.mclose{position:absolute;top:1.4rem;left:clamp(1.2rem,4vw,3.5rem);width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--gold2);font-size:1.6rem;cursor:pointer}
+.menu .icons{margin-top:1.4rem}
+body.locked{overflow:hidden}
+.burger.stuck{position:fixed;top:16px;left:clamp(1.2rem,4vw,3.5rem);z-index:60;background:rgba(12,10,8,.75);animation:pop .4s ease both}
+
+/* phone refinements */
+.finder input{border:1px solid var(--line);border-radius:999px;padding:1rem 1.4rem 1rem 3rem;background:#100c08 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e7cd8a' stroke-width='1.8'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 1.1rem 50%/18px;text-align:left}
+.finder input:focus{border-color:var(--gold)}
+.cfres:empty{min-height:0;margin-top:0}
+.cbi{font-size:16px!important}
+.mfoot{margin-top:1.2rem;background:none;border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:.6rem 1.6rem;font:inherit;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+@media (max-width:760px){
+  .founder .mark{max-width:150px}
+  .finder input{font-size:16px}
+  .menu{gap:1rem}
+}
+
+.nl{flex-direction:column;align-items:center;gap:.55rem}
+.nl img{order:1}.nl .burger{order:2;width:36px;height:36px}.nl .burger span{width:15px}
+@media (max-width:760px){
+  .hero{min-height:100svh}
+  .hero h1{font-size:2.15rem;line-height:1.05;margin:.6rem 0 .8rem}
+  .hero p{font-size:.92rem;line-height:1.55;margin-bottom:1.2rem;max-width:92%}
+  .hero .eyebrow{font-size:.62rem}
+  .hero .btn{padding:.8rem 1.4rem;font-size:.7rem}
+  .hero-in{padding-bottom:2.4rem}
+  .scroll{display:none}
+  nav a.small{font-size:.62rem;letter-spacing:.2em}
+  .hcap{font-size:.8rem}
+}
+
+.hero p .sm{display:none}
+@media (max-width:760px){
+  .hero p .lg{display:none}.hero p .sm{display:inline}
+  nav a.small{display:none}
+  nav{top:2.2rem;align-items:flex-start}
+  .nl{gap:.4rem}.nl img{height:34px}.nl .burger{width:34px;height:34px}
+  .hcap{top:5.3rem;bottom:auto;right:1.2rem;font-size:.82rem}
+  .hero h1{font-size:2rem}
+  .hero-in{padding-bottom:2rem}
+}
+
+/* alignment: logo, menu, headline and button share one left edge */
+.nl{align-items:flex-start}
+.hero-in{padding-left:clamp(1.2rem,4vw,3.5rem);padding-right:clamp(1.2rem,4vw,3.5rem)}
+.hcap{right:clamp(1.2rem,4vw,3.5rem)}
+@media (max-width:760px){
+  .hcap{top:auto;bottom:1.1rem;left:clamp(1.2rem,4vw,3.5rem);right:auto}
+  .hero-in{padding-bottom:3.4rem}
+}
+
+.founder{align-items:center}
+.fphoto{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line)}
+.fphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.05);transition:transform 1.2s ease}
+.fphoto:hover img{transform:scale(1.03)}
+.fphoto:before{content:"";position:absolute;inset:0;background:linear-gradient(205deg,rgba(231,205,138,0) 52%,rgba(231,205,138,.16) 78%,rgba(242,222,160,.34) 100%);mix-blend-mode:screen;pointer-events:none;z-index:1}
+.fphoto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(12,10,8,.28));pointer-events:none;z-index:1}
+.fvid{position:relative;margin:2rem 0 0;max-width:620px;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:#0c0a08}
+.fvid video{width:100%;height:100%;object-fit:cover;display:block}
+.fvid .fcorner{inset:10px}
+.fcorner{position:absolute;inset:14px;border:1px solid rgba(231,205,138,.8);pointer-events:none;z-index:2}
+.founder{align-items:start}
+@media (max-width:760px){.fphoto{max-width:none;width:100%;aspect-ratio:1/1;margin:0 0 1.4rem}.fphoto img{object-position:50% 20%}}
+
+/* menu button on the right, logo stands alone on the left */
+nav{align-items:center}
+.nr{display:flex;align-items:center;gap:1.4rem}
+.nr .burger{width:38px;height:38px;border-color:rgba(201,162,74,.35);background:transparent;backdrop-filter:none}
+.nr .burger span{width:16px}
+.burger.stuck{left:auto;right:clamp(1.2rem,4vw,3.5rem);top:16px}
+.mclose{left:auto;right:clamp(1.2rem,4vw,3.5rem)}
+@media (max-width:760px){nav{align-items:center}.nr{gap:0}.nr .burger{width:36px;height:36px}}
+@media (min-width:1000px){.door h3{white-space:nowrap}}@media (min-width:761px) and (max-width:999px){.door h3{min-height:2.3em}}
+.reel{padding:clamp(2.6rem,6vw,4.5rem) clamp(1.2rem,5vw,4.5rem) 0}
+.reel .eyebrow{text-align:center;margin-bottom:1.4rem}
+.reel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.rc{margin:0;position:relative;aspect-ratio:9/16;overflow:hidden;border:1px solid var(--line);background:var(--ink2)}
+.rc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1.4s ease}.rc video.on{opacity:1}
+.totop{position:fixed;left:clamp(14px,2vw,24px);bottom:clamp(14px,2vw,24px);z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:rgba(12,10,8,.82);color:var(--gold2);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease,visibility .35s,background .3s}
+.totop.show{opacity:1;visibility:visible;transform:none}.totop:hover{background:var(--gold);color:var(--ink)}.totop svg{width:18px;height:18px}
+@media (max-width:760px){.reel-grid{grid-template-columns:repeat(2,1fr);gap:.8rem}}
+</style>
+</head>
+<body>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="mclose" id="mclose" type="button" aria-label="Close menu">×</button>
+  <img src="img/logo.png" alt="" class="mlogo">
+  <a href="#join">Join the waitlist</a>
+  <a href="#culture">Find your culture</a>
+  <a href="#look">A first look</a>
+  <a href="#coming">What's coming</a>
+  <a href="#words">Kind words</a>
+  <a href="#founder">From the founder</a>
+  <div class="icons"><a href="https://www.instagram.com/theelempire" target="_blank" rel="noopener" aria-label="El Empire on Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@theelempire" target="_blank" rel="noopener" aria-label="El Empire on TikTok" title="TikTok"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3c0 3.5-2.6 5.8-5.8 5.8S5 18.6 5 15.4c0-3.4 2.9-5.9 6.4-5.5v3.3c-1.6-.4-3.1.6-3.1 2.2 0 1.3 1 2.3 2.4 2.3 1.5 0 2.5-1 2.5-2.7V3h3.4z"/></svg></a><a href="https://www.youtube.com/@theelempire" target="_blank" rel="noopener" aria-label="El Empire on YouTube" title="YouTube"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 8.2c-.2-1.6-1-2.7-2.6-2.9C16.9 5 12 5 12 5s-4.9 0-7.4.3C3 5.5 2.2 6.6 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.6 1 2.7 2.6 2.9 2.5.3 7.4.3 7.4.3s4.9 0 7.4-.3c1.6-.2 2.4-1.3 2.6-2.9.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15.2V8.8l5.4 3.2-5.4 3.2z"/></svg></a><a href="https://www.facebook.com/TheElEmpire/" target="_blank" rel="noopener" aria-label="El Empire on Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg></a><a href="https://x.com/theelempire" target="_blank" rel="noopener" aria-label="El Empire on X" title="X"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a><a href="https://www.linkedin.com/in/elempire/" target="_blank" rel="noopener" aria-label="El Empire on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.9 8.7H3.6V20h3.3V8.7zM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.6c0-3-1.6-5.1-4.4-5.1-1.5 0-2.5.8-2.9 1.6V8.7H10V20h3.3v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.3v-6.4z"/></svg></a></div>
+  <button class="mfoot" id="mfoot" type="button">Close menu</button>
+</div>
+<header class="hero">
+  <div class="slides" aria-hidden="true">
+    <img src="img/x/R1-Part3-07.jpg" alt="" data-cap="Hausa · Fulani" class="on" style="object-position:55% 28%">
+    <img src="img/x/af-12-ethiopia-bride.jpg" alt="" data-cap="Ethiopian" style="object-position:49% 0%">
+    <img data-src="img/x/af-04-herero-bride.jpg" alt="" data-cap="Herero · Namibia" style="object-position:57% 0%">
+    <img data-src="img/x/af-66-kenya-scotland.jpg" alt="" data-cap="Kenyan + Scottish" style="object-position:61% 0%">
+    <img data-src="img/x/af-82-zulu-couple.jpg" alt="" data-cap="Zulu" style="object-position:45% 5%">
+    <img data-src="img/x/af-44-senegal-bazin.jpg" alt="" data-cap="Senegalese" style="object-position:50% 0%">
+    <img data-src="img/x/af-78-ashanti-bride.jpg" alt="" data-cap="Ashanti · Ghana" style="object-position:53% 18%">
+    <img data-src="img/x/af-52-morocco-bride.jpg" alt="" data-cap="Moroccan" style="object-position:52% 0%">
+    <img data-src="img/x/af-01-eswatini-bride.jpg" alt="" data-cap="Swazi" style="object-position:48% 0%">
+    <img data-src="img/x/P02-17.jpg" alt="" data-cap="Yoruba" style="object-position:55% 28%">
+    <img data-src="img/x/af-68-broom-jump.jpg" alt="" data-cap="African American" style="object-position:50% 40%">
+    <img data-src="img/x/af-56-nubian-bride.jpg" alt="" data-cap="Nubian" style="object-position:45% 0%">
+    <img data-src="img/x/af-10-maasai-bride.jpg" alt="" data-cap="Maasai" style="object-position:40% 25%">
+    <img data-src="img/x/af-65-ghana-korea.jpg" alt="" data-cap="Ghanaian + Korean" style="object-position:50% 15%">
+    <img data-src="img/x/af-61-ethiopia-senegal.jpg" alt="" data-cap="Ethiopian + Senegalese" style="object-position:53% 0%">
+    <img data-src="img/x/af-50-sudan-jirtig.jpg" alt="" data-cap="Sudanese" style="object-position:64% 10%">
+    <img data-src="img/x/P02-13.jpg" alt="" data-cap="Edo" style="object-position:38% 7%">
+    <img data-src="img/x/af-22-comoros-bride.jpg" alt="" data-cap="Comorian" style="object-position:52% 0%">
+    <img data-src="img/x/af-77-xhosa-bride.jpg" alt="" data-cap="Xhosa" style="object-position:51% 0%">
+    <img data-src="img/x/af-37-sierra-leone-party.jpg" alt="" data-cap="Sierra Leonean" style="object-position:50% 20%">
+    <img data-src="img/x/af-48-ghana-horse.jpg" alt="" data-cap="Dagomba · Ghana" style="object-position:50% 0%">
+    <img data-src="img/x/af-54-egypt-bride.jpg" alt="" data-cap="Egyptian" style="object-position:64% 0%">
+    <img data-src="img/x/af-08-rwanda-bride.jpg" alt="" data-cap="Rwandan" style="object-position:50% 0%">
+    <img data-src="img/x/af-86-oromo-bride.jpg" alt="" data-cap="Oromo" style="object-position:54% 0%">
+    <img data-src="img/x/af-30-toghu-couple.jpg" alt="" data-cap="Cameroonian" style="object-position:51% 0%">
+    <img data-src="img/x/af-18-lozi-bride.jpg" alt="" data-cap="Lozi · Zambia" style="object-position:52% 0%">
+    <img data-src="img/x/af-29-kuba-bride.jpg" alt="" data-cap="Kuba · Congo" style="object-position:48% 8%">
+    <img data-src="img/x/af-72-minneapolis-somali.jpg" alt="" data-cap="Somali · Minneapolis" style="object-position:55% 0%">
+    <img data-src="img/x/af-71-paris-congo.jpg" alt="" data-cap="Congolese · Paris" style="object-position:60% 0%">
+    <img data-src="img/x/af-58-tunisia-bride.jpg" alt="" data-cap="Tunisian" style="object-position:41% 0%">
+    <img data-src="img/x/R1-Part3-05.jpg" alt="" data-cap="Cowrie heritage" style="object-position:51% 20%">
+    <img data-src="img/x/af-59-yoruba-ashanti.jpg" alt="" data-cap="Yoruba + Ashanti" style="object-position:50% 0%">
+    <img data-src="img/x/af-24-seychelles-bride.jpg" alt="" data-cap="Seychellois" style="object-position:50% 15%">
+    <img data-src="img/x/af-13-eritrea-bride.jpg" alt="" data-cap="Eritrean" style="object-position:50% 0%">
+    <img data-src="img/x/af-19-shona-couple.jpg" alt="" data-cap="Shona · Zimbabwe" style="object-position:55% 20%">
+    <img data-src="img/x/af-11-zanzibar-henna.jpg" alt="" data-cap="Swahili · Zanzibar" style="object-position:50% 40%">
+  </div>
+  <div class="hcap" id="hcap">Hausa · Fulani</div>
+  <nav>
+    <div class="nl"><img src="img/logo.png" alt="El Empire"></div>
+    <div class="nr"><a class="small" href="#join">Join the waitlist</a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+  </nav>
+  <div class="hero-in">
+    <div class="eyebrow">Coming soon · 2027</div>
+    <h1 class="serif">Your culture, at the <em>center</em> of your celebration.</h1>
+    <p><span class="lg">For couples and families who want their roots seen, and for the creators who bring them to life. Something new is coming, built around every culture.</span><span class="sm">For couples, families and the creators who bring every culture to life.</span></p>
+    <a class="btn" href="#join">Join the waitlist</a>
+    <div class="scroll">Scroll</div>
+  </div>
+</header>
+
+<div class="marquee" aria-label="Cultures we celebrate">
+  <div class="track" id="track"></div>
+</div>
+
+
+<section class="reel" aria-label="Celebrations in motion">
+  <div class="wrap">
+    <div class="eyebrow">In motion</div>
+    <div class="reel-grid reveal"><figure class="rc" data-clips="m-red-cap|s-pink-bag|m-purple-couple|clip-red-railing|m-olive-walk"><video class="on" muted playsinline preload="none" poster="img/x/clips/m-red-cap.jpg" data-src="img/x/clips/m-red-cap.mp4" aria-hidden="true"></video></figure><figure class="rc" data-clips="clip-gele-fan|m-groomsmen-peach|s-eight-laughing|m-staircase|s-fruit-table"><video class="on" muted playsinline preload="none" poster="img/x/clips/clip-gele-fan.jpg" data-src="img/x/clips/clip-gele-fan.mp4" aria-hidden="true"></video></figure><figure class="rc" data-clips="m-purple-cane|clip-emerald|m-couple-closeup|s-red-portrait|s-gele-turn"><video class="on" muted playsinline preload="none" poster="img/x/clips/m-purple-cane.jpg" data-src="img/x/clips/m-purple-cane.mp4" aria-hidden="true"></video></figure><figure class="rc" data-clips="clip-bridal-party|m-white-tux-couple|s-bridal-dance|m-groom-tux"><video class="on" muted playsinline preload="none" poster="img/x/clips/clip-bridal-party.jpg" data-src="img/x/clips/clip-bridal-party.mp4" aria-hidden="true"></video></figure></div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Choose your door</div>
+      <h2>Who are you joining as?</h2>
+      <p>Pick the one that fits you best. It takes about a minute, and we'll reach out personally.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="doors reveal">
+      <button class="door" data-p="couple" type="button">
+        <div class="ph"><img class="on" src="img/g6.jpg" alt="Hands with an engagement ring and gold sleeve"><img data-src="img/x/men-09.jpg" alt="" style="object-position:50% 22%"><img data-src="img/x/Closeup-09.jpg" alt=""><img data-src="img/x/men-03.jpg" alt="" style="object-position:50% 20%"><img data-src="img/x/af-79-igbo-wine.jpg" alt=""><img data-src="img/x/men-06.jpg" alt="" style="object-position:50% 28%"><img data-src="img/x/men-04.jpg" alt="" style="object-position:50% 30%"><img data-src="img/x/af-61-ethiopia-senegal.jpg" alt=""><img data-src="img/x/men-05.jpg" alt="" style="object-position:50% 55%"><img data-src="img/x/men-02.jpg" alt="" style="object-position:50% 22%"><img data-src="img/x/af-83-sawa-couple.jpg" alt=""><img data-src="img/x/men-08.jpg" alt="" style="object-position:50% 35%"><img data-src="img/x/men-01.jpg" alt="" style="object-position:50% 12%"><img data-src="img/x/af-70-london-ghana.jpg" alt=""><img data-src="img/x/men-07.jpg" alt="" style="object-position:50% 35%"></div>
+        <div class="tx"><div class="n">I</div><h3>I'm planning a celebration</h3><p>Weddings, traditional ceremonies, engagements and family milestones.</p><div class="go">Open the form →</div></div>
+      </button>
+      <button class="door" data-p="creator" type="button">
+        <div class="ph"><img class="on" style="object-position:64% 40%" src="img/x/creator-photographer.jpg" alt="A photographer capturing a laughing bride in a gold gele and coral beads"><img data-src="img/x/vendor-gele.jpg" alt=""><img data-src="img/x/creator-videographer.jpg" alt=""><img data-src="img/x/vendor-coral.jpg" alt=""><img data-src="img/x/creator-illustrator.jpg" alt=""><img data-src="img/x/vendor-makeup.jpg" alt=""><img data-src="img/x/creator-phone.jpg" alt=""><img data-src="img/x/vendor-tailor.jpg" alt=""><img data-src="img/x/creator-sketch.jpg" alt=""><img data-src="img/x/vendor-cake.jpg" alt=""><img data-src="img/x/creator-henna.jpg" alt=""><img data-src="img/x/vendor-florist.jpg" alt=""><img data-src="img/x/creator-invites.jpg" alt=""><img data-src="img/x/creator-designer.jpg" alt=""><img data-src="img/x/creator-video.jpg" alt=""><img data-src="img/x/vendor-drum.jpg" alt=""></div>
+        <div class="tx"><div class="n">II</div><h3>I'm a creator or vendor</h3><p>Designers, stylists, planners, photographers, makers and more.</p><div class="go">Open the form →</div></div>
+      </button>
+      <button class="door" data-p="partner" type="button">
+        <div class="ph"><img class="on" src="img/x/partner-handshake.jpg" alt="Two business partners shaking hands over a signed agreement and kente swatches"><img data-src="img/x/partner-shoot.jpg" alt=""><img data-src="img/x/partner-moodboard.jpg" alt=""><img data-src="img/x/partner-mic.jpg" alt=""><img data-src="img/x/partner-venue.jpg" alt=""><img data-src="img/x/partner-gift.jpg" alt=""><img data-src="img/x/partner-weave.jpg" alt=""></div>
+        <div class="tx"><div class="n">III</div><h3>I want to collaborate</h3><p>Brands, media, venues and organizations who share the vision.</p><div class="go">Open the form →</div></div>
+      </button>
+    </div>
+
+    <div class="panel" id="p-couple"><div class="formbox">
+      <div class="fgrid">
+      <div class="fimg"><img src="img/f-couple.jpg" alt="Smiling bride in an ankara head wrap"></div>
+      <div class="fbody">
+      <h3>Planning a celebration</h3><p class="sub">Tell us a little about you and your culture.</p>
+      <form>
+        <div class="f"><label>First name</label><input required autocomplete="given-name"></div>
+        <div class="f"><label>Last name</label><input required autocomplete="family-name"></div>
+        <div class="f"><label>Email</label><input type="email" required autocomplete="email"></div>
+        <div class="f"><label>Phone (optional)</label><input type="tel" autocomplete="tel"></div>
+        
+        <div class="f"><label>What are you celebrating?</label><select data-other="co1"><option>Wedding</option><option>Traditional ceremony</option><option>Both</option><option>Engagement</option><option>Other</option></select></div>
+        <div class="f other" id="co1"><label>Please tell us</label><input placeholder="Type your answer"></div>
+        <div class="f dpf"><label for="cdate">Date (or "not set yet")</label><div class="dp"><input id="cdate" readonly inputmode="none" placeholder="Pick a date" aria-haspopup="dialog"><button type="button" class="dpbtn" aria-label="Open calendar" tabindex="-1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></button><div class="dpop" role="dialog" aria-label="Choose a date" hidden></div></div></div>
+        <div class="f cbmount" data-id="country" data-l="Country" data-src="COUNTRIES" data-ph="Type or pick a country" data-multi="0" data-free="0"></div>
+        <div class="f cbmount locstate" data-id="state" data-l="State / province / region" data-src="NONE" data-ph="Pick your country first" data-multi="0" data-free="0" data-hint="0"></div>
+        <div class="f"><label>City</label><input placeholder="e.g. Silver Spring"></div>
+        <div class="f full cbmount" data-id="cultures" data-l="Your cultures (select all that apply)" data-src="CULTS" data-ph="Type or pick, like Yoruba or Habesha" data-multi="1" data-free="1"></div>
+        <div class="f full cbmount" data-id="need" data-l="Who are you looking for? (optional)" data-src="CRAFTS" data-ph="Type or pick, like gele or DJ" data-multi="1" data-free="1"></div>
+        <div class="f full"><span class="lbl">How can we help?</span>
+          <div class="chips"><label><input type="checkbox">Plan around my culture</label><label><input type="checkbox">Design and vision for my day</label><label><input type="checkbox">Find creators and vendors</label><label><input type="checkbox">Share our story</label><label><input type="checkbox" data-other="co2">Other</label></div></div>
+        <div class="f full other" id="co2"><label>Tell us more</label><input placeholder="Type your answer"></div>
+        <div class="f full nl"><label class="consent"><input type="checkbox" name="newsletter">Also send me the El Empire newsletter: real stories, culture inspiration and early news. I can unsubscribe anytime.</label><p class="hint2 nlhint">We may show your craft or type and your country, never your name, in our "Recently joined" list.</p></div>
+        <div class="submit"><button class="btn" type="submit">Join the waitlist</button><p class="agree">By joining, you agree we can email you about the waitlist and our launch.</p></div>
+      </form>
+      <div class="thanks"><h3 class="serif" style="font-size:2rem" data-t="couple">You're on the list.</h3><p>Thank you for joining El Empire. We'll be in touch by email soon, and we can't wait to celebrate your culture with you.</p><div class="follow"><p class="fl1">Add <a href="mailto:elempireco@gmail.com">elempireco@gmail.com</a> and <a href="mailto:hello@theelempire.com">hello@theelempire.com</a> to your contacts so our emails reach your inbox.</p><p class="fl2">Follow <b>@theelempire</b> everywhere and turn on notifications 🔔 so you're first to know.</p><div class="icons"><a href="https://www.instagram.com/theelempire" target="_blank" rel="noopener" aria-label="El Empire on Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@theelempire" target="_blank" rel="noopener" aria-label="El Empire on TikTok" title="TikTok"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3c0 3.5-2.6 5.8-5.8 5.8S5 18.6 5 15.4c0-3.4 2.9-5.9 6.4-5.5v3.3c-1.6-.4-3.1.6-3.1 2.2 0 1.3 1 2.3 2.4 2.3 1.5 0 2.5-1 2.5-2.7V3h3.4z"/></svg></a><a href="https://www.youtube.com/@theelempire" target="_blank" rel="noopener" aria-label="El Empire on YouTube" title="YouTube"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 8.2c-.2-1.6-1-2.7-2.6-2.9C16.9 5 12 5 12 5s-4.9 0-7.4.3C3 5.5 2.2 6.6 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.6 1 2.7 2.6 2.9 2.5.3 7.4.3 7.4.3s4.9 0 7.4-.3c1.6-.2 2.4-1.3 2.6-2.9.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15.2V8.8l5.4 3.2-5.4 3.2z"/></svg></a><a href="https://www.facebook.com/TheElEmpire/" target="_blank" rel="noopener" aria-label="El Empire on Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg></a><a href="https://x.com/theelempire" target="_blank" rel="noopener" aria-label="El Empire on X" title="X"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a><a href="https://www.linkedin.com/in/elempire/" target="_blank" rel="noopener" aria-label="El Empire on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.9 8.7H3.6V20h3.3V8.7zM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.6c0-3-1.6-5.1-4.4-5.1-1.5 0-2.5.8-2.9 1.6V8.7H10V20h3.3v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.3v-6.4z"/></svg></a></div></div></div>
+      </div></div>
+    </div></div>
+
+    <div class="panel" id="p-creator"><div class="formbox">
+      <div class="fgrid">
+      <div class="fimg rot"><img class="on" src="img/x/creator-videographer.jpg" alt="A videographer filming an Ethiopian couple"><img data-src="img/x/vendor-makeup.jpg" alt=""><img data-src="img/x/creator-illustrator.jpg" alt=""><img data-src="img/x/vendor-gele.jpg" alt=""><img data-src="img/x/creator-sketch.jpg" alt=""><img data-src="img/x/vendor-coral.jpg" alt=""><img data-src="img/x/creator-phone.jpg" alt=""><img data-src="img/x/vendor-tailor.jpg" alt=""></div>
+      <div class="fbody">
+      <h3>Creators and vendors</h3><p class="sub">We're bringing together a first group of creators who honor culture in their craft.</p>
+      <form>
+        <div class="f"><label>First name</label><input required autocomplete="given-name"></div>
+        <div class="f"><label>Last name</label><input required autocomplete="family-name"></div>
+        <div class="f"><label>Business name</label><input required></div>
+        <div class="f"><label>Email</label><input type="email" required autocomplete="email"></div>
+        <div class="f"><label>Phone</label><input type="tel" autocomplete="tel" placeholder="+1 (000) 000-0000"></div>
+        <div class="f full"><span class="lbl">Best way to reach you</span>
+          <div class="chips radio"><label><input type="radio" name="rc" checked>Email</label><label><input type="radio" name="rc">Social media</label><label><input type="radio" name="rc">Phone</label><label><input type="radio" name="rc">All of these</label><label><input type="radio" name="rc">No preference</label></div>
+          <p class="hint">El Empire always reaches out by email first.</p></div>
+        <div class="f full cbmount" data-id="craft" data-l="What do you do? (select all that apply)" data-src="CRAFTS" data-ph="Type or pick, like gele, MUA or DJ" data-multi="1" data-free="1"></div>
+        <div class="f"><label>Years of experience</label><select required><option value="">Select one</option><option>Under 1 year</option><option>1 to 2 years</option><option>3 to 5 years</option><option>6 to 10 years</option><option>11 to 15 years</option><option>16+ years</option></select></div>
+        <div class="f cbmount" data-id="country" data-l="Based in (country)" data-src="COUNTRIES" data-ph="Type or pick a country" data-multi="0" data-free="0"></div>
+        <div class="f cbmount locstate" data-id="state" data-l="State / province / region" data-src="NONE" data-ph="Pick your country first" data-multi="0" data-free="0" data-hint="0"></div>
+        <div class="f"><label>City</label><input required placeholder="e.g. Houston"></div>
+        <div class="f"><label>Do you travel?</label><select><option value="">Select one</option><option>Local only</option><option>Nearby cities</option><option>Nationwide</option><option>Anywhere</option></select></div>
+        <div class="f full cbmount" data-id="cultures" data-l="Cultures you work with (select all that apply)" data-src="CULTS" data-ph="Type or pick, like Igbo, Akan or Lozi" data-multi="1" data-free="1"></div>
+        <div class="f full"><span class="lbl">Website and social links</span>
+          <div class="multi"><div class="mrow"><input type="text" placeholder="https:// or @handle"><button type="button" class="rm" aria-label="Remove">×</button></div></div>
+          <button type="button" class="add">+ Add another link</button></div>
+        <div class="f full nl"><label class="consent"><input type="checkbox" name="newsletter">Also send me the El Empire newsletter: creator spotlights, opportunities and early news. I can unsubscribe anytime.</label><p class="hint2 nlhint">We may show your craft or type and your country, never your name, in our "Recently joined" list.</p></div>
+        <div class="submit"><button class="btn" type="submit">Join as a creator</button><p class="agree">By joining, you agree we can email you about the waitlist and our launch.</p></div>
+      </form>
+      <div class="thanks"><h3 class="serif" style="font-size:2rem" data-t="creator">Thank you for sharing your craft.</h3><p>You're on the list. We review every creator personally and will reach out by email.</p><div class="follow"><p class="fl1">Add <a href="mailto:elempireco@gmail.com">elempireco@gmail.com</a> and <a href="mailto:hello@theelempire.com">hello@theelempire.com</a> to your contacts so our emails reach your inbox.</p><p class="fl2">Follow <b>@theelempire</b> everywhere and turn on notifications 🔔 so you're first to know.</p><div class="icons"><a href="https://www.instagram.com/theelempire" target="_blank" rel="noopener" aria-label="El Empire on Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@theelempire" target="_blank" rel="noopener" aria-label="El Empire on TikTok" title="TikTok"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3c0 3.5-2.6 5.8-5.8 5.8S5 18.6 5 15.4c0-3.4 2.9-5.9 6.4-5.5v3.3c-1.6-.4-3.1.6-3.1 2.2 0 1.3 1 2.3 2.4 2.3 1.5 0 2.5-1 2.5-2.7V3h3.4z"/></svg></a><a href="https://www.youtube.com/@theelempire" target="_blank" rel="noopener" aria-label="El Empire on YouTube" title="YouTube"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 8.2c-.2-1.6-1-2.7-2.6-2.9C16.9 5 12 5 12 5s-4.9 0-7.4.3C3 5.5 2.2 6.6 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.6 1 2.7 2.6 2.9 2.5.3 7.4.3 7.4.3s4.9 0 7.4-.3c1.6-.2 2.4-1.3 2.6-2.9.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15.2V8.8l5.4 3.2-5.4 3.2z"/></svg></a><a href="https://www.facebook.com/TheElEmpire/" target="_blank" rel="noopener" aria-label="El Empire on Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg></a><a href="https://x.com/theelempire" target="_blank" rel="noopener" aria-label="El Empire on X" title="X"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a><a href="https://www.linkedin.com/in/elempire/" target="_blank" rel="noopener" aria-label="El Empire on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.9 8.7H3.6V20h3.3V8.7zM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.6c0-3-1.6-5.1-4.4-5.1-1.5 0-2.5.8-2.9 1.6V8.7H10V20h3.3v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.3v-6.4z"/></svg></a></div></div></div>
+      </div></div>
+    </div></div>
+
+    <div class="panel" id="p-partner"><div class="formbox">
+      <div class="fgrid">
+      <div class="fimg rot"><img class="on" src="img/x/partner-moodboard.jpg" alt="Hands arranging a heritage wedding mood board"><img data-src="img/x/partner-shoot.jpg" alt=""><img data-src="img/x/partner-mic.jpg" alt=""><img data-src="img/x/partner-venue.jpg" alt=""><img data-src="img/x/partner-gift.jpg" alt=""><img data-src="img/x/partner-weave.jpg" alt=""><img data-src="img/x/partner-handshake.jpg" alt=""></div>
+      <div class="fbody">
+      <h3>Partners and collaborators</h3><p class="sub">Brands, media, venues and organizations: let's build something meaningful together.</p>
+      <form>
+        <div class="f"><label>First name</label><input required autocomplete="given-name"></div>
+        <div class="f"><label>Last name</label><input required autocomplete="family-name"></div>
+        <div class="f"><label>Organization</label><input required></div>
+        <div class="f"><label>Email</label><input type="email" required autocomplete="email"></div>
+        <div class="f"><label>Phone</label><input type="tel" autocomplete="tel" placeholder="+1 (000) 000-0000"></div>
+        <div class="f full"><span class="lbl">Best way to reach you</span>
+          <div class="chips radio"><label><input type="radio" name="rp" checked>Email</label><label><input type="radio" name="rp">Social media</label><label><input type="radio" name="rp">Phone</label><label><input type="radio" name="rp">All of these</label><label><input type="radio" name="rp">No preference</label></div>
+          <p class="hint">El Empire always reaches out by email first.</p></div>
+        <div class="f"><label>Type of partner</label><select data-other="pa1"><option>Brand</option><option>Media / press</option><option>Venue</option><option>Community or cultural organization</option><option>Church or faith organization</option><option>Other</option></select></div>
+        <div class="f other" id="pa1"><label>Please tell us</label><input placeholder="Type your answer"></div>
+        <div class="f cbmount" data-id="country" data-l="Based in (country)" data-src="COUNTRIES" data-ph="Type or pick a country" data-multi="0" data-free="0"></div>
+        <div class="f cbmount locstate" data-id="state" data-l="State / province / region" data-src="NONE" data-ph="Pick your country first" data-multi="0" data-free="0" data-hint="0"></div>
+        <div class="f"><label>City</label><input placeholder="e.g. Washington"></div>
+        <div class="f full cbmount" data-id="cultures" data-l="Cultures you serve or focus on (optional)" data-src="CULTS" data-ph="Type or pick cultures" data-multi="1" data-free="1"></div>
+        <div class="f full"><span class="lbl">Website and social links</span>
+          <div class="multi"><div class="mrow"><input type="text" placeholder="https:// or @handle"><button type="button" class="rm" aria-label="Remove">×</button></div></div>
+          <button type="button" class="add">+ Add another link</button></div>
+        <div class="f full"><label>What do you have in mind?</label><textarea></textarea></div>
+        <div class="f full nl"><label class="consent"><input type="checkbox" name="newsletter">Also send me the El Empire newsletter: partner news, real stories and early updates. I can unsubscribe anytime.</label><p class="hint2 nlhint">We may show your craft or type and your country, never your name, in our "Recently joined" list.</p></div>
+        <div class="submit"><button class="btn" type="submit">Start the conversation</button><p class="agree">By joining, you agree we can email you about the waitlist and our launch.</p></div>
+      </form>
+      <div class="thanks"><h3 class="serif" style="font-size:2rem" data-t="partner">We'll be in touch.</h3><p>Thank you for reaching out. Expect a personal reply by email soon.</p><div class="follow"><p class="fl1">Add <a href="mailto:elempireco@gmail.com">elempireco@gmail.com</a> and <a href="mailto:hello@theelempire.com">hello@theelempire.com</a> to your contacts so our emails reach your inbox.</p><p class="fl2">Follow <b>@theelempire</b> everywhere and turn on notifications 🔔 so you're first to know.</p><div class="icons"><a href="https://www.instagram.com/theelempire" target="_blank" rel="noopener" aria-label="El Empire on Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@theelempire" target="_blank" rel="noopener" aria-label="El Empire on TikTok" title="TikTok"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3c0 3.5-2.6 5.8-5.8 5.8S5 18.6 5 15.4c0-3.4 2.9-5.9 6.4-5.5v3.3c-1.6-.4-3.1.6-3.1 2.2 0 1.3 1 2.3 2.4 2.3 1.5 0 2.5-1 2.5-2.7V3h3.4z"/></svg></a><a href="https://www.youtube.com/@theelempire" target="_blank" rel="noopener" aria-label="El Empire on YouTube" title="YouTube"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 8.2c-.2-1.6-1-2.7-2.6-2.9C16.9 5 12 5 12 5s-4.9 0-7.4.3C3 5.5 2.2 6.6 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.6 1 2.7 2.6 2.9 2.5.3 7.4.3 7.4.3s4.9 0 7.4-.3c1.6-.2 2.4-1.3 2.6-2.9.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15.2V8.8l5.4 3.2-5.4 3.2z"/></svg></a><a href="https://www.facebook.com/TheElEmpire/" target="_blank" rel="noopener" aria-label="El Empire on Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg></a><a href="https://x.com/theelempire" target="_blank" rel="noopener" aria-label="El Empire on X" title="X"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a><a href="https://www.linkedin.com/in/elempire/" target="_blank" rel="noopener" aria-label="El Empire on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.9 8.7H3.6V20h3.3V8.7zM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.6c0-3-1.6-5.1-4.4-5.1-1.5 0-2.5.8-2.9 1.6V8.7H10V20h3.3v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.3v-6.4z"/></svg></a></div></div></div>
+      </div></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="look" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">A first look</div>
+      <h2>Every culture deserves to be seen.</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="gallery reveal">
+      <figure class="g1"><img loading="lazy" src="img/x/P02-17.jpg" alt="Yoruba celebration look"><figcaption>Yoruba</figcaption></figure>
+      <figure class="g2"><img loading="lazy" src="img/x/Closeup-04.jpg" alt="East African bridal celebration look"><figcaption>East African bridal</figcaption></figure>
+      <figure class="g3"><img loading="lazy" src="img/x/P02-13.jpg" alt="Edo coral celebration look"><figcaption>Edo coral</figcaption></figure>
+      <figure class="g4"><video class="gvid" style="object-position:50% 40%" muted loop playsinline preload="none" poster="img/x/R1-Part1-13.jpg" data-src="img/x/clips/henna-blink.mp4" aria-label="Henna night celebration look"></video><figcaption>Henna night</figcaption></figure>
+      <figure class="g5"><img loading="lazy" src="img/x/af-78-ashanti-bride.jpg" alt="Ashanti · Ghana celebration look"><figcaption>Ashanti · Ghana</figcaption></figure>
+      <figure class="g6"><img loading="lazy" src="img/x/R1-Part3-07.jpg" alt="Hausa · Fulani celebration look"><figcaption>Hausa · Fulani</figcaption></figure>
+    </div>
+    <p class="credit">Visuals by El Empire. Creator partners are credited on every piece.</p>
+  </div>
+</section>
+
+<section id="coming" style="padding-top:0">
+  <div class="wrap">
+    <div class="coming reveal">
+      <div><div class="k">01</div><h4>Plan around your roots</h4><p>Celebrations designed around your family's own traditions, colors and customs.</p></div>
+      <div><div class="k">02</div><h4>Find creators who get it</h4><p>A trusted, global network of designers, stylists and makers who honor your culture.</p></div>
+      <div><div class="k">03</div><h4>See real families</h4><p>Real celebrations and the stories behind them, across many cultures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="culture" class="finder-sec">
+  <div class="wrap reveal">
+    <div class="head"><div class="eyebrow">Find yourself here</div><h2>What culture do you celebrate?</h2><p>Type yours. Every culture, and every blend of cultures, belongs here.</p></div>
+    <div class="finder"><input id="cfind" type="text" autocomplete="off" placeholder="Type your culture, like Igbo or Zulu"><div id="cfsug" class="cfsug" hidden></div></div>
+    <div id="cfres" class="cfres" aria-live="polite"></div>
+    <div id="recent" class="recent" hidden><span class="rlab">Recently joined</span><div class="rtrack" id="rtrack"></div></div>
+  </div>
+</section>
+
+<section id="words" class="words-sec" style="padding-top:0">
+  <div class="wrap reveal">
+    <div class="head"><div class="eyebrow">Kind words</div><h2>What people are saying</h2><div class="rule"></div></div>
+  </div>
+  <div class="qrow"><div class="qtrack"><figure class="q"><blockquote>“Wow this video is so clear. Love it. The energy was captured and edited very well too”</blockquote><figcaption><b>Photographer and creative director</b></figcaption></figure><figure class="q"><blockquote>“Yup I was pampered by you all. I had the ultimate A-team! #blessed thanks for capturing so beautifully”</blockquote><figcaption><b>Client</b></figcaption></figure><figure class="q"><blockquote>“Who's popular yesterday isn't popular today, we're looking for impact and what lasts longer and I feel like that's what God is doing through you (El Empire).”</blockquote><figcaption><b>Event decorator</b></figcaption></figure><figure class="q"><blockquote>“Nice work. Definitely looking to work with you on projects this year!!”</blockquote><figcaption><b>Photography and videography studio</b></figcaption></figure><figure class="q"><blockquote>“Sooo proud of you boo, this is beautiful and elegant. Now I know who to book for sureeee”</blockquote><figcaption><b>Supporter</b></figcaption></figure><figure class="q"><blockquote>“Wow!!!! The quality of this video. Its giving!!!”</blockquote><figcaption><b>Fellow creative</b></figcaption></figure><figure class="q"><blockquote>“Wow this video is so clear. Love it. The energy was captured and edited very well too”</blockquote><figcaption><b>Photographer and creative director</b></figcaption></figure><figure class="q"><blockquote>“Yup I was pampered by you all. I had the ultimate A-team! #blessed thanks for capturing so beautifully”</blockquote><figcaption><b>Client</b></figcaption></figure><figure class="q"><blockquote>“Who's popular yesterday isn't popular today, we're looking for impact and what lasts longer and I feel like that's what God is doing through you (El Empire).”</blockquote><figcaption><b>Event decorator</b></figcaption></figure><figure class="q"><blockquote>“Nice work. Definitely looking to work with you on projects this year!!”</blockquote><figcaption><b>Photography and videography studio</b></figcaption></figure><figure class="q"><blockquote>“Sooo proud of you boo, this is beautiful and elegant. Now I know who to book for sureeee”</blockquote><figcaption><b>Supporter</b></figcaption></figure><figure class="q"><blockquote>“Wow!!!! The quality of this video. Its giving!!!”</blockquote><figcaption><b>Fellow creative</b></figcaption></figure></div></div>
+</section>
+
+<section id="founder">
+  <div class="wrap founder reveal">
+    <figure class="fphoto"><img src="img/x/founder-bw.jpg" alt="Fehin, founder of El Empire"><span class="fcorner"></span></figure>
+    <div>
+      <div class="eyebrow">A note from the founder</div>
+      <blockquote style="margin-top:1rem">"I've watched too many couples borrow someone else's culture on the most important day of their lives. I'm building a place where your own heritage leads, and where the creators who honor it are finally seen."</blockquote>
+      <div class="sig">Fehin · Founder, El Empire</div>
+      <p class="faith">Built with faith, family and culture at the center.</p>
+      <div class="why">
+        <p>I started El Empire in 2022 with one belief: when a family comes together to celebrate, their culture should lead, not be an afterthought.</p>
+        <p>Over the years I've designed celebrations around couples' and families' own traditions, and I kept meeting gifted creators whose work deserved a bigger stage. El Empire brings those two worlds together, across every culture and every blend of cultures.</p>
+        <p>The name carries my faith. "El" is the Hebrew word for God, and everything here is built on that foundation, with family and culture right beside it.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap reveal">
+    <img src="img/logo.png" alt="" style="width:92px;margin:0 auto">
+    <h2>Be the first to know.</h2>
+    <a class="btn" href="#join">Join the waitlist</a>
+    <div class="icons big"><a href="https://www.instagram.com/theelempire" target="_blank" rel="noopener" aria-label="El Empire on Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@theelempire" target="_blank" rel="noopener" aria-label="El Empire on TikTok" title="TikTok"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5 0-2.9-.4-4-1.2v6.3c0 3.5-2.6 5.8-5.8 5.8S5 18.6 5 15.4c0-3.4 2.9-5.9 6.4-5.5v3.3c-1.6-.4-3.1.6-3.1 2.2 0 1.3 1 2.3 2.4 2.3 1.5 0 2.5-1 2.5-2.7V3h3.4z"/></svg></a><a href="https://www.youtube.com/@theelempire" target="_blank" rel="noopener" aria-label="El Empire on YouTube" title="YouTube"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 8.2c-.2-1.6-1-2.7-2.6-2.9C16.9 5 12 5 12 5s-4.9 0-7.4.3C3 5.5 2.2 6.6 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.6 1 2.7 2.6 2.9 2.5.3 7.4.3 7.4.3s4.9 0 7.4-.3c1.6-.2 2.4-1.3 2.6-2.9.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15.2V8.8l5.4 3.2-5.4 3.2z"/></svg></a><a href="https://www.facebook.com/TheElEmpire/" target="_blank" rel="noopener" aria-label="El Empire on Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg></a><a href="https://x.com/theelempire" target="_blank" rel="noopener" aria-label="El Empire on X" title="X"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a><a href="https://www.linkedin.com/in/elempire/" target="_blank" rel="noopener" aria-label="El Empire on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.9 8.7H3.6V20h3.3V8.7zM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.6c0-3-1.6-5.1-4.4-5.1-1.5 0-2.5.8-2.9 1.6V8.7H10V20h3.3v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.3v-6.4z"/></svg></a></div><p class="fl2" style="margin-top:1rem">Follow <b>@theelempire</b> and turn on notifications 🔔 · <a href="mailto:elempireco@gmail.com">elempireco@gmail.com</a></p>
+  </div>
+</section>
+<footer>© 2027 El Empire LLC · All rights reserved</footer>
+
+<script>
+const COUNTRIES=['Select a country',"Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi","Cabo Verde","Cambodia","Cameroon","Canada","Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo (Republic)","Costa Rica","Côte d’Ivoire","Croatia","Cuba","Cyprus","Czechia","DR Congo","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Korea","North Macedonia","Norway","Oman","Pakistan","Palau","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Puerto Rico","Qatar","Romania","Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia","Saint Vincent and the Grenadines","Samoa","San Marino","São Tomé and Príncipe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo","Tonga","Trinidad and Tobago","Tunisia","Türkiye","Turkmenistan","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe","Other"];
+const CULTS=[["West Africa", ["Yoruba", "Igbo", "Hausa", "Fulani", "Edo / Bini", "Esan", "Urhobo", "Isoko", "Itsekiri", "Ijaw", "Efik", "Ibibio", "Annang", "Tiv", "Idoma", "Igala", "Nupe", "Kanuri", "Akan", "Ashanti", "Fante", "Ewe", "Ga", "Dagomba", "Baoulé", "Bété", "Dioula", "Wolof", "Serer", "Mandinka", "Bambara", "Soninke", "Susu", "Mende", "Temne", "Krio", "Kru", "Kpelle", "Fon", "Mina", "Mossi", "Cape Verdean"]], ["Central Africa", ["Bamileke", "Duala", "Bassa", "Beti / Ewondo", "Fang", "Kongo", "Luba", "Mongo", "Lingala-speaking", "Sara", "Ovimbundu", "Mbundu"]], ["East Africa + Horn", ["Habesha", "Kikuyu", "Luo", "Luhya", "Kalenjin", "Kamba", "Maasai", "Swahili", "Baganda", "Banyankole", "Chagga", "Sukuma", "Haya", "Banyarwanda", "Barundi", "Amhara", "Oromo", "Tigrayan", "Gurage", "Tigrinya", "Tigre", "Somali", "Afar", "Sudanese", "Nubian", "Dinka", "Nuer"]], ["Southern Africa", ["Zulu", "Xhosa", "Sotho", "Tswana", "Pedi", "Venda", "Tsonga", "Ndebele", "Swazi", "Shona", "Chewa", "Bemba", "Tonga", "Lozi", "Herero", "Ovambo", "Himba", "Malagasy", "Cape Malay"]], ["North Africa", ["Amazigh / Berber", "Arab North African", "Egyptian", "Tuareg", "Moroccan", "Algerian", "Tunisian", "Libyan"]], ["Diaspora", ["African American", "Gullah Geechee", "Black British", "Afro-European", "Afro-Canadian", "Jamaican", "Trinidadian + Tobagonian", "Haitian", "Bahamian", "Barbadian", "Grenadian", "Guyanese", "Belizean", "Garifuna", "Afro-Brazilian", "Afro-Colombian", "Afro-Cuban", "Afro-Dominican", "Afro-Puerto Rican", "Afro-Mexican", "Afro-Peruvian", "Afro-Venezuelan", "Siddi (Afro-Indian)", "Afro-Arab"]], ["Also", ["Mixed / multicultural", "Other"]]];
+const CRAFTS=[
+['Media artists',['Wedding photographer','Wedding videographer or filmmaker','Content creator (same-day reels)','Drone operator|aerial','Photo or video editor|retoucher colorist','Traditional engagement or portrait photographer|pre-wedding','Livestream crew|streaming','Podcaster or host|media']],
+['Digital + visual artists',['AI artist or AI illustrator|ai creator','Graphic designer|logo branding','Illustrator or live painter|sketch','Invitation or stationery designer|cards','Motion designer or animator','Web designer','Calligrapher or signage artist|signs lettering']],
+['Makeup, skin + nails',['Makeup artist|mua beauty glam','Nail artist|manicure','Henna or mehndi artist|laali lalle','Lash or brow artist','Skincare specialist|facial esthetician','Body or face painter|uli']],
+['Hair',['Hair stylist|bridal hair','Natural hair stylist|braider loc','Braider','Wig maker or stylist','Barber or groom\u2019s grooming']],
+['Head tying + draping',['Gele artist (Nigeria)|head tie headtie auto gele','Duku stylist (Ghana)|head wrap headtie','Moussor stylist (Senegal)|head wrap headtie musor','Doek stylist (Southern Africa)|head wrap headtie','Kilemba stylist (East Africa)|head wrap turban headtie','Netela draping (Ethiopia + Eritrea)|habesha','Turban or groom\u2019s cap stylist|fila','Head wrap stylist (all styles)|gele headtie']],
+['Fashion',['Fashion designer|couture','Bridal gown designer|dress','Aso-oke weaver or designer','Aso-ebi vendor','Tailor or seamstress|sewing alterations','Menswear or agbada designer|suit groom','Fabric or lace vendor|ankara kente','Fashion or bridal stylist','Bridal assistant or dresser']],
+['Jewelry + accessories',['Bead maker|coral ileke','Jewelry designer','Fan, purse or accessory maker|hand fan','Shoe designer','Ring designer or jeweler']],
+['Planning',['Wedding planner','Day-of coordinator','Traditional wedding planner|engagement','Destination wedding planner','Event producer or manager','Alaga or traditional MC|alaga iduro ijoko okyeame']],
+['Decor + venue',['Decorator or event designer|decor','Florist|flowers','Venue|hall','Balloon artist','Draping','Rentals (tables, chairs, tents)|tent canopy linen','Eru iyawo or gift packaging|engagement gifts trays','Backdrop builder']],
+['Event production',['Event production company|venue production crew','Stage or set builder|staging','Lighting|lights uplighting','Sound or audio|speakers microphone','LED screens or projection|video wall av','Stage manager or run of show|show caller timeline','Setup and breakdown crew|load-in','Power or generators|electric','Special effects|cold sparks fog confetti']],
+['Food + drinks',['Caterer|food','Small chops|puff puff samosa finger food','Private chef','Cake maker|baker','Desserts or sweets','Bartender or mocktail bar|mixologist drinks','Palm wine or traditional drinks|zobo','Grill or suya stand|bbq','Food truck']],
+['Service staff',['Serving staff or waiters|servers','Ushers or hosts|hostess','Security','Cleaning crew','Valet or parking','Childcare or nanny|kids']],
+['Music + entertainment',['DJ','MC or host|emcee','Live band','Talking drummer|drums','Singer or choir|gospel','Dancers or cultural performers|atilogwu masquerade','Saxophonist or instrumentalist|violin','Photo booth or 360 booth']],
+['Travel, faith + more',['Car hire or limo|transport driver','Travel agent or guest hotels','Officiant or minister|pastor imam','Favors or souvenirs|gifts','Printing','Content or social media manager']]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const STATES={"Afghanistan":["Badakhshān","Baghlān","Balkh","Bādghīs","Bāmyān","Dāykundī","Farāh","Fāryāb","Ghaznī","Ghōr","Helmand","Herāt","Jowzjān","Kandahār","Khōst","Kunaṟ","Kunduz","Kābul","Kāpīsā","Laghmān","Lōgar","Nangarhār","Nīmrōz","Nūristān","Paktiyā","Paktīkā","Panjshayr","Parwān","Samangān","Sar-e Pul","Takhār","Uruzgān","Wardak","Zābul"],"Albania":["Berat","Dibër","Durrës","Elbasan","Fier","Gjirokastër","Korçë","Kukës","Lezhë","Shkodër","Tiranë","Vlorë"],"Algeria":["Adrar","Alger","Annaba","Aïn Defla","Aïn Témouchent","Batna","Biskra","Blida","Bordj Badji Mokhtar","Bordj Bou Arréridj","Bouira","Boumerdès","Béchar","Béjaïa","Béni Abbès","Chlef","Constantine","Djanet","Djelfa","El Bayadh","El Meghaier","El Meniaa","El Oued","El Tarf","Ghardaïa","Guelma","Illizi","In Guezzam","In Salah","Jijel","Khenchela","Laghouat","M'sila","Mascara","Mila","Mostaganem","Médéa","Naama","Oran","Ouargla","Ouled Djellal","Oum el Bouaghi","Relizane","Saïda","Sidi Bel Abbès","Skikda","Souk Ahras","Sétif","Tamanrasset","Tiaret","Timimoun","Tindouf","Tipaza","Tissemsilt","Tizi Ouzou","Tlemcen","Touggourt","Tébessa"],"Andorra":["Andorra la Vella","Canillo","Encamp","Escaldes-Engordany","La Massana","Ordino","Sant Julià de Lòria"],"Angola":["Bengo","Benguela","Bié","Cabinda","Cuando Cubango","Cuanza-Norte","Cuanza-Sul","Cunene","Huambo","Huíla","Luanda","Lunda-Norte","Lunda-Sul","Malange","Moxico","Namibe","Uíge","Zaire"],"Antigua and Barbuda":["Barbuda","Redonda","Saint George","Saint John","Saint Mary","Saint Paul","Saint Peter","Saint Philip"],"Argentina":["Buenos Aires","Catamarca","Chaco","Chubut","Ciudad Autónoma de Buenos Aires","Corrientes","Córdoba","Entre Ríos","Formosa","Jujuy","La Pampa","La Rioja","Mendoza","Misiones","Neuquén","Río Negro","Salta","San Juan","San Luis","Santa Cruz","Santa Fe","Santiago del Estero","Tierra del Fuego","Tucumán"],"Armenia":["Aragac̣otn","Ararat","Armavir","Erevan","Geġark'unik'","Kotayk'","Loṙi","Syunik'","Tavuš","Vayoć Jor","Širak"],"Australia":["Australian Capital Territory","New South Wales","Northern Territory","Queensland","South Australia","Tasmania","Victoria","Western Australia"],"Austria":["Burgenland","Kärnten","Niederösterreich","Oberösterreich","Salzburg","Steiermark","Tirol","Vorarlberg","Wien"],"Azerbaijan":["Abşeron","Astara","Ağcabədi","Ağdam","Ağdaş","Ağstafa","Ağsu","Bakı","Balakən","Beyləqan","Biləsuvar","Bərdə","Cəbrayıl","Cəlilabad","Daşkəsən","Füzuli","Goranboy","Göygöl","Göyçay","Gədəbəy","Gəncə","Hacıqabul","Kürdəmir","Kəlbəcər","Laçın","Lerik","Lənkəran","Masallı","Mingəçevir","Naftalan","Naxçıvan","Neftçala","Oğuz","Qax","Qazax","Qobustan","Quba","Qubadlı","Qusar","Qəbələ","Saatlı","Sabirabad","Salyan","Samux","Siyəzən","Sumqayıt","Tovuz","Tərtər","Ucar","Xankəndi","Xaçmaz","Xocalı","Xocavənd","Xızı","Yardımlı","Yevlax","Zaqatala","Zəngilan","Zərdab","İmişli","İsmayıllı","Şabran","Şamaxı","Şirvan","Şuşa","Şəki","Şəmkir"],"Bahamas":["Acklins","Berry Islands","Bimini","Black Point","Cat Island","Central Abaco","Central Andros","Central Eleuthera","City of Freeport","Crooked Island and Long Cay","East Grand Bahama","Exuma","Grand Cay","Harbour Island","Hope Town","Inagua","Long Island","Mangrove Cay","Mayaguana","Moore's Island","New Providence","North Abaco","North Andros","North Eleuthera","Ragged Island","Rum Cay","San Salvador","South Abaco","South Andros","South Eleuthera","Spanish Wells","West Grand Bahama"],"Bahrain":["Al Janūbīyah","Al Muḩarraq","Al ‘Āşimah","Ash Shamālīyah"],"Bangladesh":["Barishal","Chattogram","Dhaka","Khulna","Mymensingh","Rajshahi","Rangpur","Sylhet"],"Barbados":["Christ Church","Saint Andrew","Saint George","Saint James","Saint John","Saint Joseph","Saint Lucy","Saint Michael","Saint Peter","Saint Philip","Saint Thomas"],"Belarus":["Bresckaja voblasć","Homieĺskaja voblasć","Horad Minsk","Hrodzienskaja voblasć","Mahilioŭskaja voblasć","Minskaja voblasć","Viciebskaja voblasć"],"Belgium":["Bruxelles-Capitale, Région de","Vlaams Gewest","wallonne, Région"],"Belize":["Belize","Cayo","Corozal","Orange Walk","Stann Creek","Toledo"],"Benin":["Alibori","Atacora","Atlantique","Borgou","Collines","Couffo","Donga","Littoral","Mono","Ouémé","Plateau","Zou"],"Bhutan":["Bumthang","Chhukha","Dagana","Gasa","Haa","Lhuentse","Monggar","Paro","Pema Gatshel","Punakha","Samdrup Jongkhar","Samtse","Sarpang","Thimphu","Trashi Yangtse","Trashigang","Trongsa","Tsirang","Wangdue Phodrang","Zhemgang"],"Bolivia":["Chuquisaca","Cochabamba","El Beni","La Paz","Oruro","Pando","Potosí","Santa Cruz","Tarija"],"Bosnia and Herzegovina":["Brčko distrikt","Federacija Bosne i Hercegovine","Republika Srpska"],"Botswana":["Central","Chobe","Francistown","Gaborone","Ghanzi","Jwaneng","Kgalagadi","Kgatleng","Kweneng","Lobatse","North East","North West","Selibe Phikwe","South East","Southern","Sowa Town"],"Brazil":["Acre","Alagoas","Amapá","Amazonas","Bahia","Ceará","Distrito Federal","Espírito Santo","Goiás","Maranhão","Mato Grosso","Mato Grosso do Sul","Minas Gerais","Paraná","Paraíba","Pará","Pernambuco","Piauí","Rio Grande do Norte","Rio Grande do Sul","Rio de Janeiro","Rondônia","Roraima","Santa Catarina","Sergipe","São Paulo","Tocantins"],"Brunei":["Belait","Brunei-Muara","Temburong","Tutong"],"Bulgaria":["Blagoevgrad","Burgas","Dobrich","Gabrovo","Haskovo","Kardzhali","Kyustendil","Lovech","Montana","Pazardzhik","Pernik","Pleven","Plovdiv","Razgrad","Ruse","Shumen","Silistra","Sliven","Smolyan","Sofia","Sofia (stolitsa)","Stara Zagora","Targovishte","Varna","Veliko Tarnovo","Vidin","Vratsa","Yambol"],"Burkina Faso":["Boucle du Mouhoun","Cascades","Centre","Centre-Est","Centre-Nord","Centre-Ouest","Centre-Sud","Est","Hauts-Bassins","Nord","Plateau-Central","Sahel","Sud-Ouest"],"Burundi":["Bubanza","Bujumbura Mairie","Bujumbura Rural","Bururi","Cankuzo","Cibitoke","Gitega","Karuzi","Kayanza","Kirundo","Makamba","Muramvya","Muyinga","Mwaro","Ngozi","Rumonge","Rutana","Ruyigi"],"Cabo Verde":["Ilhas de Barlavento","Ilhas de Sotavento"],"Cambodia":["Baat Dambang","Banteay Mean Choăy","Kaeb","Kampong Chaam","Kampong Chhnang","Kampong Spueu","Kampong Thum","Kampot","Kandaal","Kaoh Kong","Kracheh","Mondol Kiri","Otdar Mean Chey","Pailin","Phnom Penh","Pousaat","Preah Sihanouk","Preah Vihear","Prey Veaeng","Rotanak Kiri","Siem Reab","Stueng Traeng","Svaay Rieng","Taakaev","Tbong Khmum"],"Cameroon":["Adamaoua","Centre","East","Far North","Littoral","North","North-West","South","South-West","West"],"Canada":["Alberta","British Columbia","Manitoba","New Brunswick","Newfoundland and Labrador","Northwest Territories","Nova Scotia","Nunavut","Ontario","Prince Edward Island","Quebec","Saskatchewan","Yukon"],"Central African Republic":["Bamingui-Bangoran","Bangui","Basse-Kotto","Gribingui","Haut-Mbomou","Haute-Kotto","Haute-Sangha / Mambéré-Kadéï","Kémo-Gribingui","Lobaye","Mbomou","Nana-Mambéré","Ombella-Mpoko","Ouaka","Ouham","Ouham-Pendé","Sangha","Vakaga"],"Chad":["Bahr el Ghazal","Batha","Borkou","Chari-Baguirmi","Ennedi-Est","Ennedi-Ouest","Guéra","Hadjer Lamis","Kanem","Lac","Logone-Occidental","Logone-Oriental","Mandoul","Mayo-Kebbi-Est","Mayo-Kebbi-Ouest","Moyen-Chari","Ouaddaï","Salamat","Sila","Tandjilé","Tibesti","Ville de Ndjamena","Wadi Fira"],"Chile":["Aisén del General Carlos Ibañez del Campo","Antofagasta","Arica y Parinacota","Atacama","Biobío","Coquimbo","La Araucanía","Libertador General Bernardo O'Higgins","Los Lagos","Los Ríos","Magallanes","Maule","Región Metropolitana de Santiago","Tarapacá","Valparaíso","Ñuble"],"China":["Anhui Sheng","Beijing Shi","Chongqing Shi","Fujian Sheng","Gansu Sheng","Guangdong Sheng","Guangxi Zhuangzu Zizhiqu","Guizhou Sheng","Hainan Sheng","Hebei Sheng","Heilongjiang Sheng","Henan Sheng","Hong Kong SAR","Hubei Sheng","Hunan Sheng","Jiangsu Sheng","Jiangxi Sheng","Jilin Sheng","Liaoning Sheng","Macao SAR","Nei Mongol Zizhiqu","Ningxia Huizu Zizhiqu","Qinghai Sheng","Shaanxi Sheng","Shandong Sheng","Shanghai Shi","Shanxi Sheng","Sichuan Sheng","Taiwan Sheng","Tianjin Shi","Xinjiang Uygur Zizhiqu","Xizang Zizhiqu","Yunnan Sheng","Zhejiang Sheng"],"Colombia":["Amazonas","Antioquia","Arauca","Atlántico","Bolívar","Boyacá","Caldas","Caquetá","Casanare","Cauca","Cesar","Chocó","Cundinamarca","Córdoba","Distrito Capital de Bogotá","Guainía","Guaviare","Huila","La Guajira","Magdalena","Meta","Nariño","Norte de Santander","Putumayo","Quindío","Risaralda","San Andrés, Providencia y Santa Catalina","Santander","Sucre","Tolima","Valle del Cauca","Vaupés","Vichada"],"Comoros":["Anjouan","Grande Comore","Mohéli"],"Congo (Republic)":["Bouenza","Brazzaville","Cuvette","Cuvette-Ouest","Kouilou","Likouala","Lékoumou","Niari","Plateaux","Pointe-Noire","Pool","Sangha"],"Costa Rica":["Alajuela","Cartago","Guanacaste","Heredia","Limón","Puntarenas","San José"],"Côte d’Ivoire":["Abidjan","Bas-Sassandra","Comoé","Denguélé","Gôh-Djiboua","Lacs","Lagunes","Montagnes","Sassandra-Marahoué","Savanes","Vallée du Bandama","Woroba","Yamoussoukro","Zanzan"],"Croatia":["Bjelovarsko-bilogorska županija","Brodsko-posavska županija","Dubrovačko-neretvanska županija","Grad Zagreb","Istarska županija","Karlovačka županija","Koprivničko-križevačka županija","Krapinsko-zagorska županija","Ličko-senjska županija","Međimurska županija","Osječko-baranjska županija","Požeško-slavonska županija","Primorsko-goranska županija","Sisačko-moslavačka županija","Splitsko-dalmatinska županija","Varaždinska županija","Virovitičko-podravska županija","Vukovarsko-srijemska županija","Zadarska županija","Zagrebačka županija","Šibensko-kninska županija"],"Cuba":["Artemisa","Camagüey","Ciego de Ávila","Cienfuegos","Granma","Guantánamo","Holguín","Isla de la Juventud","La Habana","Las Tunas","Matanzas","Mayabeque","Pinar del Río","Sancti Spíritus","Santiago de Cuba","Villa Clara"],"Cyprus":["Ammochostos","Keryneia","Larnaka","Lefkosia","Lemesos","Pafos"],"Czechia":["Jihomoravský kraj","Jihočeský kraj","Karlovarský kraj","Kraj Vysočina","Královéhradecký kraj","Liberecký kraj","Moravskoslezský kraj","Olomoucký kraj","Pardubický kraj","Plzeňský kraj","Praha, Hlavní město","Středočeský kraj","Zlínský kraj","Ústecký kraj"],"DR Congo":["Bas-Uélé","Haut-Katanga","Haut-Lomami","Haut-Uélé","Ituri","Kasaï","Kasaï Central","Kasaï Oriental","Kinshasa","Kongo Central","Kwango","Kwilu","Lomami","Lualaba","Mai-Ndombe","Maniema","Mongala","Nord-Kivu","Nord-Ubangi","Sankuru","Sud-Kivu","Sud-Ubangi","Tanganyika","Tshopo","Tshuapa","Équateur"],"Denmark":["Hovedstaden","Midtjylland","Nordjylland","Sjælland","Syddanmark"],"Djibouti":["Ali Sabieh","Arta","Dikhil","Djibouti","Obock","Tadjourah"],"Dominica":["Saint Andrew","Saint David","Saint George","Saint John","Saint Joseph","Saint Luke","Saint Mark","Saint Patrick","Saint Paul","Saint Peter"],"Dominican Republic":["Cibao Nordeste","Cibao Noroeste","Cibao Norte","Cibao Sur","El Valle","Enriquillo","Higuamo","Ozama","Valdesia","Yuma"],"Ecuador":["Azuay","Bolívar","Carchi","Cañar","Chimborazo","Cotopaxi","El Oro","Esmeraldas","Galápagos","Guayas","Imbabura","Loja","Los Ríos","Manabí","Morona Santiago","Napo","Orellana","Pastaza","Pichincha","Santa Elena","Santo Domingo de los Tsáchilas","Sucumbíos","Tungurahua","Zamora Chinchipe"],"Egypt":["Ad Daqahlīyah","Al Baḩr al Aḩmar","Al Buḩayrah","Al Fayyūm","Al Gharbīyah","Al Iskandarīyah","Al Ismā'īlīyah","Al Jīzah","Al Minyā","Al Minūfīyah","Al Qalyūbīyah","Al Qāhirah","Al Uqşur","Al Wādī al Jadīd","As Suways","Ash Sharqīyah","Aswān","Asyūţ","Banī Suwayf","Būr Sa‘īd","Dumyāţ","Janūb Sīnā'","Kafr ash Shaykh","Maţrūḩ","Qinā","Shamāl Sīnā'","Sūhāj"],"El Salvador":["Ahuachapán","Cabañas","Chalatenango","Cuscatlán","La Libertad","La Paz","La Unión","Morazán","San Miguel","San Salvador","San Vicente","Santa Ana","Sonsonate","Usulután"],"Equatorial Guinea":["Région Continentale","Région Insulaire"],"Eritrea":["Al Awsaţ","Al Janūbī","Ansabā","Janūbī al Baḩrī al Aḩmar","Qāsh-Barkah","Shimālī al Baḩrī al Aḩmar"],"Estonia":["Harjumaa","Hiiumaa","Ida-Virumaa","Järvamaa","Jõgevamaa","Lääne-Virumaa","Läänemaa","Pärnumaa","Põlvamaa","Raplamaa","Saaremaa","Tartumaa","Valgamaa","Viljandimaa","Võrumaa"],"Eswatini":["Hhohho","Lubombo","Manzini","Shiselweni"],"Ethiopia":["Addis Ababa","Afar","Amara","Benshangul-Gumaz","Dire Dawa","Gambela Peoples","Harari People","Oromia","Sidama","Somali","Southern Nations, Nationalities and Peoples","Southwest Ethiopia Peoples","Tigrai"],"Fiji":["Central","Eastern","Northern","Rotuma","Western"],"Finland":["Etelä-Karjala","Etelä-Pohjanmaa","Etelä-Savo","Kainuu","Kanta-Häme","Keski-Pohjanmaa","Keski-Suomi","Kymenlaakso","Landskapet Åland","Lappi","Pirkanmaa","Pohjanmaa","Pohjois-Karjala","Pohjois-Pohjanmaa","Pohjois-Savo","Päijät-Häme","Satakunta","Uusimaa","Varsinais-Suomi"],"France":["Auvergne-Rhône-Alpes","Bourgogne-Franche-Comté","Bretagne","Centre-Val de Loire","Clipperton","Corse","Grand-Est","Guadeloupe","Guyane (française)","Hauts-de-France","La Réunion","Martinique","Mayotte","Normandie","Nouvelle-Aquitaine","Nouvelle-Calédonie","Occitanie","Pays-de-la-Loire","Polynésie française","Provence-Alpes-Côte-d’Azur","Saint-Barthélemy","Saint-Martin","Saint-Pierre-et-Miquelon","Terres australes françaises","Wallis-et-Futuna","Île-de-France"],"Gabon":["Estuaire","Haut-Ogooué","Moyen-Ogooué","Ngounié","Nyanga","Ogooué-Ivindo","Ogooué-Lolo","Ogooué-Maritime","Woleu-Ntem"],"Gambia":["Banjul","Central River","Lower River","North Bank","Upper River","Western"],"Georgia":["Abkhazia","Ajaria","Guria","Imereti","K'akheti","Kvemo Kartli","Mtskheta-Mtianeti","Rach'a-Lechkhumi-Kvemo Svaneti","Samegrelo-Zemo Svaneti","Samtskhe-Javakheti","Shida Kartli","Tbilisi"],"Germany":["Baden-Württemberg","Bayern","Berlin","Brandenburg","Bremen","Hamburg","Hessen","Mecklenburg-Vorpommern","Niedersachsen","Nordrhein-Westfalen","Rheinland-Pfalz","Saarland","Sachsen","Sachsen-Anhalt","Schleswig-Holstein","Thüringen"],"Ghana":["Ahafo","Ashanti","Bono","Bono East","Central","Eastern","Greater Accra","North East","Northern","Oti","Savannah","Upper East","Upper West","Volta","Western","Western North"],"Greece":["Anatolikí Makedonía kai Thráki","Attikí","Dytikí Elláda","Dytikí Makedonía","Ionía Nísia","Kentrikí Makedonía","Kríti","Nótio Aigaío","Pelopónnisos","Stereá Elláda","Thessalía","Vóreio Aigaío","Ágion Óros","Ípeiros"],"Grenada":["Saint Andrew","Saint David","Saint George","Saint John","Saint Mark","Saint Patrick","Southern Grenadine Islands"],"Guatemala":["Alta Verapaz","Baja Verapaz","Chimaltenango","Chiquimula","El Progreso","Escuintla","Guatemala","Huehuetenango","Izabal","Jalapa","Jutiapa","Petén","Quetzaltenango","Quiché","Retalhuleu","Sacatepéquez","San Marcos","Santa Rosa","Sololá","Suchitepéquez","Totonicapán","Zacapa"],"Guinea":["Boké","Conakry","Faranah","Kankan","Kindia","Labé","Mamou","Nzérékoré"],"Guinea-Bissau":["Bissau","Leste","Norte","Sul"],"Guyana":["Barima-Waini","Cuyuni-Mazaruni","Demerara-Mahaica","East Berbice-Corentyne","Essequibo Islands-West Demerara","Mahaica-Berbice","Pomeroon-Supenaam","Potaro-Siparuni","Upper Demerara-Berbice","Upper Takutu-Upper Essequibo"],"Haiti":["Artibonite","Centre","Grande’Anse","Nippes","Nord","Nord-Est","Nord-Ouest","Ouest","Sud","Sud-Est"],"Honduras":["Atlántida","Choluteca","Colón","Comayagua","Copán","Cortés","El Paraíso","Francisco Morazán","Gracias a Dios","Intibucá","Islas de la Bahía","La Paz","Lempira","Ocotepeque","Olancho","Santa Bárbara","Valle","Yoro"],"Hungary":["Baranya","Borsod-Abaúj-Zemplén","Budapest","Bács-Kiskun","Békés","Békéscsaba","Csongrád-Csanád","Debrecen","Dunaújváros","Eger","Fejér","Győr","Győr-Moson-Sopron","Hajdú-Bihar","Heves","Hódmezővásárhely","Jász-Nagykun-Szolnok","Kaposvár","Kecskemét","Komárom-Esztergom","Miskolc","Nagykanizsa","Nyíregyháza","Nógrád","Pest","Pécs","Salgótarján","Somogy","Sopron","Szabolcs-Szatmár-Bereg","Szeged","Szekszárd","Szolnok","Szombathely","Székesfehérvár","Tatabánya","Tolna","Vas","Veszprém","Zala","Zalaegerszeg","Érd"],"Iceland":["Austurland","Höfuðborgarsvæði","Norðurland eystra","Norðurland vestra","Suðurland","Suðurnes","Vestfirðir","Vesturland"],"India":["Andaman and Nicobar Islands","Andhra Pradesh","Arunāchal Pradesh","Assam","Bihār","Chandīgarh","Chhattīsgarh","Delhi","Dādra and Nagar Haveli and Damān and Diu","Goa","Gujarāt","Haryāna","Himāchal Pradesh","Jammu and Kashmīr","Jhārkhand","Karnātaka","Kerala","Ladākh","Lakshadweep","Madhya Pradesh","Mahārāshtra","Manipur","Meghālaya","Mizoram","Nāgāland","Odisha","Puducherry","Punjab","Rājasthān","Sikkim","Tamil Nādu","Telangāna","Tripura","Uttar Pradesh","Uttarākhand","West Bengal"],"Indonesia":["Jawa","Kalimantan","Maluku","Nusa Tenggara","Papua","Sulawesi","Sumatera"],"Iran":["Alborz","Ardabīl","Būshehr","Chahār Maḩāl va Bakhtīārī","Eşfahān","Fārs","Golestān","Gīlān","Hamadān","Hormozgān","Kermān","Kermānshāh","Khorāsān-e Jonūbī","Khorāsān-e Raẕavī","Khorāsān-e Shomālī","Khūzestān","Kohgīlūyeh va Bowyer Aḩmad","Kordestān","Lorestān","Markazī","Māzandarān","Qazvīn","Qom","Semnān","Sīstān va Balūchestān","Tehrān","Yazd","Zanjān","Āz̄ārbāyjān-e Ghārbī","Āz̄ārbāyjān-e Shārqī","Īlām"],"Iraq":["Al Anbār","Al Başrah","Al Muthanná","Al Qādisīyah","An Najaf","Baghdād","Bābil","Dhī Qār","Diyālá","Iqlīm Kūrdistān","Karbalā’","Kirkūk","Maysān","Nīnawá","Wāsiţ","Şalāḩ ad Dīn"],"Ireland":["Connaught","Leinster","Munster","Ulster"],"Israel":["Al Awsaţ","Al Janūbī","Al Quds","Ash Shamālī","Tall Abīb","Ḩayfā"],"Italy":["Abruzzo","Basilicata","Calabria","Campania","Emilia-Romagna","Friuli Venezia Giulia","Lazio","Liguria","Lombardia","Marche","Molise","Piemonte","Puglia","Sardegna","Sicilia","Toscana","Trentino-Alto Adige","Umbria","Valle d'Aosta","Veneto"],"Jamaica":["Clarendon","Hanover","Kingston","Manchester","Portland","Saint Andrew","Saint Ann","Saint Catherine","Saint Elizabeth","Saint James","Saint Mary","Saint Thomas","Trelawny","Westmoreland"],"Japan":["Aichi","Akita","Aomori","Chiba","Ehime","Fukui","Fukuoka","Fukushima","Gifu","Gunma","Hiroshima","Hokkaido","Hyogo","Ibaraki","Ishikawa","Iwate","Kagawa","Kagoshima","Kanagawa","Kochi","Kumamoto","Kyoto","Mie","Miyagi","Miyazaki","Nagano","Nagasaki","Nara","Niigata","Oita","Okayama","Okinawa","Osaka","Saga","Saitama","Shiga","Shimane","Shizuoka","Tochigi","Tokushima","Tokyo","Tottori","Toyama","Wakayama","Yamagata","Yamaguchi","Yamanashi"],"Jordan":["Al Balqā’","Al Karak","Al Mafraq","Al ‘Aqabah","Al ‘A̅şimah","Az Zarqā’","Aţ Ţafīlah","Irbid","Jarash","Ma‘ān","Mādabā","‘Ajlūn"],"Kazakhstan":["Abay oblysy","Almaty","Almaty oblysy","Aqmola oblysy","Aqtöbe oblysy","Astana","Atyraū oblysy","Batys Qazaqstan oblysy","Mangghystaū oblysy","Pavlodar oblysy","Qaraghandy oblysy","Qostanay oblysy","Qyzylorda oblysy","Shyghys Qazaqstan oblysy","Shymkent","Soltüstik Qazaqstan oblysy","Türkistan oblysy","Ulytaū oblysy","Zhambyl oblysy","Zhetisū oblysy"],"Kenya":["Baringo","Bomet","Bungoma","Busia","Elgeyo/Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi City","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita/Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"],"Kiribati":["Gilbert Islands","Line Islands","Phoenix Islands"],"Kuwait":["Al Aḩmadī","Al Farwānīyah","Al Jahrā’","Al ‘Āşimah","Mubārak al Kabīr","Ḩawallī"],"Kyrgyzstan":["Batken","Bishkek Shaary","Chüy","Jalal-Abad","Naryn","Osh","Osh Shaary","Talas","Ysyk-Köl"],"Laos":["Attapu","Bokèo","Bolikhamxai","Champasak","Houaphan","Khammouan","Louang Namtha","Louangphabang","Oudômxai","Phôngsali","Salavan","Savannakhét","Viangchan","Xaignabouli","Xaisômboun","Xiangkhouang","Xékong"],"Latvia":["Aizkraukles novads","Alūksnes novads","Augšdaugavas novads","Balvu novads","Bauskas novads","Cēsu novads","Daugavpils","Dienvidkurzemes Novads","Dobeles novads","Gulbenes novads","Jelgava","Jelgavas novads","Jēkabpils novads","Jūrmala","Krāslavas novads","Kuldīgas novads","Liepāja","Limbažu novads","Ludzas novads","Līvānu novads","Madonas novads","Mārupes novads","Ogres novads","Olaines novads","Preiļu novads","Ropažu novads","Rēzekne","Rēzeknes novads","Rīga","Salaspils novads","Saldus novads","Saulkrastu novads","Siguldas novads","Smiltenes novads","Talsu novads","Tukuma novads","Valkas novads","Valmieras Novads","Varakļānu novads","Ventspils","Ventspils novads","Ādažu novads","Ķekavas novads"],"Lebanon":["Al Biqā‘","Al Janūb","An Nabaţīyah","Ash Shimāl","Bayrūt","B‘alabak-Al Hirmil","Jabal Lubnān","‘Akkār"],"Lesotho":["Berea","Botha-Bothe","Leribe","Mafeteng","Maseru","Mohale's Hoek","Mokhotlong","Qacha's Nek","Quthing","Thaba-Tseka"],"Liberia":["Bomi","Bong","Gbarpolu","Grand Bassa","Grand Cape Mount","Grand Gedeh","Grand Kru","Lofa","Margibi","Maryland","Montserrado","Nimba","River Cess","River Gee","Sinoe"],"Libya":["Al Buţnān","Al Jabal al Akhḑar","Al Jabal al Gharbī","Al Jafārah","Al Jufrah","Al Kufrah","Al Marj","Al Marqab","Al Wāḩāt","An Nuqāţ al Khams","Az Zāwiyah","Banghāzī","Darnah","Ghāt","Mişrātah","Murzuq","Nālūt","Sabhā","Surt","Wādī al Ḩayāt","Wādī ash Shāţi’","Ţarābulus"],"Liechtenstein":["Balzers","Eschen","Gamprin","Mauren","Planken","Ruggell","Schaan","Schellenberg","Triesen","Triesenberg","Vaduz"],"Lithuania":["Alytaus apskritis","Kauno apskritis","Klaipėdos apskritis","Marijampolės apskritis","Panevėžio apskritis","Tauragės apskritis","Telšių apskritis","Utenos apskritis","Vilniaus apskritis","Šiaulių apskritis"],"Luxembourg":["Capellen","Clervaux","Diekirch","Echternach","Esch-sur-Alzette","Grevenmacher","Luxembourg","Mersch","Redange","Remich","Vianden","Wiltz"],"Madagascar":["Antananarivo","Antsiranana","Fianarantsoa","Mahajanga","Toamasina","Toliara"],"Malawi":["Central Region","Northern Region","Southern Region"],"Malaysia":["Johor","Kedah","Kelantan","Melaka","Negeri Sembilan","Pahang","Perak","Perlis","Pulau Pinang","Sabah","Sarawak","Selangor","Terengganu","Wilayah Persekutuan Kuala Lumpur","Wilayah Persekutuan Labuan","Wilayah Persekutuan Putrajaya"],"Maldives":["Addu City","Faadhippolhu","Felidhu Atoll","Fuvammulah","Hahdhunmathi","Kolhumadulu","Male","Male Atoll","Mulaku Atoll","North Ari Atoll","North Huvadhu Atoll","North Maalhosmadulu","North Miladhunmadulu","North Nilandhe Atoll","North Thiladhunmathi","South Ari Atoll","South Huvadhu Atoll","South Maalhosmadulu","South Miladhunmadulu","South Nilandhe Atoll","South Thiladhunmathi"],"Mali":["Bamako","Gao","Kayes","Kidal","Koulikoro","Mopti","Ménaka","Sikasso","Ségou","Taoudénit","Tombouctou"],"Malta":["Attard","Balzan","Birgu","Birkirkara","Birżebbuġa","Bormla","Dingli","Fgura","Floriana","Fontana","Gudja","Għajnsielem","Għarb","Għargħur","Għasri","Għaxaq","Gżira","Iklin","Isla","Kalkara","Kerċem","Kirkop","Lija","Luqa","Marsa","Marsaskala","Marsaxlokk","Mdina","Mellieħa","Mosta","Mqabba","Msida","Mtarfa","Munxar","Mġarr","Nadur","Naxxar","Paola","Pembroke","Pietà","Qala","Qormi","Qrendi","Rabat Gozo","Rabat Malta","Safi","Saint John","Saint Julian's","Saint Lawrence","Saint Lucia's","Saint Paul's Bay","Sannat","Santa Venera","Siġġiewi","Sliema","Swieqi","Ta' Xbiex","Tarxien","Valletta","Xagħra","Xewkija","Xgħajra","Ħamrun","Żabbar","Żebbuġ Gozo","Żebbuġ Malta","Żejtun","Żurrieq"],"Marshall Islands":["Ralik chain","Ratak chain"],"Mauritania":["Adrar","Assaba","Brakna","Dakhlet Nouâdhibou","Gorgol","Guidimaka","Hodh ech Chargui","Hodh el Gharbi","Inchiri","Nouakchott Nord","Nouakchott Ouest","Nouakchott Sud","Tagant","Tiris Zemmour","Trarza"],"Mauritius":["Agalega Islands","Black River","Cargados Carajos Shoals","Flacq","Grand Port","Moka","Pamplemousses","Plaines Wilhems","Port Louis","Rivière du Rempart","Rodrigues Island","Savanne"],"Mexico":["Aguascalientes","Baja California","Baja California Sur","Campeche","Chiapas","Chihuahua","Ciudad de México","Coahuila de Zaragoza","Colima","Durango","Guanajuato","Guerrero","Hidalgo","Jalisco","Michoacán de Ocampo","Morelos","México","Nayarit","Nuevo León","Oaxaca","Puebla","Querétaro","Quintana Roo","San Luis Potosí","Sinaloa","Sonora","Tabasco","Tamaulipas","Tlaxcala","Veracruz de Ignacio de la Llave","Yucatán","Zacatecas"],"Micronesia":["Chuuk","Kosrae","Pohnpei","Yap"],"Moldova":["Anenii Noi","Basarabeasca","Bender","Briceni","Bălți","Cahul","Cantemir","Chișinău","Cimișlia","Criuleni","Călărași","Căușeni","Dondușeni","Drochia","Dubăsari","Edineț","Florești","Fălești","Glodeni","Găgăuzia, Unitatea teritorială autonomă (UTAG)","Hîncești","Ialoveni","Leova","Nisporeni","Ocnița","Orhei","Rezina","Rîșcani","Soroca","Strășeni","Stînga Nistrului, unitatea teritorială din","Sîngerei","Taraclia","Telenești","Ungheni","Șoldănești","Ștefan Vodă"],"Monaco":["Fontvieille","Jardin Exotique","La Colle","La Condamine","La Gare","La Source","Larvotto","Malbousquet","Monaco-Ville","Moneghetti","Monte-Carlo","Moulins","Port-Hercule","Saint-Roman","Sainte-Dévote","Spélugues","Vallon de la Rousse"],"Mongolia":["Arhangay","Bayan-Ölgiy","Bayanhongor","Bulgan","Darhan uul","Dornod","Dornogovĭ","Dundgovĭ","Dzavhan","Govĭ-Altay","Govĭ-Sümber","Hentiy","Hovd","Hövsgöl","Orhon","Selenge","Sühbaatar","Töv","Ulaanbaatar","Uvs","Ömnögovĭ","Övörhangay"],"Montenegro":["Andrijevica","Bar","Berane","Bijelo Polje","Budva","Cetinje","Danilovgrad","Gusinje","Herceg-Novi","Kolašin","Kotor","Mojkovac","Nikšić","Petnjica","Plav","Pljevlja","Plužine","Podgorica","Rožaje","Tivat","Tuzi","Ulcinj","Zeta","Šavnik","Žabljak"],"Morocco":["Béni Mellal-Khénifra","Casablanca-Settat","Dakhla-Oued Ed-Dahab (EH)","Drâa-Tafilalet","Fès-Meknès","Guelmim-Oued Noun (EH-partial)","L'Oriental","Laâyoune-Sakia El Hamra (EH-partial)","Marrakech-Safi","Rabat-Salé-Kénitra","Souss-Massa","Tanger-Tétouan-Al Hoceïma"],"Mozambique":["Cabo Delgado","Gaza","Inhambane","Manica","Maputo","Nampula","Niassa","Sofala","Tete","Zambézia"],"Myanmar":["Ayeyarwady","Bago","Chin","Kachin","Kayah","Kayin","Magway","Mandalay","Mon","Nay Pyi Taw","Rakhine","Sagaing","Shan","Tanintharyi","Yangon"],"Namibia":["//Karas","Erongo","Hardap","Kavango East","Kavango West","Khomas","Kunene","Ohangwena","Omaheke","Omusati","Oshana","Oshikoto","Otjozondjupa","Zambezi"],"Nauru":["Aiwo","Anabar","Anetan","Anibare","Baitsi","Boe","Buada","Denigomodu","Ewa","Ijuw","Meneng","Nibok","Uaboe","Yaren"],"Nepal":["Bagmati","Gandaki","Karnali","Koshi","Lumbini","Madhesh","Sudurpashchim"],"Netherlands":["Aruba","Bonaire","Curaçao","Drenthe","Flevoland","Fryslân","Gelderland","Groningen","Limburg","Noord-Brabant","Noord-Holland","Overijssel","Saba","Sint Eustatius","Sint Maarten","Utrecht","Zeeland","Zuid-Holland"],"New Zealand":["Auckland","Bay of Plenty","Canterbury","Chatham Islands Territory","Gisborne","Greater Wellington","Hawke's Bay","Manawatū-Whanganui","Marlborough","Nelson","Northland","Otago","Southland","Taranaki","Tasman","Waikato","West Coast"],"Nicaragua":["Boaco","Carazo","Chinandega","Chontales","Costa Caribe Norte","Costa Caribe Sur","Estelí","Granada","Jinotega","León","Madriz","Managua","Masaya","Matagalpa","Nueva Segovia","Rivas","Río San Juan"],"Niger":["Agadez","Diffa","Dosso","Maradi","Niamey","Tahoua","Tillabéri","Zinder"],"Nigeria":["Abia","FCT (Abuja)","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"],"North Korea":["Hamkyeongnamto","Hamkyeongpukto","Hwanghainamto","Hwanghaipukto","Jakangto","Kaeseong","Kangweonto","Nampho","Phyeongannamto","Phyeonganpukto","Phyeongyang","Raseon","Ryangkangto"],"North Macedonia":["Aerodrom †","Aračinovo","Berovo","Bitola","Bogdanci","Bogovinje","Bosilovo","Brvenica","Butel †","Centar Župa","Centar †","Debar","Debrca","Delčevo","Demir Hisar","Demir Kapija","Dojran","Dolneni","Gazi Baba †","Gevgelija","Gjorče Petrov †","Gostivar","Gradsko","Ilinden","Jegunovce","Karbinci","Karpoš †","Kavadarci","Kisela Voda †","Kičevo","Konče","Kočani","Kratovo","Kriva Palanka","Krivogaštani","Kruševo","Kumanovo","Lipkovo","Lozovo","Makedonska Kamenica","Makedonski Brod","Mavrovo i Rostuše","Mogila","Negotino","Novaci","Novo Selo","Ohrid","Pehčevo","Petrovec","Plasnica","Prilep","Probištip","Radoviš","Rankovce","Resen","Rosoman","Saraj †","Sopište","Staro Nagoričane","Struga","Strumica","Studeničani","Sveti Nikole","Tearce","Tetovo","Valandovo","Vasilevo","Veles","Vevčani","Vinica","Vrapčište","Zelenikovo","Zrnovci","Čair †","Čaška","Češinovo-Obleševo","Čučer-Sandevo","Štip","Šuto Orizari †","Želino"],"Norway":["Agder","Innlandet","Jan Mayen (Arctic Region)","Møre og Romsdal","Nordland","Oslo","Rogaland","Svalbard (Arctic Region)","Troms og Finnmark","Trøndelag","Vestfold og Telemark","Vestland","Viken"],"Oman":["Ad Dākhilīyah","Al Buraymī","Al Wusţá","Az̧ Z̧āhirah","Janūb al Bāţinah","Janūb ash Sharqīyah","Masqaţ","Musandam","Shamāl al Bāţinah","Shamāl ash Sharqīyah","Z̧ufār"],"Pakistan":["Azad Jammu and Kashmir","Balochistan","Gilgit-Baltistan","Islamabad","Khyber Pakhtunkhwa","Punjab","Sindh"],"Palau":["Aimeliik","Airai","Angaur","Hatohobei","Kayangel","Koror","Melekeok","Ngaraard","Ngarchelong","Ngardmau","Ngatpang","Ngchesar","Ngeremlengui","Ngiwal","Peleliu","Sonsorol"],"Palestine":["Bethlehem","Deir El Balah","Gaza","Hebron","Jenin","Jericho and Al Aghwar","Jerusalem","Khan Yunis","Nablus","North Gaza","Qalqilya","Rafah","Ramallah","Salfit","Tubas","Tulkarm"],"Panama":["Bocas del Toro","Chiriquí","Coclé","Colón","Darién","Emberá","Guna Yala","Herrera","Los Santos","Naso Tjër Di","Ngäbe-Buglé","Panamá","Panamá Oeste","Veraguas"],"Papua New Guinea":["Bougainville","Central","Chimbu","East New Britain","East Sepik","Eastern Highlands","Enga","Gulf","Hela","Jiwaka","Madang","Manus","Milne Bay","Morobe","National Capital District (Port Moresby)","New Ireland","Northern","Southern Highlands","West New Britain","West Sepik","Western","Western Highlands"],"Paraguay":["Alto Paraguay","Alto Paraná","Amambay","Asunción","Boquerón","Caaguazú","Caazapá","Canindeyú","Central","Concepción","Cordillera","Guairá","Itapúa","Misiones","Paraguarí","Presidente Hayes","San Pedro","Ñeembucú"],"Peru":["Amazonas","Ancash","Apurímac","Arequipa","Ayacucho","Cajamarca","Cusco","El Callao","Huancavelica","Huánuco","Ica","Junín","La Libertad","Lambayeque","Lima","Loreto","Madre de Dios","Moquegua","Municipalidad Metropolitana de Lima","Pasco","Piura","Puno","San Martín","Tacna","Tumbes","Ucayali"],"Philippines":["Autonomous Region in Muslim Mindanao (ARMM)","Bicol (Region V)","Cagayan Valley (Region II)","Calabarzon (Region IV-A)","Caraga (Region XIII)","Central Luzon (Region III)","Central Visayas (Region VII)","Cordillera Administrative Region (CAR)","Davao (Region XI)","Eastern Visayas (Region VIII)","Ilocos (Region I)","Mimaropa (Region IV-B)","National Capital Region","Northern Mindanao (Region X)","Soccsksargen (Region XII)","Western Visayas (Region VI)","Zamboanga Peninsula (Region IX)"],"Poland":["Dolnośląskie","Kujawsko-Pomorskie","Lubelskie","Lubuskie","Mazowieckie","Małopolskie","Opolskie","Podkarpackie","Podlaskie","Pomorskie","Warmińsko-Mazurskie","Wielkopolskie","Zachodniopomorskie","Łódzkie","Śląskie","Świętokrzyskie"],"Portugal":["Aveiro","Beja","Braga","Bragança","Castelo Branco","Coimbra","Faro","Guarda","Leiria","Lisboa","Portalegre","Porto","Região Autónoma da Madeira","Região Autónoma dos Açores","Santarém","Setúbal","Viana do Castelo","Vila Real","Viseu","Évora"],"Qatar":["Ad Dawḩah","Al Khawr wa adh Dhakhīrah","Al Wakrah","Ar Rayyān","Ash Shamāl","Ash Shīḩānīyah","Az̧ Z̧a‘āyin","Umm Şalāl"],"Romania":["Alba","Arad","Argeș","Bacău","Bihor","Bistrița-Năsăud","Botoșani","Brașov","Brăila","București","Buzău","Caraș-Severin","Cluj","Constanța","Covasna","Călărași","Dolj","Dâmbovița","Galați","Giurgiu","Gorj","Harghita","Hunedoara","Ialomița","Iași","Ilfov","Maramureș","Mehedinți","Mureș","Neamț","Olt","Prahova","Satu Mare","Sibiu","Suceava","Sălaj","Teleorman","Timiș","Tulcea","Vaslui","Vrancea","Vâlcea"],"Russia":["Adygeya, Respublika","Altay, Respublika","Altayskiy kray","Amurskaya oblast'","Arkhangel'skaya oblast'","Astrakhanskaya oblast'","Bashkortostan, Respublika","Belgorodskaya oblast'","Bryanskaya oblast'","Buryatiya, Respublika","Chechenskaya Respublika","Chelyabinskaya oblast'","Chukotskiy avtonomnyy okrug","Chuvashskaya Respublika","Dagestan, Respublika","Ingushetiya, Respublika","Irkutskaya oblast'","Ivanovskaya oblast'","Kabardino-Balkarskaya Respublika","Kaliningradskaya oblast'","Kalmykiya, Respublika","Kaluzhskaya oblast'","Kamchatskiy kray","Karachayevo-Cherkesskaya Respublika","Kareliya, Respublika","Kemerovskaya oblast'","Khabarovskiy kray","Khakasiya, Respublika","Khanty-Mansiyskiy avtonomnyy okrug","Kirovskaya oblast'","Komi, Respublika","Kostromskaya oblast'","Krasnodarskiy kray","Krasnoyarskiy kray","Kurganskaya oblast'","Kurskaya oblast'","Leningradskaya oblast'","Lipetskaya oblast'","Magadanskaya oblast'","Mariy El, Respublika","Mordoviya, Respublika","Moskovskaya oblast'","Moskva","Murmanskaya oblast'","Nenetskiy avtonomnyy okrug","Nizhegorodskaya oblast'","Novgorodskaya oblast'","Novosibirskaya oblast'","Omskaya oblast'","Orenburgskaya oblast'","Orlovskaya oblast'","Penzenskaya oblast'","Permskiy kray","Primorskiy kray","Pskovskaya oblast'","Rostovskaya oblast'","Ryazanskaya oblast'","Saha, Respublika","Sakhalinskaya oblast'","Samarskaya oblast'","Sankt-Peterburg","Saratovskaya oblast'","Severnaya Osetiya, Respublika","Smolenskaya oblast'","Stavropol'skiy kray","Sverdlovskaya oblast'","Tambovskaya oblast'","Tatarstan, Respublika","Tomskaya oblast'","Tul'skaya oblast'","Tverskaya oblast'","Tyumenskaya oblast'","Tyva, Respublika","Udmurtskaya Respublika","Ul'yanovskaya oblast'","Vladimirskaya oblast'","Volgogradskaya oblast'","Vologodskaya oblast'","Voronezhskaya oblast'","Yamalo-Nenetskiy avtonomnyy okrug","Yaroslavskaya oblast'","Yevreyskaya avtonomnaya oblast'","Zabaykal'skiy kray"],"Rwanda":["City of Kigali","Eastern","Northern","Southern","Western"],"Saint Kitts and Nevis":["Nevis","Saint Kitts"],"Saint Lucia":["Anse la Raye","Canaries","Castries","Choiseul","Dennery","Gros Islet","Laborie","Micoud","Soufrière","Vieux Fort"],"Saint Vincent and the Grenadines":["Charlotte","Grenadines","Saint Andrew","Saint David","Saint George","Saint Patrick"],"Samoa":["A'ana","Aiga-i-le-Tai","Atua","Fa'asaleleaga","Gaga'emauga","Gagaifomauga","Palauli","Satupa'itea","Tuamasaga","Va'a-o-Fonoti","Vaisigano"],"San Marino":["Acquaviva","Borgo Maggiore","Chiesanuova","Città di San Marino","Domagnano","Faetano","Fiorentino","Montegiardino","Serravalle"],"São Tomé and Príncipe":["Cantagalo","Caué","Lembá","Lobata","Mé-Zóchi","Príncipe","Água Grande"],"Saudi Arabia":["'Asīr","Al Bāḩah","Al Jawf","Al Madīnah al Munawwarah","Al Qaşīm","Al Ḩudūd ash Shamālīyah","Ar Riyāḑ","Ash Sharqīyah","Jāzān","Makkah al Mukarramah","Najrān","Tabūk","Ḩā'il"],"Senegal":["Dakar","Diourbel","Fatick","Kaffrine","Kaolack","Kolda","Kédougou","Louga","Matam","Saint-Louis","Sédhiou","Tambacounda","Thiès","Ziguinchor"],"Serbia":["Beograd","Borski okrug","Braničevski okrug","Jablanički okrug","Kolubarski okrug","Kosovo-Metohija","Mačvanski okrug","Moravički okrug","Nišavski okrug","Pirotski okrug","Podunavski okrug","Pomoravski okrug","Pčinjski okrug","Rasinski okrug","Raški okrug","Toplički okrug","Vojvodina","Zaječarski okrug","Zlatiborski okrug","Šumadijski okrug"],"Seychelles":["Anse Boileau","Anse Etoile","Anse Royale","Anse aux Pins","Au Cap","Baie Lazare","Baie Sainte Anne","Beau Vallon","Bel Air","Bel Ombre","Cascade","English River","Glacis","Grand Anse Mahe","Grand Anse Praslin","Ile Perseverance I","Ile Perseverance II","La Digue","Les Mamelles","Mont Buxton","Mont Fleuri","Plaisance","Pointe Larue","Port Glaud","Roche Caiman","Saint Louis","Takamaka"],"Sierra Leone":["Eastern","North Western","Northern","Southern","Western Area (Freetown)"],"Singapore":["Central Singapore","North East","North West","South East","South West"],"Slovakia":["Banskobystrický kraj","Bratislavský kraj","Košický kraj","Nitriansky kraj","Prešovský kraj","Trenčiansky kraj","Trnavský kraj","Žilinský kraj"],"Solomon Islands":["Capital Territory (Honiara)","Central","Choiseul","Guadalcanal","Isabel","Makira-Ulawa","Malaita","Rennell and Bellona","Temotu","Western"],"Somalia":["Awdal","Bakool","Banaadir","Bari","Bay","Galguduud","Gedo","Hiiraan","Jubbada Dhexe","Jubbada Hoose","Mudug","Nugaal","Sanaag","Shabeellaha Dhexe","Shabeellaha Hoose","Sool","Togdheer","Woqooyi Galbeed"],"South Africa":["Eastern Cape","Free State","Gauteng","Kwazulu-Natal","Limpopo","Mpumalanga","North-West","Northern Cape","Western Cape"],"South Korea":["Busan-gwangyeoksi","Chungcheongbuk-do","Chungcheongnam-do","Daegu-gwangyeoksi","Daejeon-gwangyeoksi","Gangwon-teukbyeoljachido","Gwangju-gwangyeoksi","Gyeonggi-do","Gyeongsangbuk-do","Gyeongsangnam-do","Incheon-gwangyeoksi","Jeju-teukbyeoljachido","Jeollabuk-do","Jeollanam-do","Sejong","Seoul-teukbyeolsi","Ulsan-gwangyeoksi"],"South Sudan":["Central Equatoria","Eastern Equatoria","Jonglei","Lakes","Northern Bahr el Ghazal","Unity","Upper Nile","Warrap","Western Bahr el Ghazal","Western Equatoria"],"Spain":["Andalucía","Aragón","Asturias, Principado de","Canarias","Cantabria","Castilla y León","Castilla-La Mancha","Catalunya","Ceuta","Extremadura","Galicia","Illes Balears","La Rioja","Madrid, Comunidad de","Melilla","Murcia, Región de","Navarra, Comunidad Foral de","País Vasco","Valenciana, Comunidad"],"Sri Lanka":["Central Province","Eastern Province","North Central Province","North Western Province","Northern Province","Sabaragamuwa Province","Southern Province","Uva Province","Western Province"],"Sudan":["Blue Nile","Central Darfur","East Darfur","Gedaref","Gezira","Kassala","Khartoum","North Darfur","North Kordofan","Northern","Red Sea","River Nile","Sennar","South Darfur","South Kordofan","West Darfur","West Kordofan","White Nile"],"Suriname":["Brokopondo","Commewijne","Coronie","Marowijne","Nickerie","Para","Paramaribo","Saramacca","Sipaliwini","Wanica"],"Sweden":["Blekinge län","Dalarnas län","Gotlands län","Gävleborgs län","Hallands län","Jämtlands län","Jönköpings län","Kalmar län","Kronobergs län","Norrbottens län","Skåne län","Stockholms län","Södermanlands län","Uppsala län","Värmlands län","Västerbottens län","Västernorrlands län","Västmanlands län","Västra Götalands län","Örebro län","Östergötlands län"],"Switzerland":["Aargau","Appenzell Ausserrhoden","Appenzell Innerrhoden","Basel-Landschaft","Basel-Stadt","Berne","Fribourg","Genève","Glarus","Graubünden","Jura","Luzern","Neuchâtel","Nidwalden","Obwalden","Sankt Gallen","Schaffhausen","Schwyz","Solothurn","Thurgau","Ticino","Uri","Valais","Vaud","Zug","Zürich"],"Syria":["Al Lādhiqīyah","Al Qunayţirah","Al Ḩasakah","Ar Raqqah","As Suwaydā'","Dar'ā","Dayr az Zawr","Dimashq","Idlib","Rīf Dimashq","Ţarţūs","Ḩalab","Ḩamāh","Ḩimş"],"Taiwan":["Changhua","Chiayi","Hsinchu","Hualien","Kaohsiung","Keelung","Kinmen","Lienchiang","Miaoli","Nantou","New Taipei","Penghu","Pingtung","Taichung","Tainan","Taipei","Taitung","Taoyuan","Yilan","Yunlin"],"Tajikistan":["Dushanbe","Khatlon","Kŭhistoni Badakhshon","Sughd","nohiyahoi tobei jumhurí"],"Tanzania":["Arusha","Coast","Dar es Salaam","Dodoma","Geita","Iringa","Kagera","Katavi","Kigoma","Kilimanjaro","Lindi","Manyara","Mara","Mbeya","Morogoro","Mtwara","Mwanza","Njombe","Pemba North","Pemba South","Rukwa","Ruvuma","Shinyanga","Simiyu","Singida","Songwe","Tabora","Tanga","Zanzibar North","Zanzibar South","Zanzibar West"],"Thailand":["Amnat Charoen","Ang Thong","Bueng Kan","Buri Ram","Chachoengsao","Chai Nat","Chaiyaphum","Chanthaburi","Chiang Mai","Chiang Rai","Chon Buri","Chumphon","Kalasin","Kamphaeng Phet","Kanchanaburi","Khon Kaen","Krabi","Krung Thep Maha Nakhon","Lampang","Lamphun","Loei","Lop Buri","Mae Hong Son","Maha Sarakham","Mukdahan","Nakhon Nayok","Nakhon Pathom","Nakhon Phanom","Nakhon Ratchasima","Nakhon Sawan","Nakhon Si Thammarat","Nan","Narathiwat","Nong Bua Lam Phu","Nong Khai","Nonthaburi","Pathum Thani","Pattani","Phangnga","Phatthalung","Phatthaya","Phayao","Phetchabun","Phetchaburi","Phichit","Phitsanulok","Phra Nakhon Si Ayutthaya","Phrae","Phuket","Prachin Buri","Prachuap Khiri Khan","Ranong","Ratchaburi","Rayong","Roi Et","Sa Kaeo","Sakon Nakhon","Samut Prakan","Samut Sakhon","Samut Songkhram","Saraburi","Satun","Si Sa Ket","Sing Buri","Songkhla","Sukhothai","Suphan Buri","Surat Thani","Surin","Tak","Trang","Trat","Ubon Ratchathani","Udon Thani","Uthai Thani","Uttaradit","Yala","Yasothon"],"Timor-Leste":["Aileu","Ainaro","Baucau","Bobonaro","Cova Lima","Díli","Ermera","Lautém","Liquiça","Manatuto","Manufahi","Oé-Cusse Ambeno","Viqueque"],"Togo":["Centrale","Kara","Maritime (Région)","Plateaux","Savanes"],"Tonga":["'Eua","Ha'apai","Niuas","Tongatapu","Vava'u"],"Trinidad and Tobago":["Arima","Chaguanas","Couva-Tabaquite-Talparo","Diego Martin","Mayaro-Rio Claro","Penal-Debe","Point Fortin","Port of Spain","Princes Town","San Fernando","San Juan-Laventille","Sangre Grande","Siparia","Tobago","Tunapuna-Piarco"],"Tunisia":["Ben Arous","Bizerte","Béja","Gabès","Gafsa","Jendouba","Kairouan","Kasserine","Kébili","L'Ariana","La Manouba","Le Kef","Mahdia","Monastir","Médenine","Nabeul","Sfax","Sidi Bouzid","Siliana","Sousse","Tataouine","Tozeur","Tunis","Zaghouan"],"Türkiye":["Adana","Adıyaman","Afyonkarahisar","Aksaray","Amasya","Ankara","Antalya","Ardahan","Artvin","Aydın","Ağrı","Balıkesir","Bartın","Batman","Bayburt","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Denizli","Diyarbakır","Düzce","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkâri","Hatay","Isparta","Iğdır","Kahramanmaraş","Karabük","Karaman","Kars","Kastamonu","Kayseri","Kilis","Kocaeli","Konya","Kütahya","Kırklareli","Kırıkkale","Kırşehir","Malatya","Manisa","Mardin","Mersin","Muğla","Muş","Nevşehir","Niğde","Ordu","Osmaniye","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ","Tokat","Trabzon","Tunceli","Uşak","Van","Yalova","Yozgat","Zonguldak","Çanakkale","Çankırı","Çorum","İstanbul","İzmir","Şanlıurfa","Şırnak"],"Turkmenistan":["Ahal","Aşgabat","Balkan","Daşoguz","Lebap","Mary"],"Tuvalu":["Funafuti","Nanumaga","Nanumea","Niutao","Nui","Nukufetau","Nukulaelae","Vaitupu"],"Uganda":["Central","Eastern","Northern","Western"],"Ukraine":["Avtonomna Respublika Krym","Cherkaska oblast","Chernihivska oblast","Chernivetska oblast","Dnipropetrovska oblast","Donetska oblast","Ivano-Frankivska oblast","Kharkivska oblast","Khersonska oblast","Khmelnytska oblast","Kirovohradska oblast","Kyiv","Kyivska oblast","Luhanska oblast","Lvivska oblast","Mykolaivska oblast","Odeska oblast","Poltavska oblast","Rivnenska oblast","Sevastopol","Sumska oblast","Ternopilska oblast","Vinnytska oblast","Volynska oblast","Zakarpatska oblast","Zaporizka oblast","Zhytomyrska oblast"],"United Arab Emirates":["Abū Z̧aby","Al Fujayrah","Ash Shāriqah","Dubayy","Ra’s al Khaymah","Umm al Qaywayn","‘Ajmān"],"United Kingdom":["England","Northern Ireland","Scotland","Wales"],"United States":["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"],"Uruguay":["Artigas","Canelones","Cerro Largo","Colonia","Durazno","Flores","Florida","Lavalleja","Maldonado","Montevideo","Paysandú","Rivera","Rocha","Río Negro","Salto","San José","Soriano","Tacuarembó","Treinta y Tres"],"Uzbekistan":["Andijon","Buxoro","Farg‘ona","Jizzax","Namangan","Navoiy","Qashqadaryo","Qoraqalpog‘iston Respublikasi","Samarqand","Sirdaryo","Surxondaryo","Toshkent","Xorazm"],"Vanuatu":["Malampa","Pénama","Sanma","Shéfa","Taféa","Torba"],"Venezuela":["Amazonas","Anzoátegui","Apure","Aragua","Barinas","Bolívar","Carabobo","Cojedes","Delta Amacuro","Dependencias Federales","Distrito Capital","Falcón","Guárico","La Guaira","Lara","Miranda","Monagas","Mérida","Nueva Esparta","Portuguesa","Sucre","Trujillo","Táchira","Yaracuy","Zulia"],"Vietnam":["An Giang","Bà Rịa - Vũng Tàu","Bình Dương","Bình Phước","Bình Thuận","Bình Định","Bạc Liêu","Bắc Giang","Bắc Kạn","Bắc Ninh","Bến Tre","Cao Bằng","Cà Mau","Cần Thơ","Gia Lai","Hà Giang","Hà Nam","Hà Nội","Hà Tĩnh","Hòa Bình","Hưng Yên","Hải Dương","Hải Phòng","Hậu Giang","Hồ Chí Minh","Khánh Hòa","Kiến Giang","Kon Tum","Lai Châu","Long An","Lào Cai","Lâm Đồng","Lạng Sơn","Nam Định","Nghệ An","Ninh Bình","Ninh Thuận","Phú Thọ","Phú Yên","Quảng Bình","Quảng Nam","Quảng Ngãi","Quảng Ninh","Quảng Trị","Sóc Trăng","Sơn La","Thanh Hóa","Thái Bình","Thái Nguyên","Thừa Thiên-Huế","Tiền Giang","Trà Vinh","Tuyên Quang","Tây Ninh","Vĩnh Long","Vĩnh Phúc","Yên Bái","Điện Biên","Đà Nẵng","Đắk Lắk","Đắk Nông","Đồng Nai","Đồng Tháp"],"Yemen":["Abyan","Al Bayḑā’","Al Jawf","Al Mahrah","Al Maḩwīt","Al Ḩudaydah","Amānat al ‘Āşimah","Arkhabīl Suquţrá","Aḑ Ḑāli‘","Dhamār","Ibb","Laḩij","Ma’rib","Raymah","Shabwah","Tāʻizz","Şanʻā’","Şāʻdah","Ḩajjah","Ḩaḑramawt","‘Adan","‘Amrān"],"Zambia":["Central","Copperbelt","Eastern","Luapula","Lusaka","Muchinga","North-Western","Northern","Southern","Western"],"Zimbabwe":["Bulawayo","Harare","Manicaland","Mashonaland Central","Mashonaland East","Mashonaland West","Masvingo","Matabeleland North","Matabeleland South","Midlands"]};
+const SRC={CULTS:CULTS,CRAFTS:CRAFTS,COUNTRIES:[['',COUNTRIES.slice(1)]],NONE:[]};
+let cbn=0;
+document.querySelectorAll('.cbmount').forEach(m=>{const d=m.dataset,o=SRC[d.src],multi=d.multi==='1',free=d.free==='1',id='cb'+(cbn++);
+ m.classList.add('cb');if(multi)m.classList.add('multi');if(free)m.dataset.free='';else delete m.dataset.free;m.dataset.name=d.id;
+ m.innerHTML=`<label for="${id}">${d.l}</label><div class="cbbox">${multi?'<span class="cbchips"></span>':''}<input id="${id}" class="cbi" type="text" autocomplete="off" placeholder="${d.ph}" role="combobox" aria-expanded="false"></div><div class="cbp" hidden>${o.map(([g,xs,tier])=>`<div class="cbg" data-g="${esc(g)}">${tier?`<em class="cbt">${tier}</em>`:''}${g?`<b>${g}</b>`:''}${xs.map(x=>x.split('|')).map(([v,k])=>`<button type="button" class="cbo" data-v="${esc(v)}"${k?` data-k="${esc(k)}"`:''}>${esc(v)}</button>`).join('')}</div>`).join('')}${free?'<button type="button" class="cbadd" hidden></button>':''}<p class="cbnone" hidden>No match. ${free?'Type it in and add it.':'Pick “Other”.'}</p></div><span class="cbvals"></span>`;
+ if(free&&d.hint!=='0')m.insertAdjacentHTML('beforeend','<p class="hint2">Pick as many as you like. Don’t see yours? Type it and add it.</p>');});
+const cbSync=c=>{setTimeout(()=>c.dispatchEvent(new Event('cbchange',{bubbles:true})));const name=c.dataset.name,vals=c.querySelector('.cbvals'),i=c.querySelector('.cbi');const sel=[...c.querySelectorAll('.cbo.sel')].map(b=>b.dataset.v);
+ vals.innerHTML=sel.map(v=>`<input type="hidden" name="${name}" value="${esc(v)}">`).join('');
+ if(c.classList.contains('multi')){c.querySelector('.cbchips').innerHTML=sel.map(v=>`<span class="cbchip">${esc(v)}<button type="button" data-rm="${esc(v)}" aria-label="Remove ${esc(v)}">×</button></span>`).join('');i.placeholder=sel.length?'Add more…':'Type or pick cultures'}};
+const cbFilter=c=>{const q=c.querySelector('.cbi').value.toLowerCase().trim();let n=0;c.querySelectorAll('.cbg').forEach(g=>{let any=0;g.querySelectorAll('.cbo').forEach(o=>{const m=!q||(o.dataset.v+' '+(o.dataset.k||'')+' '+(c.dataset.free!==undefined?g.dataset.g:'')).toLowerCase()[c.dataset.free!==undefined?'replace':'toString'](/^|[\s(+,\/-]+/g,' ').includes(c.dataset.free!==undefined?' '+q:q);o.hidden=!m;o.classList.remove('hl');if(m){any=1;n++}});g.hidden=!any});c.querySelector('.cbnone').hidden=!!n||c.dataset.free!==undefined;const ad=c.querySelector('.cbadd');if(ad){const t=c.querySelector('.cbi').value.trim();ad.hidden=t.length<2||[...c.querySelectorAll('.cbo')].some(o=>o.dataset.v.toLowerCase()===q);ad.textContent='Add \u201c'+t+'\u201d';if(!n)ad.classList.add('hl');else ad.classList.remove('hl')}const f=c.querySelector('.cbo:not([hidden])');if(f&&q)f.classList.add('hl')};
+const cbOpen=(c,o)=>{c.classList.toggle('open',o);c.querySelector('.cbp').hidden=!o;c.querySelector('.cbi').setAttribute('aria-expanded',o)};
+const cbAdd=c=>{const i=c.querySelector('.cbi'),t=i.value.trim().slice(0,60);if(t.length<2)return;let g=c.querySelector('.cbg[data-g="Added by you"]');if(!g){g=document.createElement('div');g.className='cbg';g.dataset.g='Added by you';g.innerHTML='<b>Added by you</b>';c.querySelector('.cbp').prepend(g)}const b=document.createElement('button');b.type='button';b.className='cbo';b.dataset.v=t;b.textContent=t;g.appendChild(b);cbPick(c,b)};
+const cbPick=(c,b)=>{const i=c.querySelector('.cbi');if(c.classList.contains('multi')){b.classList.toggle('sel');i.value='';cbFilter(c);i.focus()}else{c.querySelectorAll('.cbo.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');i.value=b.dataset.v;cbOpen(c,false)}cbSync(c)};
+// Country -> state/region: the state list follows the country picked; countries without a list let people type it.
+const stLabel={'United States':'state','Nigeria':'state','India':'state','Mexico':'state','Brazil':'state','Australia':'state','Canada':'province','South Africa':'province','United Kingdom':'country (England, Scotland, Wales or Northern Ireland)','Ghana':'region','Kenya':'county'};
+const stBuild=(st,country)=>{const list=STATES[country]||[],p=st.querySelector('.cbp'),i=st.querySelector('.cbi');
+ p.querySelectorAll('.cbg').forEach(g=>g.remove());
+ if(list.length)p.insertAdjacentHTML('afterbegin','<div class="cbg" data-g=""><b></b>'+list.map(v=>'<button type="button" class="cbo" data-v="'+esc(v)+'">'+esc(v)+'</button>').join('')+'</div>');
+ st.dataset.haslist=list.length?'1':'0';const nm=p.querySelector('.cbnone');if(nm)nm.textContent='No match. Check the spelling.'; st.querySelectorAll('.cbo.sel').forEach(x=>x.classList.remove('sel'));i.value='';st.querySelector('.cbvals').innerHTML='';
+ i.placeholder=!country?'Pick your country first':list.length?'Type or pick your '+(stLabel[country]||'state or region').split(' (')[0]:'Not needed for this country';
+ i.disabled=!!country&&!list.length;st.classList.toggle('off',i.disabled);};
+const stCommit=st=>{const i=st.querySelector('.cbi'),t=i.value.trim(),sel=st.querySelector('.cbo.sel');if(!t||(sel&&sel.dataset.v===t))return;
+ const m=[...st.querySelectorAll('.cbo')].find(o=>o.dataset.v.toLowerCase()===t.toLowerCase());if(m)cbPick(st,m);};
+document.addEventListener('mousedown',e=>{document.querySelectorAll('.locstate.open').forEach(st=>{if(!st.contains(e.target))stCommit(st)})},true);
+document.addEventListener('focusout',e=>{const st=e.target.closest&&e.target.closest('.locstate');if(st)setTimeout(()=>{if(!st.contains(document.activeElement))stCommit(st)},60)});
+document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const c=e.target.closest&&e.target.closest('.cb');if(!c||c.classList.contains('multi')||!e.target.classList.contains('cbi')||!c.classList.contains('open'))return;
+ const h=c.querySelector('.cbo.hl:not([hidden])');if(h)cbPick(c,h);else if(c.classList.contains('locstate'))stCommit(c);cbOpen(c,false)},true);
+document.addEventListener('cbchange',e=>{const c=e.target;if(c.dataset.name!=='country')return;const st=c.parentNode.querySelector('.locstate');if(!st)return;
+ const v=(c.querySelector('.cbo.sel')||{}).dataset;const country=v?v.v:'';if(st.dataset.for===country)return;st.dataset.for=country;stBuild(st,country);});
+document.addEventListener('focusin',e=>{const c=e.target.closest('.cb');if(c&&e.target.classList.contains('cbi')){if(!c.classList.contains('multi'))e.target.select();cbFilter(c);cbOpen(c,true)}});
+document.addEventListener('input',e=>{const c=e.target.closest('.cb');if(!c)return;if(!c.classList.contains('multi')){c.querySelectorAll('.cbo.sel').forEach(x=>x.classList.remove('sel'));cbSync(c)}cbFilter(c);cbOpen(c,true)});
+document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.cb');if(!c||!e.target.classList.contains('cbi'))return;const vis=[...c.querySelectorAll('.cbo:not([hidden])')];let k=vis.findIndex(o=>o.classList.contains('hl'));
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();cbOpen(c,true);vis.forEach(o=>o.classList.remove('hl'));k=e.key==='ArrowDown'?Math.min(vis.length-1,k+1):Math.max(0,k-1);if(vis[k]){vis[k].classList.add('hl');vis[k].scrollIntoView({block:'nearest'})}}
+ else if(e.key==='Enter'){e.preventDefault();if(vis[k>-1?k:0])cbPick(c,vis[k>-1?k:0]);else if(c.dataset.free!==undefined)cbAdd(c)}
+ else if(e.key==='Escape')cbOpen(c,false)
+ else if(e.key==='Backspace'&&!e.target.value&&c.classList.contains('multi')){const s=[...c.querySelectorAll('.cbo.sel')].pop();if(s){s.classList.remove('sel');cbSync(c)}}});
+document.addEventListener('mousedown',e=>{const ad=e.target.closest('.cbadd');if(ad){e.preventDefault();cbAdd(ad.closest('.cb'));return}const b=e.target.closest('.cbo');if(b){e.preventDefault();cbPick(b.closest('.cb'),b);return}const r=e.target.closest('[data-rm]');if(r){e.preventDefault();const c=r.closest('.cb');c.querySelectorAll('.cbo.sel').forEach(o=>{if(o.dataset.v===r.dataset.rm)o.classList.remove('sel')});cbSync(c);return}
+ const bx=e.target.closest('.cbbox');if(bx){const i=bx.querySelector('.cbi');if(e.target!==i){e.preventDefault();i.focus()}}
+ document.querySelectorAll('.cb.open').forEach(c=>{if(!c.contains(e.target)){cbOpen(c,false);if(!c.classList.contains('multi')){const s=c.querySelector('.cbo.sel');c.querySelector('.cbi').value=s?s.dataset.v:''}}})});
+document.addEventListener('focusout',e=>{const c=e.target.closest&&e.target.closest('.cb');if(!c)return;setTimeout(()=>{if(!c.contains(document.activeElement)){cbOpen(c,false);if(!c.classList.contains('multi')){const s=c.querySelector('.cbo.sel');c.querySelector('.cbi').value=s?s.dataset.v:''}}},120)});
+
+
+(function(){
+  var C=["Yoruba", "Igbo", "Edo", "Hausa", "Fulani", "Efik", "Ijaw", "Urhobo", "Tiv", "Akan", "Ashanti", "Ewe", "Ga", "Krio", "Mende", "Temne", "Wolof", "Mandinka", "Fon", "Bamileke", "Sawa", "Congolese", "Lozi", "Bemba", "Shona", "Ndebele", "Zulu", "Xhosa", "Sotho", "Tswana", "Swazi", "Herero", "Himba", "Habesha", "Amhara", "Oromo", "Tigrinya", "Eritrean", "Somali", "Sudanese", "Nubian", "Dinka", "Maasai", "Kikuyu", "Swahili", "Baganda", "Rwandan", "Burundian", "Malagasy", "Comorian", "Cabo Verdean", "Moroccan", "Algerian", "Tunisian", "Egyptian", "Tuareg", "Jamaican", "Haitian", "Trinidadian", "Bahamian", "Barbadian", "Guyanese", "Dominican", "Puerto Rican", "Afro-Brazilian", "Afro-Latino", "African American", "Gullah Geechee", "Punjabi", "Korean", "Mexican", "Interracial", "Multicultural"];
+  var t=document.getElementById('track'),h='';
+  for(var r=0;r<2;r++)for(var i=0;i<C.length;i++)h+='<span>'+C[i]+'</span>';
+  t.innerHTML=h;
+  function ld(i){if(i&&i.dataset.src&&!i.getAttribute('src'))i.src=i.dataset.src;}
+  var s=document.querySelectorAll('.slides img'),k=0,cap=document.getElementById('hcap');
+  setInterval(function(){s[k].classList.remove('on');k=(k+1)%s.length;ld(s[k]);ld(s[(k+1)%s.length]);s[k].classList.add('on');
+    cap.style.opacity=0;setTimeout(function(){cap.textContent=s[k].dataset.cap||'';cap.style.opacity=1;},700);},4800);
+  window.addEventListener('load',function(){ld(s[2]);document.querySelectorAll('.door .ph img, .fimg.rot img').forEach(function(i,n){setTimeout(function(){ld(i)},800+n*150)});});
+  document.querySelectorAll('.door .ph, .fimg.rot').forEach(function(ph,d){var im=ph.querySelectorAll('img'),j=0;
+    setTimeout(function(){setInterval(function(){var nx=(j+1)%im.length;if(!im[nx].getAttribute('src')){ld(im[nx]);return;}im[j].classList.remove('on');j=nx;im[j].classList.add('on');},6500);},d*2100);});
+  var doors=document.querySelectorAll('.door');
+  doors.forEach(function(d){d.addEventListener('click',function(){
+    var id='p-'+d.dataset.p,p=document.getElementById(id),was=p.classList.contains('open');
+    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('open')});
+    doors.forEach(function(x){x.classList.remove('on')});
+    if(!was){p.classList.add('open');d.classList.add('on');setTimeout(function(){var fb=p.querySelector('.formbox'),r=fb.getBoundingClientRect(),vh=window.innerHeight,top=r.top+window.pageYOffset;var y=r.height<vh-40?top-(vh-r.height)/2:top-16;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});},760);}
+  })});
+
+  document.querySelectorAll('select[data-other]').forEach(function(sel){sel.addEventListener('change',function(){document.getElementById(sel.dataset.other).classList.toggle('show',sel.value==='Other')})});
+  document.querySelectorAll('input[type=checkbox][data-other]').forEach(function(cb){cb.addEventListener('change',function(){document.getElementById(cb.dataset.other).classList.toggle('show',cb.checked)})});
+  document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){
+    var m=b.previousElementSibling,r=m.firstElementChild.cloneNode(true);r.querySelector('input').value='';m.appendChild(r);r.querySelector('input').focus();})});
+  document.addEventListener('click',function(e){var x=e.target.closest('.rm');if(!x)return;var m=x.closest('.multi');if(m.children.length>1)x.parentNode.remove();});
+  // Sign-ups go to Fehin's Google Sheet. Paste the web app URL here once it is deployed.
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbxdklweMLraeP3_if_7lZ0IU4hW1uk1lE3QP7DpTXP9QB4Fi0HzOB1595wi43TJRx-vIA/exec';
+  function collect(f){var out={};f.querySelectorAll('.f').forEach(function(fl){
+    var lab=fl.querySelector('label,.lbl');if(!lab||fl.querySelector('.consent'))return;
+    var k=lab.textContent.replace(/\(.*?\)/g,'').replace(/\s+/g,' ').trim();var v='';
+    if(fl.classList.contains('cb'))v=[].map.call(fl.querySelectorAll('.cbvals input'),function(i){return i.value}).join(', ');
+    else if(fl.querySelector('.multi'))v=[].map.call(fl.querySelectorAll('.multi input'),function(i){return i.value.trim()}).filter(Boolean).join(' | ');
+    else if(fl.querySelector('input[type=radio],input[type=checkbox]'))v=[].map.call(fl.querySelectorAll('input:checked'),function(i){return i.parentNode.textContent.trim()}).join(', ');
+    else{var el=fl.querySelector('input,select,textarea');v=el?el.value.trim():''}
+    if(fl.classList.contains('other')&&!fl.classList.contains('show'))return;
+    out[k]=v;});
+    var nl=f.querySelector('.nl input');if(nl)out['Newsletter']=nl.checked?'Yes':'No';
+    var ST='State / province / region';
+    if('Country' in out){out['City / state / country']=[out['City'],out[ST],out['Country']].filter(Boolean).join(', ');delete out['City'];delete out[ST];delete out['Country'];}
+    else if(ST in out){out['City']=[out['City'],out[ST]].filter(Boolean).join(', ');delete out[ST];}
+    return out;}
+  document.querySelectorAll('.panel form').forEach(function(f){
+    f.insertAdjacentHTML('afterbegin','<input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" name="company_site">');
+    f.insertAdjacentHTML('beforeend','<p class="ferr">Something went wrong. Please try again, or email hello@theelempire.com or elempireco@gmail.com.</p>');
+    f.addEventListener('submit',function(e){
+    e.preventDefault();if(f.querySelector('.hp').value)return;
+    var form=f.closest('.panel').id.replace('p-',''),data={form:form,page:location.href.split('#')[0],fields:collect(f)};
+    function done(){var F=data.fields,nm=(F['First name']||'').trim(),biz=(F['Business name']||F['Organization']||'').trim(),h=f.parentNode.querySelector('.thanks h3');
+      if(nm){nm=nm.charAt(0).toUpperCase()+nm.slice(1);var who=biz?nm+' at '+biz:nm;
+        h.textContent=form==='couple'?nm+', you\u2019re on the list.':form==='creator'?who+', thank you for sharing your craft.':who+', we\u2019ll be in touch.';}
+      f.style.display='none';var t=f.parentNode.querySelector('.thanks');t.style.display='block';t.scrollIntoView({behavior:'smooth',block:'center'});}
+    if(!ENDPOINT){done();return;}
+    f.classList.add('sending');
+    fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+      .then(function(){f.classList.remove('sending');done();})
+      .catch(function(){f.classList.remove('sending');f.querySelector('.ferr').style.display='block';});
+  })});
+
+
+  // Date picker: pick an exact day, just the month, or "Not set yet"
+  (function(){var inp=document.getElementById('cdate');if(!inp)return;var box=inp.parentNode,pop=box.querySelector('.dpop');
+    var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),vy=now.getFullYear(),vm=now.getMonth(),picked=null;
+    function draw(){var first=new Date(vy,vm,1).getDay(),days=new Date(vy,vm+1,0).getDate(),atStart=vy===now.getFullYear()&&vm===now.getMonth();
+      var ms='<select class="dps" data-s="m" aria-label="Month">'+M.map(function(n,k){return '<option value="'+k+'"'+(k===vm?' selected':'')+(vy===now.getFullYear()&&k<now.getMonth()?' disabled':'')+'>'+n+'</option>'}).join('')+'</select>';
+      var ys='<select class="dps" data-s="y" aria-label="Year">';for(var y=now.getFullYear();y<=now.getFullYear()+6;y++)ys+='<option value="'+y+'"'+(y===vy?' selected':'')+'>'+y+'</option>';ys+='</select>';
+      var h='<div class="dph"><button type="button" data-n="-1" aria-label="Previous month"'+(atStart?' disabled':'')+'>&#8249;</button><span class="dpsel">'+ms+ys+'</span><button type="button" data-n="1" aria-label="Next month"'+(vy===now.getFullYear()+6&&vm===11?' disabled':'')+'>&#8250;</button></div><div class="dpg">';
+      ['S','M','T','W','T','F','S'].forEach(function(d){h+='<span>'+d+'</span>'});
+      for(var i=0;i<first;i++)h+='<i></i>';
+      for(var d=1;d<=days;d++){var dt=new Date(vy,vm,d),c=(picked&&+picked===+dt?'sel':'')+(+dt===+t0?' today':'');
+        h+='<button type="button" data-d="'+d+'"'+(c.trim()?' class="'+c.trim()+'"':'')+(dt<t0?' disabled':'')+' aria-label="'+M[vm]+' '+d+', '+vy+'">'+d+'</button>'}
+      h+='</div><div class="dpf2"><button type="button" data-m="1">Just '+M[vm].slice(0,3)+' '+vy+'</button><button type="button" data-ns="1">Not set yet</button></div>';
+      pop.innerHTML=h}
+    function open(o){if(o){draw();pop.hidden=false;var b=pop.getBoundingClientRect();if(b.bottom>innerHeight)pop.scrollIntoView({block:'nearest',behavior:'smooth'})}else pop.hidden=true}
+    function set(v){inp.value=v;open(false);inp.dispatchEvent(new Event('change',{bubbles:true}))}
+    inp.addEventListener('click',function(){open(pop.hidden)});
+    box.querySelector('.dpbtn').addEventListener('click',function(){open(pop.hidden)});
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();open(true)}else if(e.key==='Escape')open(false)});
+    pop.addEventListener('change',function(e){var t=e.target;if(!t.classList.contains('dps'))return;if(t.dataset.s==='m')vm=+t.value;else vy=+t.value;
+      if(vy===now.getFullYear()&&vm<now.getMonth())vm=now.getMonth();draw();});
+    pop.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;e.stopPropagation();
+      if(b.dataset.n){vm+=+b.dataset.n;if(vm<0){vm=11;vy--}if(vm>11){vm=0;vy++}draw()}
+      else if(b.dataset.d){picked=new Date(vy,vm,+b.dataset.d);set(M[vm]+' '+b.dataset.d+', '+vy)}
+      else if(b.dataset.m){picked=null;set(M[vm]+' '+vy)}
+      else if(b.dataset.ns){picked=null;set('Not set yet')}});
+    document.addEventListener('click',function(e){if(!box.contains(e.target))open(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')open(false)});
+  })();
+  // Culture finder
+  (function(){var inp=document.getElementById('cfind'),sug=document.getElementById('cfsug'),res=document.getElementById('cfres');if(!inp)return;
+    var all=[];CULTS.forEach(function(g){g[1].forEach(function(c){if(c!=='Other'&&c!=='Mixed / multicultural')all.push([c,g[0]])})});
+    ["Jamaican","Haitian","Ethiopian","Eritrean","Ghanaian","Nigerian","Kenyan","Somali","Sudanese","Cameroonian","Sierra Leonean","Zambian","Zimbabwean","South African","Namibian","Congolese","Senegalese","Ugandan","Tanzanian","Rwandan","Moroccan","Egyptian","Punjabi","Indian","Korean","Filipino","Mexican","Puerto Rican","Dominican","Brazilian","Colombian","Italian","Irish","Scottish","Jewish","Arab","Chinese","Vietnamese","Pakistani","Bangladeshi","Native American","Interracial couple","Multicultural family"].forEach(function(c){if(!all.some(function(a){return a[0]===c}))all.push([c,''])});
+    var hl=-1,list=[];
+    function show(){var q=inp.value.trim().toLowerCase();if(q.length<1){sug.hidden=true;return}
+      list=all.filter(function(a){return a[0].toLowerCase().indexOf(q)>-1}).slice(0,8);
+      sug.innerHTML=list.map(function(a,i){return '<button type="button" data-i="'+i+'">'+esc(a[0])+(a[1]?'<small>'+esc(a[1])+'</small>':'')+'</button>'}).join('')+(list.length?'':'<button type="button" data-free="1">Add “'+esc(inp.value.trim())+'”</button>');
+      hl=-1;sug.hidden=false}
+    function pick(name){sug.hidden=true;inp.value=name;
+      res.innerHTML='<div class="yes"><em>'+esc(name)+'</em>. You belong here.</div><a class="btn" href="#join" id="cfgo">Join the waitlist</a>';
+      document.getElementById('cfgo').addEventListener('click',function(e){e.preventDefault();var d=document.querySelector('.door[data-p="couple"]'),p=document.getElementById('p-couple');if(!p.classList.contains('open'))d.click();else p.scrollIntoView({behavior:'smooth'});
+        var c=document.querySelector('#p-couple .cb[data-name="cultures"]');if(c){var b=[].filter.call(c.querySelectorAll('.cbo'),function(o){return o.dataset.v===name})[0];if(b&&!b.classList.contains('sel'))cbPick(c,b);else if(!b){c.querySelector('.cbi').value=name;cbAdd(c)}cbOpen(c,false)}});}
+    inp.addEventListener('input',show);inp.addEventListener('focus',show);
+    inp.addEventListener('keydown',function(e){var bs=sug.querySelectorAll('button');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hl=(hl+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach(function(b,i){b.classList.toggle('hl',i===hl)})}else if(e.key==='Enter'){e.preventDefault();var b=bs[hl>-1?hl:0];if(b)b.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}))}else if(e.key==='Escape')sug.hidden=true});
+    sug.addEventListener('mousedown',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();pick(b.dataset.free?inp.value.trim():list[+b.dataset.i][0])});
+    document.addEventListener('click',function(e){if(!e.target.closest('.finder'))sug.hidden=true});
+  })();
+  // Recently joined (craft or type + country only, no names, no counts)
+  (function(){var box=document.getElementById('recent'),tr=document.getElementById('rtrack');if(!ENDPOINT||!box)return;
+    fetch(ENDPOINT+'?recent=1').then(function(r){return r.json()}).then(function(items){if(!items||items.length<3)return;
+      tr.innerHTML=items.map(function(t){return '<span>'+esc(t)+'</span>'}).join('');box.hidden=false;var sp=tr.children,k=0;sp[0].classList.add('on');
+      setInterval(function(){sp[k].classList.remove('on');k=(k+1)%sp.length;sp[k].classList.add('on')},3200)}).catch(function(){});
+  })();
+
+  (function(){var m=document.getElementById('menu'),b=document.getElementById('burger');function set(o){m.classList.toggle('open',o);m.setAttribute('aria-hidden',!o);b.setAttribute('aria-expanded',o);document.body.classList.toggle('locked',o)}
+    b.addEventListener('click',function(){set(true)});document.getElementById('mclose').addEventListener('click',function(){set(false)});document.getElementById('mfoot').addEventListener('click',function(){set(false)});m.addEventListener('click',function(e){if(e.target===m)set(false)});
+    m.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();set(false);var t=document.querySelector(a.getAttribute('href'));setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'start'})},300)}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+    var ph=document.createElement('span');ph.style.cssText='width:42px;height:42px;display:none';b.parentNode.insertBefore(ph,b);window.addEventListener('scroll',function(){var st=window.pageYOffset>window.innerHeight*.6;b.classList.toggle('stuck',st);ph.style.display=st?'block':'none'},{passive:true})})();
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+  document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+})();
+</script>
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var tt=document.getElementById('totop');
+if(tt){var sh=false;function chk(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.9;if(on!==sh){sh=on;tt.classList.toggle('show',on)}}
+window.addEventListener('scroll',chk,{passive:true});chk();
+tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:still?'auto':'smooth'})})}
+var gv=document.querySelector('.gvid');
+if(gv&&!still){var gp=function(){if(!gv.src)gv.src=gv.getAttribute('data-src');var q=gv.play();if(q&&q.catch)q.catch(function(){})};
+ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?gp():gv.pause()})},{rootMargin:'150px 0px'}).observe(gv)}else gp()}
+var figs=[].slice.call(document.querySelectorAll('.rc'));if(!figs.length||still)return;
+var B='img/x/clips/',vis=false;
+var T=figs.map(function(f){var v1=f.querySelector('video'),v2=document.createElement('video');
+ [v1,v2].forEach(function(v){v.muted=true;v.loop=false;v.playsInline=true;v.setAttribute('playsinline','')});
+ v2.setAttribute('aria-hidden','true');v2.preload='none';f.appendChild(v2);
+ var t={list:f.getAttribute('data-clips').split('|'),i:0,cur:v1,nxt:v2,ready:false,loading:false,swapping:false};
+ [v1,v2].forEach(function(v){
+  v.addEventListener('timeupdate',function(){if(v!==t.cur)return;var left=v.duration-v.currentTime;
+   if(!t.loading&&left<3){prep(t)}
+   if(t.ready&&left<1.4)swap(t)});
+  v.addEventListener('ended',function(){if(v===t.cur&&t.ready)swap(t)});
+  v.addEventListener('canplay',function(){if(v===t.nxt&&t.loading){t.ready=true;if(t.cur.ended)swap(t)}});
+ });return t});
+function prep(t){t.loading=true;t.ready=false;var ni=(t.i+1)%t.list.length;t.nxt.src=B+t.list[ni]+'.mp4';t.nxt.load()}
+function swap(t){if(t.swapping)return;t.swapping=true;var v=t.nxt,old=t.cur;v.currentTime=0;var q=v.play();if(q&&q.catch)q.catch(function(){});
+ v.classList.add('on');old.classList.remove('on');t.cur=v;t.nxt=old;t.i=(t.i+1)%t.list.length;t.loading=false;t.ready=false;
+ setTimeout(function(){old.pause();t.swapping=false},1500)}
+function play(v){if(!v.src)v.src=v.getAttribute('data-src');var q=v.play();if(q&&q.catch)q.catch(function(){})}
+function start(){T.forEach(function(t,k){if(!t.cur.src){setTimeout(function(){if(vis)play(t.cur)},k*900)}else play(t.cur)})}
+function stop(){T.forEach(function(t){t.cur.pause()})}
+if(!('IntersectionObserver' in window)){vis=true;start();return}
+new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;vis?start():stop()})},{rootMargin:'150px 0px',threshold:0.01}).observe(document.querySelector('.reel-grid'));
+document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else if(vis)start()});
+})();
+</script>
+</body>
+</html>
