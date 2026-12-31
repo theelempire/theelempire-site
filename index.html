@@ -887,8 +887,11 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)stop(
 })();
 </script>
 <style>video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}video::-webkit-media-controls{display:none!important}</style>
-<script>/* Low Power Mode (iPhone) blocks videos from starting on their own; any tap or swipe restarts the ones on screen */
-(function(){function eeKick(){var vh=window.innerHeight||800;[].forEach.call(document.querySelectorAll('video'),function(v){if(!v.paused||!(v.currentSrc||v.src))return;if(v.closest&&v.closest('[hidden]'))return;var r=v.getBoundingClientRect();if(r.bottom<0||r.top>vh||r.width<2)return;if(v.parentNode&&v.parentNode.querySelector('video.on')&&!v.classList.contains('on')&&v.parentNode.querySelectorAll('video').length>1)return;var q=v.play();if(q&&q.catch)q.catch(function(){})})}
-['touchend','click','scroll'].forEach(function(t){window.addEventListener(t,function(){clearTimeout(eeKick.t);eeKick.t=setTimeout(eeKick,120)},{passive:true})})})();</script>
+<script>/* Low Power Mode (iPhone) blocks videos from starting on their own. Any tap or swipe (inside the user's gesture, so iOS allows it) starts the ones on screen and unlocks the rest so they can keep playing on their own */
+(function(){var vh=function(){return window.innerHeight||800};
+function kick(){[].forEach.call(document.querySelectorAll('video'),function(v){if(!(v.currentSrc||v.src)){return}var r=v.getBoundingClientRect(),on=r.bottom>0&&r.top<vh()&&r.width>2;var pair=v.parentNode&&v.parentNode.querySelectorAll('video').length>1;var show=on&&(!pair||v.classList.contains('on'));
+if(v.paused){var q=v.play();if(q&&q.then){q.then(function(){if(!show&&!v.__keep){v.pause()}}).catch(function(){})}}})}
+['touchstart','touchend','click','pointerup','keydown'].forEach(function(t){document.addEventListener(t,kick,{passive:true,capture:true})});
+setInterval(function(){if(document.hidden)return;[].forEach.call(document.querySelectorAll('video'),function(v){if(!v.paused||!(v.currentSrc||v.src))return;var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<vh()&&r.width>2&&(!(v.parentNode&&v.parentNode.querySelectorAll('video').length>1)||v.classList.contains('on'))){var q=v.play();if(q&&q.catch)q.catch(function(){})}})},1500)})();</script>
 </body>
 </html>
