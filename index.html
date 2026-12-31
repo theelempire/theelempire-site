@@ -87,6 +87,9 @@ section{padding:clamp(5rem,12vw,9rem) clamp(1.2rem,5vw,4.5rem)}
 form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.4rem}
 .f{display:flex;flex-direction:column;gap:.4rem}
 .f.full{grid-column:1/-1}
+.req::after{content:' *';color:var(--gold);font-weight:700;letter-spacing:0}
+.reqnote{grid-column:1/-1;margin:0 0 -.3rem;font-size:.8rem;color:var(--mut)}
+.reqnote b{color:var(--gold)}
 label,.lbl{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
 input,select,textarea{background:transparent;border:0;border-bottom:1px solid rgba(231,205,138,.35);color:var(--cream);font:300 1rem Jost,sans-serif;padding:.55rem 0;outline:none;border-radius:0}
 select option{background:#15110c;color:var(--cream)}
@@ -763,6 +766,8 @@ document.addEventListener('focusout',e=>{const c=e.target.closest&&e.target.clos
     else if(ST in out){out['City']=[out['City'],out[ST]].filter(Boolean).join(', ');delete out[ST];}
     return out;}
   document.querySelectorAll('.panel form').forEach(function(f){
+    f.querySelectorAll('.f').forEach(function(fl){if(fl.querySelector('[required]')){var l=fl.querySelector('label,.lbl');if(l)l.classList.add('req');}});
+    f.insertAdjacentHTML('afterbegin','<p class="reqnote">Fields marked <b>*</b> are required.</p>');
     f.insertAdjacentHTML('afterbegin','<input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" name="company_site">');
     f.insertAdjacentHTML('beforeend','<p class="ferr">Something went wrong. Please try again, or email hello@theelempire.com or elempireco@gmail.com.</p>');
     f.addEventListener('submit',function(e){
