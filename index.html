@@ -746,6 +746,7 @@ document.addEventListener('focusout',e=>{const c=e.target.closest&&e.target.clos
     var m=b.previousElementSibling,r=m.firstElementChild.cloneNode(true);r.querySelector('input').value='';m.appendChild(r);r.querySelector('input').focus();})});
   document.addEventListener('click',function(e){var x=e.target.closest('.rm');if(!x)return;var m=x.closest('.multi');if(m.children.length>1)x.parentNode.remove();});
   // Sign-ups go to Fehin's Google Sheet. Paste the web app URL here once it is deployed.
+  var T0=Date.now();
   var ENDPOINT='https://script.google.com/macros/s/AKfycbxdklweMLraeP3_if_7lZ0IU4hW1uk1lE3QP7DpTXP9QB4Fi0HzOB1595wi43TJRx-vIA/exec';
   function collect(f){var out={};f.querySelectorAll('.f').forEach(function(fl){
     var lab=fl.querySelector('label,.lbl');if(!lab||fl.querySelector('.consent'))return;
@@ -766,7 +767,7 @@ document.addEventListener('focusout',e=>{const c=e.target.closest&&e.target.clos
     f.insertAdjacentHTML('beforeend','<p class="ferr">Something went wrong. Please try again, or email hello@theelempire.com or elempireco@gmail.com.</p>');
     f.addEventListener('submit',function(e){
     e.preventDefault();if(f.querySelector('.hp').value)return;
-    var form=f.closest('.panel').id.replace('p-',''),data={form:form,page:location.href.split('#')[0],fields:collect(f)};
+    var form=f.closest('.panel').id.replace('p-',''),data={form:form,page:location.href.split('#')[0],hp:f.querySelector('.hp').value,ms:Date.now()-T0,fields:collect(f)};
     function done(){var F=data.fields,nm=(F['First name']||'').trim(),biz=(F['Business name']||F['Organization']||'').trim(),h=f.parentNode.querySelector('.thanks h3');
       if(nm){nm=nm.charAt(0).toUpperCase()+nm.slice(1);var who=biz?nm+' at '+biz:nm;
         h.textContent=form==='couple'?nm+', you\u2019re on the list.':form==='creator'?who+', thank you for sharing your craft.':who+', we\u2019ll be in touch.';}
