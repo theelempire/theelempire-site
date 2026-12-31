@@ -60,7 +60,7 @@ nav a.small{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;text-
 .hero p{max-width:560px;color:#e9dfcc;font-size:clamp(1rem,1.6vw,1.12rem);margin-bottom:2rem}
 .scroll{margin-top:2.4rem;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
 /* sections */
-section{padding:clamp(4rem,10vw,7.5rem) clamp(1.2rem,5vw,4.5rem)}
+section{padding:clamp(5rem,12vw,9rem) clamp(1.2rem,5vw,4.5rem)}
 .wrap{max-width:1180px;margin:0 auto}
 .head{text-align:center;max-width:720px;margin:0 auto 3rem}
 .head h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.1;margin:.8rem 0 1rem}
@@ -203,7 +203,7 @@ footer{text-align:center;color:#7d7362;font-size:.75rem;padding:2rem 1rem 2.6rem
 .cbo{display:block;width:100%;text-align:left;background:none;border:0;color:var(--pale);font:inherit;font-size:14px;padding:8px 8px;border-radius:8px;cursor:pointer}
 .cbo:hover,.cbo.hl{background:rgba(201,161,58,.14)}
 .cbo.sel{color:var(--gold2)}.cbo.sel::after{content:' ✓'}
-.cbt{display:block;font:italic 500 21px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--gold2);margin:14px 8px 6px;padding-top:12px;border-top:1px solid rgba(201,161,58,.35)}.cbg:first-child .cbt{margin-top:2px;padding-top:0;border-top:0}
+.cbt{display:block;font:italic 500 21px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--gold2);margin:14px 8px 6px;padding-top:12px;border-top:1px solid rgba(201,161,58,.35)}.cbg:first-child .cbt{margin-top:2px;padding-top:clamp(2.5rem,6vw,4.5rem);border-top:0}
 .cbadd{display:block;width:100%;text-align:left;background:none;border:1px dashed rgba(201,161,58,.5);color:var(--gold2);font:inherit;font-size:14px;padding:10px;border-radius:8px;cursor:pointer;margin-top:6px}.cbadd[hidden]{display:none}.cbadd.hl{background:rgba(201,161,58,.14)}
 .cbnone{font-size:13px;color:var(--soft);margin:8px}
 .cb .cbbox{background:#0f0c08;border-radius:10px}.cb label{display:block}.hint2{font-size:.78rem;color:var(--mut);margin-top:.35rem}
@@ -368,7 +368,7 @@ nav{align-items:center}
 @media(max-width:560px){.ftw{grid-template-columns:1fr;gap:34px;padding:52px 20px 38px}.ftb{padding:16px 20px 26px}}
 .reel-cap{margin:.5rem 0 1.4rem;font:italic 400 clamp(1.05rem,1.6vw,1.3rem)/1.4 'Cormorant Garamond',serif;color:var(--cream)}
 .reel-sub{margin:-.6rem 0 1.4rem;font:400 .98rem/1.6 Jost,sans-serif;color:var(--mut);max-width:44rem}
-.reel-h{margin:0 0 .4rem}
+.reel .reel-h{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.1;color:var(--cream);letter-spacing:0;text-transform:none;margin:0 0 .6rem}
 </style>
 </head>
 <body>
@@ -566,7 +566,7 @@ nav{align-items:center}
   </div>
 </section>
 
-<section class="bgx" style="--bgimg:url(img/bg/cultures.jpg);padding-top:0" id="look">
+<section class="bgx" style="--bgimg:url(img/bg/cultures.jpg);padding-top:clamp(2.5rem,6vw,4.5rem)" id="look">
   <div class="wrap">
     <div class="head reveal">
       <div class="eyebrow">A first look</div>
@@ -585,7 +585,7 @@ nav{align-items:center}
   </div>
 </section>
 
-<section class="bgx r" style="--bgimg:url(img/bg/creators.jpg);padding-top:0" id="coming">
+<section class="bgx r" style="--bgimg:url(img/bg/creators.jpg);padding-top:clamp(2.5rem,6vw,4.5rem)" id="coming">
   <div class="wrap">
     <div class="coming reveal">
       <div><div class="k">01</div><h4>Plan around your roots</h4><p>Celebrations designed around your family's own traditions, colors and customs.</p></div>
@@ -604,7 +604,7 @@ nav{align-items:center}
   </div>
 </section>
 
-<section id="words" class="bgx c words-sec" style="--bgimg:url(img/bg/at-work.jpg);padding-top:0">
+<section id="words" class="bgx c words-sec" style="--bgimg:url(img/bg/at-work.jpg);padding-top:clamp(2.5rem,6vw,4.5rem)">
   <div class="wrap reveal">
     <div class="head"><div class="eyebrow">Kind words</div><h2>What people are saying</h2><div class="rule"></div></div>
   </div>
