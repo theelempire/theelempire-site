@@ -90,6 +90,14 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.4rem}
 .req::after{content:' *';color:var(--gold);font-weight:700;letter-spacing:0}
 .reqnote{grid-column:1/-1;margin:0 0 -.3rem;font-size:.8rem;color:var(--mut)}
 .reqnote b{color:var(--gold)}
+.more{grid-column:1/-1;border-top:1px solid rgba(201,162,74,.35);border-bottom:1px solid rgba(201,162,74,.35);padding:0}
+.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .6rem;padding:1rem 0;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.more summary::-webkit-details-marker{display:none}
+.more summary em{font-style:normal;text-transform:none;letter-spacing:0;font-size:.85rem;color:var(--mut)}
+.more summary:after{content:'';width:.5rem;height:.5rem;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);margin:-.2rem 0 0 auto;transition:transform .25s}
+.more[open] summary:after{transform:rotate(-135deg);margin-top:.2rem}
+.more summary:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.moregrid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.4rem;padding:.2rem 0 1.4rem}
 label,.lbl{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
 input,select,textarea{background:transparent;border:0;border-bottom:1px solid rgba(231,205,138,.35);color:var(--cream);font:300 1rem Jost,sans-serif;padding:.55rem 0;outline:none;border-radius:0}
 select option{background:#15110c;color:var(--cream)}
@@ -161,7 +169,7 @@ footer{text-align:center;color:#7d7362;font-size:.75rem;padding:2rem 1rem 2.6rem
  .door .tx{width:62%;padding:1.1rem}
  .door h3{font-size:1.35rem}
  .door p{font-size:.86rem}
- form{grid-template-columns:1fr}
+ form,.moregrid{grid-template-columns:1fr}
  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:46vw}
  .gallery figure{grid-column:auto!important;grid-row:span 1!important}
  .gallery .g1,.gallery .g3{grid-row:span 2!important}
@@ -505,19 +513,22 @@ nav{align-items:center}
         <div class="f"><label>First name</label><input required autocomplete="given-name"></div>
         <div class="f"><label>Last name</label><input required autocomplete="family-name"></div>
         <div class="f"><label>Email</label><input type="email" required autocomplete="email"></div>
-        <div class="f"><label>Phone (optional)</label><input type="tel" autocomplete="tel"></div>
-        
         <div class="f"><label>What are you celebrating?</label><select data-other="co1"><option>Wedding</option><option>Traditional ceremony</option><option>Both</option><option>Engagement</option><option>Other</option></select></div>
         <div class="f other" id="co1"><label>Please tell us</label><input placeholder="Type your answer"></div>
-        <div class="f dpf"><label for="cdate">Date (or "not set yet")</label><div class="dp"><input id="cdate" readonly inputmode="none" placeholder="Pick a date" aria-haspopup="dialog"><button type="button" class="dpbtn" aria-label="Open calendar" tabindex="-1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></button><div class="dpop" role="dialog" aria-label="Choose a date" hidden></div></div></div>
-        <div class="f cbmount" data-id="country" data-l="Country" data-src="COUNTRIES" data-ph="Type or pick a country" data-multi="0" data-free="0"></div>
-        <div class="f cbmount locstate" data-id="state" data-l="State / province / region" data-src="NONE" data-ph="Pick your country first" data-multi="0" data-free="0" data-hint="0"></div>
-        <div class="f"><label>City</label><input placeholder="e.g. Silver Spring"></div>
         <div class="f full cbmount" data-id="cultures" data-l="Your cultures (select all that apply)" data-src="CULTS" data-ph="Type or pick, like Yoruba or Habesha" data-multi="1" data-free="1"></div>
-        <div class="f full cbmount" data-id="need" data-l="Who are you looking for? (optional)" data-src="CRAFTS" data-ph="Type or pick, like gele or DJ" data-multi="1" data-free="1"></div>
-        <div class="f full"><span class="lbl">How can we help?</span>
-          <div class="chips"><label><input type="checkbox">Plan around my culture</label><label><input type="checkbox">Design and vision for my day</label><label><input type="checkbox">Find creators and vendors</label><label><input type="checkbox">Share our story</label><label><input type="checkbox" data-other="co2">Other</label></div></div>
-        <div class="f full other" id="co2"><label>Tell us more</label><input placeholder="Type your answer"></div>
+        <details class="more full"><summary><span>Add more details</span> <em>(optional, but it helps us get to know you)</em></summary>
+          <div class="moregrid">
+            <div class="f"><label>Phone (optional)</label><input type="tel" autocomplete="tel"></div>
+            <div class="f dpf"><label for="cdate">Date (or "not set yet")</label><div class="dp"><input id="cdate" readonly inputmode="none" placeholder="Pick a date" aria-haspopup="dialog"><button type="button" class="dpbtn" aria-label="Open calendar" tabindex="-1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></button><div class="dpop" role="dialog" aria-label="Choose a date" hidden></div></div></div>
+            <div class="f cbmount" data-id="country" data-l="Country" data-src="COUNTRIES" data-ph="Type or pick a country" data-multi="0" data-free="0"></div>
+            <div class="f cbmount locstate" data-id="state" data-l="State / province / region" data-src="NONE" data-ph="Pick your country first" data-multi="0" data-free="0" data-hint="0"></div>
+            <div class="f"><label>City</label><input placeholder="e.g. Silver Spring"></div>
+            <div class="f full cbmount" data-id="need" data-l="Who are you looking for? (optional)" data-src="CRAFTS" data-ph="Type or pick, like gele or DJ" data-multi="1" data-free="1"></div>
+            <div class="f full"><span class="lbl">How can we help?</span>
+              <div class="chips"><label><input type="checkbox">Plan around my culture</label><label><input type="checkbox">Design and vision for my day</label><label><input type="checkbox">Find creators and vendors</label><label><input type="checkbox">Share our story</label><label><input type="checkbox" data-other="co2">Other</label></div></div>
+            <div class="f full other" id="co2"><label>Tell us more</label><input placeholder="Type your answer"></div>
+          </div>
+        </details>
         <div class="f full nl"><label class="consent"><input type="checkbox" name="newsletter">Also send me the El Empire newsletter: real stories, culture inspiration and early news. I can unsubscribe anytime.</label><p class="hint2 nlhint">We may show your craft or type and your country, never your name, in our "Recently joined" list.</p></div>
         <div class="submit"><button class="btn" type="submit">Join the waitlist</button><p class="agree">By joining, you agree we can email you about the waitlist and our launch.</p></div>
       </form>
@@ -535,20 +546,24 @@ nav{align-items:center}
         <div class="f"><label>Last name</label><input required autocomplete="family-name"></div>
         <div class="f"><label>Business name</label><input required></div>
         <div class="f"><label>Email</label><input type="email" required autocomplete="email"></div>
-        <div class="f"><label>Phone</label><input type="tel" autocomplete="tel" placeholder="+1 (000) 000-0000"></div>
-        <div class="f full"><span class="lbl">Best way to reach you</span>
-          <div class="chips radio"><label><input type="radio" name="rc" checked>Email</label><label><input type="radio" name="rc">Social media</label><label><input type="radio" name="rc">Phone</label><label><input type="radio" name="rc">All of these</label><label><input type="radio" name="rc">No preference</label></div>
-          <p class="hint">El Empire always reaches out by email first.</p></div>
         <div class="f full cbmount" data-id="craft" data-l="What do you do? (select all that apply)" data-src="CRAFTS" data-ph="Type or pick, like gele, MUA or DJ" data-multi="1" data-free="1"></div>
-        <div class="f"><label>Years of experience</label><select required><option value="">Select one</option><option>Under 1 year</option><option>1 to 2 years</option><option>3 to 5 years</option><option>6 to 10 years</option><option>11 to 15 years</option><option>16+ years</option></select></div>
-        <div class="f cbmount" data-id="country" data-l="Based in (country)" data-src="COUNTRIES" data-ph="Type or pick a country" data-multi="0" data-free="0"></div>
-        <div class="f cbmount locstate" data-id="state" data-l="State / province / region" data-src="NONE" data-ph="Pick your country first" data-multi="0" data-free="0" data-hint="0"></div>
-        <div class="f"><label>City</label><input required placeholder="e.g. Houston"></div>
-        <div class="f"><label>Do you travel?</label><select><option value="">Select one</option><option>Local only</option><option>Nearby cities</option><option>Nationwide</option><option>Anywhere</option></select></div>
-        <div class="f full cbmount" data-id="cultures" data-l="Cultures you work with (select all that apply)" data-src="CULTS" data-ph="Type or pick, like Igbo, Akan or Lozi" data-multi="1" data-free="1"></div>
-        <div class="f full"><span class="lbl">Website and social links</span>
-          <div class="multi"><div class="mrow"><input type="text" placeholder="https:// or @handle"><button type="button" class="rm" aria-label="Remove">×</button></div></div>
-          <button type="button" class="add">+ Add another link</button></div>
+        <details class="more full"><summary><span>Add more details</span> <em>(optional, but it helps us get to know you)</em></summary>
+          <div class="moregrid">
+            <div class="f"><label>Phone</label><input type="tel" autocomplete="tel" placeholder="+1 (000) 000-0000"></div>
+            <div class="f full"><span class="lbl">Best way to reach you</span>
+              <div class="chips radio"><label><input type="radio" name="rc" checked>Email</label><label><input type="radio" name="rc">Social media</label><label><input type="radio" name="rc">Phone</label><label><input type="radio" name="rc">All of these</label><label><input type="radio" name="rc">No preference</label></div>
+              <p class="hint">El Empire always reaches out by email first.</p></div>
+            <div class="f"><label>Years of experience</label><select><option value="">Select one</option><option>Under 1 year</option><option>1 to 2 years</option><option>3 to 5 years</option><option>6 to 10 years</option><option>11 to 15 years</option><option>16+ years</option></select></div>
+            <div class="f cbmount" data-id="country" data-l="Based in (country)" data-src="COUNTRIES" data-ph="Type or pick a country" data-multi="0" data-free="0"></div>
+            <div class="f cbmount locstate" data-id="state" data-l="State / province / region" data-src="NONE" data-ph="Pick your country first" data-multi="0" data-free="0" data-hint="0"></div>
+            <div class="f"><label>City</label><input placeholder="e.g. Houston"></div>
+            <div class="f"><label>Do you travel?</label><select><option value="">Select one</option><option>Local only</option><option>Nearby cities</option><option>Nationwide</option><option>Anywhere</option></select></div>
+            <div class="f full cbmount" data-id="cultures" data-l="Cultures you work with (select all that apply)" data-src="CULTS" data-ph="Type or pick, like Igbo, Akan or Lozi" data-multi="1" data-free="1"></div>
+            <div class="f full"><span class="lbl">Website and social links</span>
+              <div class="multi"><div class="mrow"><input type="text" placeholder="https:// or @handle"><button type="button" class="rm" aria-label="Remove">×</button></div></div>
+              <button type="button" class="add">+ Add another link</button></div>
+          </div>
+        </details>
         <div class="f full nl"><label class="consent"><input type="checkbox" name="newsletter">Also send me the El Empire newsletter: creator spotlights, opportunities and early news. I can unsubscribe anytime.</label><p class="hint2 nlhint">We may show your craft or type and your country, never your name, in our "Recently joined" list.</p></div>
         <div class="submit"><button class="btn" type="submit">Join as a creator</button><p class="agree">By joining, you agree we can email you about the waitlist and our launch.</p></div>
       </form>
@@ -566,20 +581,24 @@ nav{align-items:center}
         <div class="f"><label>Last name</label><input required autocomplete="family-name"></div>
         <div class="f"><label>Organization</label><input required></div>
         <div class="f"><label>Email</label><input type="email" required autocomplete="email"></div>
-        <div class="f"><label>Phone</label><input type="tel" autocomplete="tel" placeholder="+1 (000) 000-0000"></div>
-        <div class="f full"><span class="lbl">Best way to reach you</span>
-          <div class="chips radio"><label><input type="radio" name="rp" checked>Email</label><label><input type="radio" name="rp">Social media</label><label><input type="radio" name="rp">Phone</label><label><input type="radio" name="rp">All of these</label><label><input type="radio" name="rp">No preference</label></div>
-          <p class="hint">El Empire always reaches out by email first.</p></div>
         <div class="f"><label>Type of partner</label><select data-other="pa1"><option>Brand</option><option>Media / press</option><option>Venue</option><option>Community or cultural organization</option><option>Church or faith organization</option><option>Other</option></select></div>
         <div class="f other" id="pa1"><label>Please tell us</label><input placeholder="Type your answer"></div>
-        <div class="f cbmount" data-id="country" data-l="Based in (country)" data-src="COUNTRIES" data-ph="Type or pick a country" data-multi="0" data-free="0"></div>
-        <div class="f cbmount locstate" data-id="state" data-l="State / province / region" data-src="NONE" data-ph="Pick your country first" data-multi="0" data-free="0" data-hint="0"></div>
-        <div class="f"><label>City</label><input placeholder="e.g. Washington"></div>
-        <div class="f full cbmount" data-id="cultures" data-l="Cultures you serve or focus on (optional)" data-src="CULTS" data-ph="Type or pick cultures" data-multi="1" data-free="1"></div>
-        <div class="f full"><span class="lbl">Website and social links</span>
-          <div class="multi"><div class="mrow"><input type="text" placeholder="https:// or @handle"><button type="button" class="rm" aria-label="Remove">×</button></div></div>
-          <button type="button" class="add">+ Add another link</button></div>
         <div class="f full"><label>What do you have in mind?</label><textarea></textarea></div>
+        <details class="more full"><summary><span>Add more details</span> <em>(optional, but it helps us get to know you)</em></summary>
+          <div class="moregrid">
+            <div class="f"><label>Phone</label><input type="tel" autocomplete="tel" placeholder="+1 (000) 000-0000"></div>
+            <div class="f full"><span class="lbl">Best way to reach you</span>
+              <div class="chips radio"><label><input type="radio" name="rp" checked>Email</label><label><input type="radio" name="rp">Social media</label><label><input type="radio" name="rp">Phone</label><label><input type="radio" name="rp">All of these</label><label><input type="radio" name="rp">No preference</label></div>
+              <p class="hint">El Empire always reaches out by email first.</p></div>
+            <div class="f cbmount" data-id="country" data-l="Based in (country)" data-src="COUNTRIES" data-ph="Type or pick a country" data-multi="0" data-free="0"></div>
+            <div class="f cbmount locstate" data-id="state" data-l="State / province / region" data-src="NONE" data-ph="Pick your country first" data-multi="0" data-free="0" data-hint="0"></div>
+            <div class="f"><label>City</label><input placeholder="e.g. Washington"></div>
+            <div class="f full cbmount" data-id="cultures" data-l="Cultures you serve or focus on (optional)" data-src="CULTS" data-ph="Type or pick cultures" data-multi="1" data-free="1"></div>
+            <div class="f full"><span class="lbl">Website and social links</span>
+              <div class="multi"><div class="mrow"><input type="text" placeholder="https:// or @handle"><button type="button" class="rm" aria-label="Remove">×</button></div></div>
+              <button type="button" class="add">+ Add another link</button></div>
+          </div>
+        </details>
         <div class="f full nl"><label class="consent"><input type="checkbox" name="newsletter">Also send me the El Empire newsletter: partner news, real stories and early updates. I can unsubscribe anytime.</label><p class="hint2 nlhint">We may show your craft or type and your country, never your name, in our "Recently joined" list.</p></div>
         <div class="submit"><button class="btn" type="submit">Start the conversation</button><p class="agree">By joining, you agree we can email you about the waitlist and our launch.</p></div>
       </form>
