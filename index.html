@@ -90,14 +90,25 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.4rem}
 .req::after{content:' *';color:var(--gold);font-weight:700;letter-spacing:0}
 .reqnote{grid-column:1/-1;margin:0 0 -.3rem;font-size:.8rem;color:var(--mut)}
 .reqnote b{color:var(--gold)}
-.more{grid-column:1/-1;border-top:1px solid rgba(201,162,74,.35);border-bottom:1px solid rgba(201,162,74,.35);padding:0}
-.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .6rem;padding:1rem 0;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.more{grid-column:1/-1;margin:.4rem 0 .2rem;min-width:0}
+.more summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;min-width:0;align-items:center;column-gap:.75rem;row-gap:.35rem;padding:.95rem 1.1rem;border:1px solid rgba(201,162,74,.6);border-radius:14px;background:rgba(201,162,74,.07);transition:background .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.more summary:hover{background:rgba(201,162,74,.12);border-color:var(--gold)}
 .more summary::-webkit-details-marker{display:none}
-.more summary em{font-style:normal;text-transform:none;letter-spacing:0;font-size:.85rem;color:var(--mut)}
-.more summary:after{content:'';width:.5rem;height:.5rem;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);margin:-.2rem 0 0 auto;transition:transform .25s}
-.more[open] summary:after{transform:rotate(-135deg);margin-top:.2rem}
+.more .mt{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.more .mopt{display:none}
+.moregrid>*{min-width:0}
+@media (max-width:480px){.more .mpill{display:none}.more .mopt{display:inline;color:var(--gold2)}.more summary{grid-template-columns:auto minmax(0,1fr) auto;padding:.9rem 1rem;column-gap:.7rem}.more .mt{letter-spacing:.16em}}
+.more .mpill{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border:1px solid rgba(185,173,151,.45);border-radius:999px;padding:.22rem .6rem;white-space:nowrap}
+.more .mhint{grid-column:2/-1;font-size:.82rem;line-height:1.5;color:var(--mut)}
+.more .mplus{position:relative;width:22px;height:22px;border:1px solid var(--gold);border-radius:50%}
+.more .mplus:before,.more .mplus:after{content:'';position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--gold);transform:translate(-50%,-50%);transition:transform .25s}
+.more .mplus:after{transform:translate(-50%,-50%) rotate(90deg)}
+.more[open] .mplus:after{transform:translate(-50%,-50%) rotate(0deg)}
+.more .mchev{width:8px;height:8px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);margin:-4px 2px 0 0;transition:transform .25s}
+.more[open] .mchev{transform:rotate(-135deg);margin-top:4px}
+.more[open] .mhint{display:none}
 .more summary:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
-.moregrid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.4rem;padding:.2rem 0 1.4rem}
+.moregrid{min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.4rem;padding:1.4rem 0 .6rem}
 label,.lbl{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
 input,select,textarea{background:transparent;border:0;border-bottom:1px solid rgba(231,205,138,.35);color:var(--cream);font:300 1rem Jost,sans-serif;padding:.55rem 0;outline:none;border-radius:0}
 select option{background:#15110c;color:var(--cream)}
@@ -161,7 +172,7 @@ footer{text-align:center;color:#7d7362;font-size:.75rem;padding:2rem 1rem 2.6rem
 .add{align-self:flex-start;margin-top:.6rem;background:none;border:0;color:var(--gold2);font:400 .74rem Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;padding:.3rem 0;border-bottom:1px solid var(--line)}
 .hint{font-size:.8rem;color:var(--mut);margin-top:.5rem}
 .chips.radio input{accent-color:#c9a24a}
-@media (max-width:860px){.fgrid{grid-template-columns:1fr}.fimg{position:relative;top:0;aspect-ratio:16/10}}
+@media (max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr)}.fimg{position:relative;top:0;aspect-ratio:16/10}}
 @media (max-width:860px){
  .doors{grid-template-columns:1fr}
  .door{flex-direction:row}
@@ -169,7 +180,7 @@ footer{text-align:center;color:#7d7362;font-size:.75rem;padding:2rem 1rem 2.6rem
  .door .tx{width:62%;padding:1.1rem}
  .door h3{font-size:1.35rem}
  .door p{font-size:.86rem}
- form,.moregrid{grid-template-columns:1fr}
+ form,.moregrid{grid-template-columns:minmax(0,1fr)}
  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:46vw}
  .gallery figure{grid-column:auto!important;grid-row:span 1!important}
  .gallery .g1,.gallery .g3{grid-row:span 2!important}
@@ -516,7 +527,7 @@ nav{align-items:center}
         <div class="f"><label>What are you celebrating?</label><select data-other="co1"><option>Wedding</option><option>Traditional ceremony</option><option>Both</option><option>Engagement</option><option>Other</option></select></div>
         <div class="f other" id="co1"><label>Please tell us</label><input placeholder="Type your answer"></div>
         <div class="f full cbmount" data-id="cultures" data-l="Your cultures (select all that apply)" data-src="CULTS" data-ph="Type or pick, like Yoruba or Habesha" data-multi="1" data-free="1"></div>
-        <details class="more full"><summary><span>Add more details</span> <em>(optional, but it helps us get to know you)</em></summary>
+        <details class="more full"><summary><i class="mplus" aria-hidden="true"></i><span class="mt">Add more details</span><span class="mpill">Optional</span><i class="mchev" aria-hidden="true"></i><span class="mhint"><span class="mopt">Optional. </span>A few more questions so we can get to know you. About a minute.</span></summary>
           <div class="moregrid">
             <div class="f"><label>Phone (optional)</label><input type="tel" autocomplete="tel"></div>
             <div class="f dpf"><label for="cdate">Date (or "not set yet")</label><div class="dp"><input id="cdate" readonly inputmode="none" placeholder="Pick a date" aria-haspopup="dialog"><button type="button" class="dpbtn" aria-label="Open calendar" tabindex="-1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></button><div class="dpop" role="dialog" aria-label="Choose a date" hidden></div></div></div>
@@ -547,7 +558,7 @@ nav{align-items:center}
         <div class="f"><label>Business name</label><input required></div>
         <div class="f"><label>Email</label><input type="email" required autocomplete="email"></div>
         <div class="f full cbmount" data-id="craft" data-l="What do you do? (select all that apply)" data-src="CRAFTS" data-ph="Type or pick, like gele, MUA or DJ" data-multi="1" data-free="1"></div>
-        <details class="more full"><summary><span>Add more details</span> <em>(optional, but it helps us get to know you)</em></summary>
+        <details class="more full"><summary><i class="mplus" aria-hidden="true"></i><span class="mt">Add more details</span><span class="mpill">Optional</span><i class="mchev" aria-hidden="true"></i><span class="mhint"><span class="mopt">Optional. </span>A few more questions so we can get to know you. About a minute.</span></summary>
           <div class="moregrid">
             <div class="f"><label>Phone</label><input type="tel" autocomplete="tel" placeholder="+1 (000) 000-0000"></div>
             <div class="f full"><span class="lbl">Best way to reach you</span>
@@ -584,7 +595,7 @@ nav{align-items:center}
         <div class="f"><label>Type of partner</label><select data-other="pa1"><option>Brand</option><option>Media / press</option><option>Venue</option><option>Community or cultural organization</option><option>Church or faith organization</option><option>Other</option></select></div>
         <div class="f other" id="pa1"><label>Please tell us</label><input placeholder="Type your answer"></div>
         <div class="f full"><label>What do you have in mind?</label><textarea></textarea></div>
-        <details class="more full"><summary><span>Add more details</span> <em>(optional, but it helps us get to know you)</em></summary>
+        <details class="more full"><summary><i class="mplus" aria-hidden="true"></i><span class="mt">Add more details</span><span class="mpill">Optional</span><i class="mchev" aria-hidden="true"></i><span class="mhint"><span class="mopt">Optional. </span>A few more questions so we can get to know you. About a minute.</span></summary>
           <div class="moregrid">
             <div class="f"><label>Phone</label><input type="tel" autocomplete="tel" placeholder="+1 (000) 000-0000"></div>
             <div class="f full"><span class="lbl">Best way to reach you</span>
@@ -910,7 +921,7 @@ function prep(t){t.loading=true;t.ready=false;var ni=(t.i+1)%t.list.length;t.nxt
 function swap(t){if(t.swapping)return;t.swapping=true;var v=t.nxt,old=t.cur;v.currentTime=0;var q=v.play();if(q&&q.catch)q.catch(function(){});
  v.classList.add('on');old.classList.remove('on');t.cur=v;t.nxt=old;t.i=(t.i+1)%t.list.length;t.loading=false;t.ready=false;
  setTimeout(function(){old.pause();t.swapping=false},1500)}
-function play(v){if(!v.src)v.src=v.getAttribute('data-src');var q=v.play();if(q&&q.catch)q.catch(function(){})}
+function play(v){if(!v.src){v.preload='auto';v.src=v.getAttribute('data-src')}var q=v.play();if(q&&q.catch)q.catch(function(){})}
 function start(){T.forEach(function(t,k){if(!t.cur.src){setTimeout(function(){if(vis)play(t.cur)},k*900)}else play(t.cur)})}
 function stop(){T.forEach(function(t){t.cur.pause()})}
 if(!('IntersectionObserver' in window)){vis=true;start();return}
@@ -921,9 +932,14 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)stop(
 <style>video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}video::-webkit-media-controls{display:none!important}</style>
 <script>/* Low Power Mode (iPhone) blocks videos from starting on their own. Any tap or swipe (inside the user's gesture, so iOS allows it) starts the ones on screen and unlocks the rest so they can keep playing on their own */
 (function(){var vh=function(){return window.innerHeight||800};
-function kick(){[].forEach.call(document.querySelectorAll('video'),function(v){if(!(v.currentSrc||v.src)){return}var r=v.getBoundingClientRect(),on=r.bottom>0&&r.top<vh()&&r.width>2;var pair=v.parentNode&&v.parentNode.querySelectorAll('video').length>1;var show=on&&(!pair||v.classList.contains('on'));
-if(v.paused){var q=v.play();if(q&&q.then){q.then(function(){if(!show&&!v.__keep){v.pause()}}).catch(function(){})}}})}
-['touchstart','touchend','click','pointerup','keydown'].forEach(function(t){document.addEventListener(t,kick,{passive:true,capture:true})});
+var last=0;
+function kick(){var now=Date.now();if(now-last<400)return;last=now;var h=vh();
+[].forEach.call(document.querySelectorAll('video'),function(v){if(!v.paused||!(v.currentSrc||v.src))return;
+var r=v.getBoundingClientRect();if(r.width<3||r.bottom<-h||r.top>2*h)return; /* only videos on or near the screen */
+var pair=v.parentNode&&v.parentNode.querySelectorAll('video').length>1;var show=r.bottom>0&&r.top<h&&(!pair||v.classList.contains('on'));
+if(!show&&v.__unlocked)return; /* already unlocked: nothing to do */
+var q=v.play();if(q&&q.then){q.then(function(){v.__unlocked=true;if(!show&&!v.__keep){v.pause()}}).catch(function(){})}})}
+['touchend','click','keydown'].forEach(function(t){document.addEventListener(t,kick,{passive:true,capture:true})});
 setInterval(function(){if(document.hidden)return;[].forEach.call(document.querySelectorAll('video'),function(v){if(!v.paused||!(v.currentSrc||v.src))return;var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<vh()&&r.width>2&&(!(v.parentNode&&v.parentNode.querySelectorAll('video').length>1)||v.classList.contains('on'))){var q=v.play();if(q&&q.catch)q.catch(function(){})}})},1500)})();</script>
 </body>
 </html>
