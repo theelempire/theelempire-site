@@ -53,6 +53,8 @@ nav a.small{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;text-
 .slides{position:absolute;inset:0}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;opacity:0;transform:scale(1.06);transition:opacity 2.4s ease,transform 9s linear}
 .slides img.on{opacity:1;transform:scale(1)}
+.slides.wide img{left:26%;right:auto;width:74%;transform:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%);mask-image:linear-gradient(90deg,transparent 0,#000 9%)}
+.slides.wide img.bk{left:-41%;width:74%;transform:scaleX(-1);filter:blur(16px);-webkit-mask-image:none;mask-image:none}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.28) 0%,rgba(12,10,8,0) 20%,rgba(12,10,8,0) 45%,rgba(12,10,8,.6) 72%,rgba(12,10,8,.9) 100%)}
 .hero h1,.hero p{text-shadow:0 2px 18px rgba(0,0,0,.55)}
 @media(min-width:900px){.hero:after{background:linear-gradient(90deg,rgba(12,10,8,.72) 0%,rgba(12,10,8,.42) 34%,rgba(12,10,8,0) 58%),linear-gradient(180deg,rgba(12,10,8,.25) 0%,rgba(12,10,8,0) 18%,rgba(12,10,8,0) 78%,rgba(12,10,8,.7) 100%)}}
@@ -458,26 +460,26 @@ window.__elLowPower=lp;})();</script>
   <div class="slides" aria-hidden="true">
     <img src="img/new/garden-4k.jpg" alt="" data-cap="Nigerian" class="on" style="object-position:50% 14%">
     <img src="img/new/beach-4k.jpg" alt="" data-cap="Ghanaian + Mexican" style="object-position:50% 38%">
-    <img data-src="img/new/kenscot-4k.jpg" alt="" data-cap="Kenyan + Scottish" style="object-position:50% 32%">
+    <img data-src="img/new/kenscot-4k.jpg" alt="" data-cap="Kenyan + Scottish" data-y="30" style="object-position:50% 32%">
     <img data-src="img/new/street-4k.jpg" alt="" data-cap="Indian + African American" style="object-position:50% 28%">
     <img data-src="img/new/hausa-4k.jpg" alt="" data-cap="Hausa · Fulani" style="object-position:72% 40%">
     <img data-src="img/new/girls-4k.jpg" alt="" data-cap="Ethiopian American" style="object-position:50% 50%">
     <img data-src="img/new/broom-4k.jpg" alt="" data-cap="African American" style="object-position:50% 15%">
     <img data-src="img/new/ghankor-4k.jpg" alt="" data-cap="Ghanaian + Korean" style="object-position:50% 18%">
-    <img data-src="img/new/grandma-4k.jpg" alt="" data-cap="Nigerian" style="object-position:50% 16%">
+    <img data-src="img/new/grandma-4k.jpg" alt="" data-cap="Nigerian" data-y="23" style="object-position:50% 16%">
     <img data-src="img/new/zulu-4k.jpg" alt="" data-cap="Zulu" style="object-position:42% 12%">
     <img data-src="img/new/nubian-4k.jpg" alt="" data-cap="Nubian" style="object-position:50% 22%">
-    <img data-src="img/x/P02-17.jpg" alt="" data-cap="Yoruba" style="object-position:55% 28%">
-    <img data-src="img/new/herero-4k.jpg" alt="" data-cap="Herero · Namibia" style="object-position:50% 12%">
+    <img data-src="img/x/P02-17.jpg" alt="" data-cap="Yoruba" data-y="46" style="object-position:55% 28%">
+    <img data-src="img/new/herero-4k.jpg" alt="" data-cap="Herero · Namibia" data-y="18" style="object-position:50% 12%">
     <img data-src="img/new/ethsen-4k.jpg" alt="" data-cap="Ethiopian + Senegalese" style="object-position:50% 32%">
-    <img data-src="img/x/af-12-ethiopia-bride.jpg" alt="" data-cap="Ethiopian" style="object-position:49% 0%">
+    <img data-src="img/x/af-12-ethiopia-bride.jpg" alt="" data-cap="Ethiopian" data-y="6" style="object-position:49% 0%">
     <img data-src="img/new/senegal-4k.jpg" alt="" data-cap="Senegalese" style="object-position:50% 38%">
-    <img data-src="img/new/maasai-4k.jpg" alt="" data-cap="Maasai" style="object-position:50% 24%">
+    <img data-src="img/new/maasai-4k.jpg" alt="" data-cap="Maasai" data-y="24" style="object-position:50% 24%">
     <img data-src="img/x/af-78-ashanti-bride.jpg" alt="" data-cap="Ashanti · Ghana" style="object-position:53% 18%">
     <img data-src="img/new/morocco-4k.jpg" alt="" data-cap="Moroccan" style="object-position:50% 38%">
-    <img data-src="img/new/xhosa-4k.jpg" alt="" data-cap="Xhosa" style="object-position:50% 26%">
-    <img data-src="img/x/P02-13.jpg" alt="" data-cap="Edo" style="object-position:38% 7%">
-    <img data-src="img/new/sudan-4k.jpg" alt="" data-cap="Sudanese" style="object-position:50% 18%">
+    <img data-src="img/new/xhosa-4k.jpg" alt="" data-cap="Xhosa" data-y="26" style="object-position:50% 26%">
+    <img data-src="img/x/P02-13.jpg" alt="" data-cap="Edo" data-y="16" style="object-position:38% 7%">
+    <img data-src="img/new/sudan-4k.jpg" alt="" data-cap="Sudanese" data-y="24" style="object-position:50% 18%">
     <img data-src="img/new/swazi-4k.jpg" alt="" data-cap="Swazi" style="object-position:50% 22%">
   </div>
   <div class="hcap" id="hcap">Nigerian</div>
@@ -774,10 +776,11 @@ document.addEventListener('focusout',e=>{const c=e.target.closest&&e.target.clos
   var t=document.getElementById('track'),h='';
   for(var r=0;r<2;r++)for(var i=0;i<C.length;i++)h+='<span>'+C[i]+'</span>';
   t.innerHTML=h;
-  function ld(i){if(i&&i.dataset.src&&!i.getAttribute('src'))i.src=i.dataset.src;}
-  var s=document.querySelectorAll('.slides img'),k=0,cap=document.getElementById('hcap');
-  if(window.matchMedia('(min-width:900px) and (orientation:landscape)').matches)[].forEach.call(s,function(i){var w=i.dataset.wide;if(!w)return;i.style.objectPosition=i.dataset.widepos||'50% 40%';if(i.getAttribute('src'))i.src=w;else i.dataset.src=w;});
-  setInterval(function(){s[k].classList.remove('on');k=(k+1)%s.length;ld(s[k]);ld(s[(k+1)%s.length]);s[k].classList.add('on');
+  function ld(i){if(i&&i.dataset.src&&!i.getAttribute('src')){i.src=i.dataset.src;if(i.bk)i.bk.src=i.src;}}
+  var s=document.querySelectorAll('.slides img:not(.bk)'),k=0,cap=document.getElementById('hcap');
+  var wide=window.matchMedia('(min-width:900px) and (orientation:landscape)').matches;
+  if(wide){var box=document.querySelector('.slides');box.classList.add('wide');[].forEach.call(s,function(i){i.style.objectPosition='50% '+(i.dataset.y||'30')+'%';var b=new Image();b.alt='';b.className='bk'+(i.classList.contains('on')?' on':'');b.style.objectPosition=i.style.objectPosition;if(i.getAttribute('src'))b.src=i.getAttribute('src');i.bk=b;box.insertBefore(b,box.firstChild);});}
+  setInterval(function(){s[k].classList.remove('on');if(s[k].bk)s[k].bk.classList.remove('on');k=(k+1)%s.length;ld(s[k]);ld(s[(k+1)%s.length]);s[k].classList.add('on');if(s[k].bk)s[k].bk.classList.add('on');
     cap.style.opacity=0;setTimeout(function(){cap.textContent=s[k].dataset.cap||'';cap.style.opacity=1;},700);},4800);
   window.addEventListener('load',function(){ld(s[2]);document.querySelectorAll('.door .ph img, .fimg.rot img').forEach(function(i,n){setTimeout(function(){ld(i)},800+n*150)});});
   document.querySelectorAll('.door .ph, .fimg.rot').forEach(function(ph,d){var im=ph.querySelectorAll('img'),j=0;
