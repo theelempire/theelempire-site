@@ -53,7 +53,9 @@ nav a.small{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;text-
 .slides{position:absolute;inset:0}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;opacity:0;transform:scale(1.06);transition:opacity 2.4s ease,transform 9s linear}
 .slides img.on{opacity:1;transform:scale(1)}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.55) 0%,rgba(12,10,8,.15) 35%,rgba(12,10,8,.75) 72%,var(--ink) 100%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.28) 0%,rgba(12,10,8,0) 20%,rgba(12,10,8,0) 45%,rgba(12,10,8,.6) 72%,rgba(12,10,8,.9) 100%)}
+.hero h1,.hero p{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+@media(min-width:900px){.hero:after{background:linear-gradient(90deg,rgba(12,10,8,.72) 0%,rgba(12,10,8,.42) 34%,rgba(12,10,8,0) 58%),linear-gradient(180deg,rgba(12,10,8,.25) 0%,rgba(12,10,8,0) 18%,rgba(12,10,8,0) 78%,rgba(12,10,8,.7) 100%)}}
 .hero-in{position:relative;z-index:2;padding:0 clamp(1.2rem,5vw,4.5rem) clamp(3rem,8vh,6rem);max-width:980px}
 .hero h1{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(2.6rem,7vw,5.6rem);line-height:1.02;margin:.9rem 0 1.2rem;color:var(--cream)}
 .hero h1 em{color:var(--gold2)}
@@ -454,44 +456,31 @@ window.__elLowPower=lp;})();</script>
 </div>
 <header class="hero">
   <div class="slides" aria-hidden="true">
-    <img src="img/new/hausa-4k.jpg" alt="" data-cap="Hausa · Fulani" class="on" style="object-position:72% 40%">
-    <img src="img/x/af-12-ethiopia-bride.jpg" alt="" data-cap="Ethiopian" style="object-position:49% 0%">
-    <img data-src="img/x/af-04-herero-bride.jpg" alt="" data-cap="Herero · Namibia" style="object-position:57% 0%">
-    <img data-src="img/x/af-66-kenya-scotland.jpg" alt="" data-cap="Kenyan + Scottish" style="object-position:61% 0%">
+    <img src="img/new/garden-4k.jpg" alt="" data-cap="Nigerian" class="on" style="object-position:50% 14%">
+    <img src="img/new/beach-4k.jpg" alt="" data-cap="Ghanaian + Mexican" style="object-position:50% 38%">
+    <img data-src="img/new/kenscot-4k.jpg" alt="" data-cap="Kenyan + Scottish" style="object-position:50% 32%">
+    <img data-src="img/new/street-4k.jpg" alt="" data-cap="Indian + African American" style="object-position:50% 28%">
+    <img data-src="img/new/hausa-4k.jpg" alt="" data-cap="Hausa · Fulani" style="object-position:72% 40%">
+    <img data-src="img/new/girls-4k.jpg" alt="" data-cap="Ethiopian American" style="object-position:50% 50%">
+    <img data-src="img/new/broom-4k.jpg" alt="" data-cap="African American" style="object-position:50% 15%">
+    <img data-src="img/new/ghankor-4k.jpg" alt="" data-cap="Ghanaian + Korean" style="object-position:50% 18%">
+    <img data-src="img/new/grandma-4k.jpg" alt="" data-cap="Nigerian" style="object-position:50% 16%">
     <img data-src="img/new/zulu-4k.jpg" alt="" data-cap="Zulu" style="object-position:42% 12%">
+    <img data-src="img/new/nubian-4k.jpg" alt="" data-cap="Nubian" style="object-position:50% 22%">
+    <img data-src="img/x/P02-17.jpg" alt="" data-cap="Yoruba" style="object-position:55% 28%">
+    <img data-src="img/new/herero-4k.jpg" alt="" data-cap="Herero · Namibia" style="object-position:50% 12%">
+    <img data-src="img/new/ethsen-4k.jpg" alt="" data-cap="Ethiopian + Senegalese" style="object-position:50% 32%">
+    <img data-src="img/x/af-12-ethiopia-bride.jpg" alt="" data-cap="Ethiopian" style="object-position:49% 0%">
     <img data-src="img/new/senegal-4k.jpg" alt="" data-cap="Senegalese" style="object-position:50% 38%">
+    <img data-src="img/new/maasai-4k.jpg" alt="" data-cap="Maasai" style="object-position:50% 24%">
     <img data-src="img/x/af-78-ashanti-bride.jpg" alt="" data-cap="Ashanti · Ghana" style="object-position:53% 18%">
     <img data-src="img/new/morocco-4k.jpg" alt="" data-cap="Moroccan" style="object-position:50% 38%">
-    <img data-src="img/x/af-01-eswatini-bride.jpg" alt="" data-cap="Swazi" style="object-position:48% 0%">
-    <img data-src="img/x/P02-17.jpg" alt="" data-cap="Yoruba" style="object-position:55% 28%">
-    <img data-src="img/x/af-68-broom-jump.jpg" alt="" data-cap="African American" style="object-position:50% 40%">
-    <img data-src="img/x/af-56-nubian-bride.jpg" alt="" data-cap="Nubian" style="object-position:45% 0%">
-    <img data-src="img/x/af-10-maasai-bride.jpg" alt="" data-cap="Maasai" style="object-position:40% 25%">
-    <img data-src="img/x/af-65-ghana-korea.jpg" alt="" data-cap="Ghanaian + Korean" style="object-position:50% 15%">
-    <img data-src="img/x/af-61-ethiopia-senegal.jpg" alt="" data-cap="Ethiopian + Senegalese" style="object-position:53% 0%">
-    <img data-src="img/x/af-50-sudan-jirtig.jpg" alt="" data-cap="Sudanese" style="object-position:64% 10%">
+    <img data-src="img/new/xhosa-4k.jpg" alt="" data-cap="Xhosa" style="object-position:50% 26%">
     <img data-src="img/x/P02-13.jpg" alt="" data-cap="Edo" style="object-position:38% 7%">
-    <img data-src="img/x/af-22-comoros-bride.jpg" alt="" data-cap="Comorian" style="object-position:52% 0%">
-    <img data-src="img/x/af-77-xhosa-bride.jpg" alt="" data-cap="Xhosa" style="object-position:51% 0%">
-    <img data-src="img/x/af-37-sierra-leone-party.jpg" alt="" data-cap="Sierra Leonean" style="object-position:50% 20%">
-    <img data-src="img/x/af-48-ghana-horse.jpg" alt="" data-cap="Dagomba · Ghana" style="object-position:50% 0%">
-    <img data-src="img/x/af-54-egypt-bride.jpg" alt="" data-cap="Egyptian" style="object-position:64% 0%">
-    <img data-src="img/x/af-08-rwanda-bride.jpg" alt="" data-cap="Rwandan" style="object-position:50% 0%">
-    <img data-src="img/x/af-86-oromo-bride.jpg" alt="" data-cap="Oromo" style="object-position:54% 0%">
-    <img data-src="img/x/af-30-toghu-couple.jpg" alt="" data-cap="Cameroonian" style="object-position:51% 0%">
-    <img data-src="img/x/af-18-lozi-bride.jpg" alt="" data-cap="Lozi · Zambia" style="object-position:52% 0%">
-    <img data-src="img/x/af-29-kuba-bride.jpg" alt="" data-cap="Kuba · Congo" style="object-position:48% 8%">
-    <img data-src="img/x/af-72-minneapolis-somali.jpg" alt="" data-cap="Somali · Minneapolis" style="object-position:55% 0%">
-    <img data-src="img/x/af-71-paris-congo.jpg" alt="" data-cap="Congolese · Paris" style="object-position:60% 0%">
-    <img data-src="img/x/af-58-tunisia-bride.jpg" alt="" data-cap="Tunisian" style="object-position:41% 0%">
-    <img data-src="img/x/R1-Part3-05.jpg" alt="" data-cap="Cowrie heritage" style="object-position:51% 20%">
-    <img data-src="img/x/af-59-yoruba-ashanti.jpg" alt="" data-cap="Yoruba + Ashanti" style="object-position:50% 0%">
-    <img data-src="img/x/af-24-seychelles-bride.jpg" alt="" data-cap="Seychellois" style="object-position:50% 15%">
-    <img data-src="img/x/af-13-eritrea-bride.jpg" alt="" data-cap="Eritrean" style="object-position:50% 0%">
-    <img data-src="img/x/af-19-shona-couple.jpg" alt="" data-cap="Shona · Zimbabwe" style="object-position:55% 20%">
-    <img data-src="img/x/af-11-zanzibar-henna.jpg" alt="" data-cap="Swahili · Zanzibar" style="object-position:50% 40%">
+    <img data-src="img/new/sudan-4k.jpg" alt="" data-cap="Sudanese" style="object-position:50% 18%">
+    <img data-src="img/new/swazi-4k.jpg" alt="" data-cap="Swazi" style="object-position:50% 22%">
   </div>
-  <div class="hcap" id="hcap">Hausa · Fulani</div>
+  <div class="hcap" id="hcap">Nigerian</div>
   <nav>
     <div class="nl"><img src="img/logo.png" alt="El Empire"></div>
     <div class="nr"><a class="small" href="#join">Join the waitlist</a><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
@@ -787,6 +776,7 @@ document.addEventListener('focusout',e=>{const c=e.target.closest&&e.target.clos
   t.innerHTML=h;
   function ld(i){if(i&&i.dataset.src&&!i.getAttribute('src'))i.src=i.dataset.src;}
   var s=document.querySelectorAll('.slides img'),k=0,cap=document.getElementById('hcap');
+  if(window.matchMedia('(min-width:900px) and (orientation:landscape)').matches)[].forEach.call(s,function(i){var w=i.dataset.wide;if(!w)return;i.style.objectPosition=i.dataset.widepos||'50% 40%';if(i.getAttribute('src'))i.src=w;else i.dataset.src=w;});
   setInterval(function(){s[k].classList.remove('on');k=(k+1)%s.length;ld(s[k]);ld(s[(k+1)%s.length]);s[k].classList.add('on');
     cap.style.opacity=0;setTimeout(function(){cap.textContent=s[k].dataset.cap||'';cap.style.opacity=1;},700);},4800);
   window.addEventListener('load',function(){ld(s[2]);document.querySelectorAll('.door .ph img, .fimg.rot img').forEach(function(i,n){setTimeout(function(){ld(i)},800+n*150)});});
