@@ -53,8 +53,8 @@ nav a.small{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;text-
 .slides{position:absolute;inset:0}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;opacity:0;transform:scale(1.06);transition:opacity 2.4s ease,transform 9s linear}
 .slides img.on{opacity:1;transform:scale(1)}
-.slides.wide img{left:26%;right:auto;width:74%;transform:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%);mask-image:linear-gradient(90deg,transparent 0,#000 9%)}
-.slides.wide img.bk{left:-41%;width:74%;transform:scaleX(-1);filter:blur(16px);-webkit-mask-image:none;mask-image:none}
+.slides.wide img{left:26%;right:auto;width:74%;transform:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 8%,#000 22%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 8%,#000 22%)}
+.slides.wide img.bk{left:-10%;top:-10%;width:120%;height:120%;transform:none;filter:blur(90px) saturate(1.1);-webkit-mask-image:none;mask-image:none}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.28) 0%,rgba(12,10,8,0) 20%,rgba(12,10,8,0) 45%,rgba(12,10,8,.6) 72%,rgba(12,10,8,.9) 100%)}
 .hero h1,.hero p{text-shadow:0 2px 18px rgba(0,0,0,.55)}
 @media(min-width:900px){.hero:after{background:linear-gradient(90deg,rgba(12,10,8,.72) 0%,rgba(12,10,8,.42) 34%,rgba(12,10,8,0) 58%),linear-gradient(180deg,rgba(12,10,8,.25) 0%,rgba(12,10,8,0) 18%,rgba(12,10,8,0) 78%,rgba(12,10,8,.7) 100%)}}
@@ -460,13 +460,16 @@ window.__elLowPower=lp;})();</script>
   <div class="slides" aria-hidden="true">
     <img src="img/new/garden-4k.jpg" alt="" data-cap="Nigerian" class="on" style="object-position:50% 14%">
     <img src="img/new/beach-4k.jpg" alt="" data-cap="Ghanaian + Mexican" style="object-position:50% 38%">
+    <img data-src="img/new/london-4k.jpg" alt="" data-cap="Nigerian + British" data-y="34" style="object-position:50% 30%">
     <img data-src="img/new/kenscot-4k.jpg" alt="" data-cap="Kenyan + Scottish" data-y="30" style="object-position:50% 32%">
     <img data-src="img/new/street-4k.jpg" alt="" data-cap="Indian + African American" style="object-position:50% 28%">
     <img data-src="img/new/hausa-4k.jpg" alt="" data-cap="Hausa · Fulani" style="object-position:72% 40%">
+    <img data-src="img/new/phonebox-4k.jpg" alt="" data-cap="Nigerian + British" data-y="34" style="object-position:50% 40%">
     <img data-src="img/new/girls-4k.jpg" alt="" data-cap="Ethiopian American" style="object-position:50% 50%">
     <img data-src="img/new/broom-4k.jpg" alt="" data-cap="African American" style="object-position:50% 15%">
     <img data-src="img/new/ghankor-4k.jpg" alt="" data-cap="Ghanaian + Korean" style="object-position:50% 18%">
     <img data-src="img/new/grandma-4k.jpg" alt="" data-cap="Nigerian" data-y="23" style="object-position:50% 16%">
+    <img data-src="img/new/emerald-4k.jpg" alt="" data-cap="Nigerian + British" data-y="44" style="object-position:50% 40%">
     <img data-src="img/new/zulu-4k.jpg" alt="" data-cap="Zulu" style="object-position:42% 12%">
     <img data-src="img/new/nubian-4k.jpg" alt="" data-cap="Nubian" style="object-position:50% 22%">
     <img data-src="img/x/P02-17.jpg" alt="" data-cap="Yoruba" data-y="46" style="object-position:55% 28%">
@@ -478,7 +481,6 @@ window.__elLowPower=lp;})();</script>
     <img data-src="img/x/af-78-ashanti-bride.jpg" alt="" data-cap="Ashanti · Ghana" style="object-position:53% 18%">
     <img data-src="img/new/morocco-4k.jpg" alt="" data-cap="Moroccan" style="object-position:50% 38%">
     <img data-src="img/new/xhosa-4k.jpg" alt="" data-cap="Xhosa" data-y="26" style="object-position:50% 26%">
-    <img data-src="img/x/P02-13.jpg" alt="" data-cap="Edo" data-y="16" style="object-position:38% 7%">
     <img data-src="img/new/sudan-4k.jpg" alt="" data-cap="Sudanese" data-y="24" style="object-position:50% 18%">
     <img data-src="img/new/swazi-4k.jpg" alt="" data-cap="Swazi" style="object-position:50% 22%">
   </div>
@@ -504,7 +506,7 @@ window.__elLowPower=lp;})();</script>
 <section class="reel" aria-label="Celebrations in motion">
   <div class="wrap">
     <h2 class="reel-h">Every celebration, its own story.</h2><p class="reel-cap">A glimpse of the cultures and celebrations El Empire is built for.</p><p class="reel-sub">Whether you're celebrating, creating or collaborating, there's a place for you here. Find your door below.</p>
-    <div class="reel-grid reveal"><figure class="rc" data-clips="m-red-cap|s-pink-bag|m-purple-couple|clip-red-railing|m-olive-walk"><video class="on" muted playsinline preload="none" poster="img/x/clips/m-red-cap.jpg" data-src="img/x/clips/m-red-cap.mp4" aria-hidden="true"></video></figure><figure class="rc" data-clips="clip-gele-fan|m-groomsmen-peach|s-eight-laughing|m-staircase|s-fruit-table"><video class="on" muted playsinline preload="none" poster="img/x/clips/clip-gele-fan.jpg" data-src="img/x/clips/clip-gele-fan.mp4" aria-hidden="true"></video></figure><figure class="rc" data-clips="m-purple-cane|clip-emerald|m-couple-closeup|s-red-portrait|s-gele-turn"><video class="on" muted playsinline preload="none" poster="img/x/clips/m-purple-cane.jpg" data-src="img/x/clips/m-purple-cane.mp4" aria-hidden="true"></video></figure><figure class="rc" data-clips="clip-bridal-party|m-white-tux-couple|s-bridal-dance|m-groom-tux"><video class="on" muted playsinline preload="none" poster="img/x/clips/clip-bridal-party.jpg" data-src="img/x/clips/clip-bridal-party.mp4" aria-hidden="true"></video></figure></div>
+    <div class="reel-grid reveal"><figure class="rc" data-clips="n-london|s-pink-bag|m-purple-couple|clip-red-railing|m-olive-walk"><video class="on" muted playsinline preload="none" poster="img/x/clips/n-london.jpg" data-src="img/x/clips/n-london.mp4" aria-hidden="true"></video></figure><figure class="rc" data-clips="n-sleeve|m-groomsmen-peach|s-eight-laughing|m-staircase|s-fruit-table"><video class="on" muted playsinline preload="none" poster="img/x/clips/n-sleeve.jpg" data-src="img/x/clips/n-sleeve.mp4" aria-hidden="true"></video></figure><figure class="rc" data-clips="n-henna|clip-emerald|m-couple-closeup|s-red-portrait|s-gele-turn"><video class="on" muted playsinline preload="none" poster="img/x/clips/n-henna.jpg" data-src="img/x/clips/n-henna.mp4" aria-hidden="true"></video></figure><figure class="rc" data-clips="n-veil|m-white-tux-couple|s-bridal-dance|m-groom-tux"><video class="on" muted playsinline preload="none" poster="img/x/clips/n-veil.jpg" data-src="img/x/clips/n-veil.mp4" aria-hidden="true"></video></figure></div>
   </div>
 </section>
 
@@ -646,17 +648,20 @@ window.__elLowPower=lp;})();</script>
     <figure class="herband reveal"><img loading="lazy" src="img/new/heirlooms-1200.jpg" srcset="img/new/heirlooms-1200.jpg 1200w, img/new/heirlooms-4k.jpg 2400w" sizes="(max-width:1300px) 94vw, 1240px" alt="Heirlooms from many cultures: coral beads, a gold gele, kente cloth, an Ethiopian coffee pot, a beaded collar, mint tea and a ring box"></figure>
     <div class="gallery reveal">
       <figure class="g1"><img loading="lazy" src="img/x/P02-17.jpg" alt="Yoruba celebration look"><figcaption>Yoruba</figcaption></figure>
-      <figure class="g2"><img loading="lazy" src="img/x/Closeup-04.jpg" alt="East African bridal celebration look"><figcaption>East African bridal</figcaption></figure>
-      <figure class="g3"><img loading="lazy" src="img/x/P02-13.jpg" alt="Edo coral celebration look"><figcaption>Edo coral</figcaption></figure>
+      <figure class="g2"><img loading="lazy" src="img/new/collar2-4k.jpg" alt="A bride in a blue beaded gown with gold jewelry" style="object-position:50% 30%"><figcaption>Beadwork and gold</figcaption></figure>
+      <figure class="g3"><img loading="lazy" src="img/new/plum-4k.jpg" alt="A couple in plum and ivory with a flying veil" style="object-position:62% 50%"><figcaption>Plum and ivory</figcaption></figure>
       <figure class="g4"><video class="gvid" style="object-position:82% 40%" muted loop playsinline preload="none" poster="img/new/henna-4k.jpg" data-src="img/new/henna-film.mp4" aria-label="Henna night celebration look"></video><figcaption>Henna night</figcaption></figure>
-      <figure class="g5"><img loading="lazy" src="img/x/af-78-ashanti-bride.jpg" alt="Ashanti · Ghana celebration look"><figcaption>Ashanti · Ghana</figcaption></figure>
+      <figure class="g5"><img loading="lazy" src="img/new/emerald-4k.jpg" alt="A couple in emerald walking through a bright hall" style="object-position:50% 52%"><figcaption>Nigerian + British</figcaption></figure>
       <figure class="g6"><img loading="lazy" src="img/new/ember-4k.jpg" style="object-position:50% 25%" alt="Modern bride with an afro in warm light"><figcaption>Modern bride</figcaption></figure>
     </div>
     <p class="credit">Visuals by El Empire. Creator partners are credited on every piece.</p>
   </div>
 </section>
 
-<section class="crownband" aria-label="A first look"><div class="cbk"><img src="img/new/crown-wide.jpg" alt="A woman with a sculptural looped hairstyle on a red background"></div><div class="cbr"><img src="img/new/ear-4k.jpg" alt=""><img src="img/new/cuffs-4k.jpg" alt=""><img src="img/new/coral-4k.jpg" alt=""></div></section><style>.crownband{padding:0;background:#0b0a0a}.cbk img{width:100%;display:block;aspect-ratio:16/8.4;object-fit:cover}.cbr{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:.5rem 0 0}.cbr img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}@media(max-width:760px){.cbk img{aspect-ratio:16/9}}</style><section class="bgx r" style="--bgimg:url(img/bg/creators.jpg);padding-top:clamp(2.5rem,6vw,4.5rem)" id="coming">
+<section class="crownband" aria-label="A first look"><div class="cbk"><img src="img/new/crown-wide.jpg" alt="A woman with a sculptural looped hairstyle on a red background"></div><div class="redst"><div class="redhd"><p class="rk">The red story</p><h2>Red never <br><i>whispers.</i></h2><p class="rs">Roses, silk and a room that fades to gray. Three ways to wear the color of celebration.</p></div><figure><img loading="lazy" src="img/new/roses-4k.jpg" alt="A couple in red in front of a wall of roses" style="object-position:50% 30%"><figcaption><b>I.</b> The roses</figcaption></figure><figure><img loading="lazy" src="img/new/redcape-4k.jpg" alt="A woman in a red gown with a flying red cape" style="object-position:58% 40%"><figcaption><b>II.</b> The cape</figcaption></figure><figure><img loading="lazy" src="img/new/ruby-4k.jpg" alt="A bride in ruby red while the crowd around her fades to gray" style="object-position:52% 55%"><figcaption><b>III.</b> The bride</figcaption></figure></div></section><style>.crownband{padding:0;background:#0b0a0a}.cbk img{width:100%;display:block;aspect-ratio:16/8.4;object-fit:cover}@font-face{font-family:"EE Bodoni";src:url(fonts/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}@font-face{font-family:"EE Bodoni";src:url(fonts/bodoni-i.woff2) format("woff2");font-style:italic;font-weight:400 900;font-display:swap}
+.redst{display:grid;grid-template-columns:1.05fr 1fr 1fr 1fr;gap:6px;padding-top:6px;height:min(66vh,620px)}.redst figure{position:relative;margin:0;overflow:hidden;min-height:0}.redst img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s ease}.redst figure:hover img{transform:scale(1.04)}.redst figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1rem .9rem;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent);color:#fff;font-family:"EE Bodoni",serif;font-style:italic;font-size:1.05rem}.redst figcaption b{font-weight:500;font-style:normal;margin-right:.35rem}
+.redhd{background:#8f0f14;color:#fff;padding:clamp(1.4rem,2.4vw,2.6rem);display:flex;flex-direction:column;justify-content:space-between}.redhd h2{font-family:"EE Bodoni",serif;font-weight:500;font-size:clamp(2.6rem,4.6vw,5rem);line-height:.95;letter-spacing:-.02em;margin:0;color:#fff}.redhd h2 i{font-weight:400}.redhd .rk{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;margin:0;color:#fff}.redhd .rs{font-size:.95rem;line-height:1.5;margin:0;color:#fbe9e4;max-width:24em}
+@media(max-width:760px){.redst{height:auto;grid-template-columns:repeat(3,1fr);gap:4px;padding-top:4px}.redhd{grid-column:1/-1;gap:.9rem;padding:1.5rem 1.2rem}.redhd h2 br{display:none}.redhd h2{font-size:2.5rem}.redst figure{aspect-ratio:3/5}.redst figcaption{font-size:.82rem;padding:1.6rem .5rem .5rem}}@media(max-width:760px){.cbk img{aspect-ratio:16/9}}</style><section class="bgx r" style="--bgimg:url(img/bg/creators.jpg);padding-top:clamp(2.5rem,6vw,4.5rem)" id="coming">
   <div class="wrap">
     <div class="coming reveal">
       <div><div class="k">01</div><h4>Plan around your roots</h4><p>Celebrations designed around your family's own traditions, colors and customs.</p></div>
